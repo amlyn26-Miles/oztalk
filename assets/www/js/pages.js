@@ -6,8 +6,8 @@ var G = window, esc = U.esc, I = U.icon;
 var App = G.App = { tab: "learn", stack: [], mode: "main", seg: {} };
 var EMOJI = { wave: "👋", cart: "🛒", coffee: "☕", health: "🩺", phone: "📞", school: "🏫", bus: "🚌", home: "🏠", work: "💼", bbq: "🍖", food: "🥑", money: "💳", sun: "☀️",
   bank: "🏦", pill: "💊", dinner: "🍽️", "return": "🔁", wifi: "📶", scissors: "✂️", siren: "🚨", brief: "🤝", gov: "🏛️", car: "🚗", key: "🔑", plane: "✈️", footy: "🏉", party: "🎉",
-  people: "👨‍👩‍👧", town: "🏙️", weather: "🌦️", body: "🫀", clothes: "👕", kitchen: "🍳", feel: "😊", time: "🗓️", nature: "🌿", animal: "🐨", tech: "📱", law: "⚖️", edu: "🎓", sport: "⚽", jobs: "🧰", verbs: "🏃", adj: "✨", trip: "🧳", hard: "🎯" };
-var STAGES = { 1: ["第一阶段 · 生活基础", "Pre-A1 → A2 · 打招呼、购物、看病、交通、租房、工作等 10 个日常场景"], 2: ["第二阶段 · 生活进阶", "A2 · 银行、药房、餐厅、退换货、手机网络、生活服务、紧急求助"], 3: ["第三阶段 · 工作与社会", "B1 · 求职面试、政府服务、开车保险、租房申请、旅行、运动和节日文化"] };
+  people: "👨‍👩‍👧", town: "🏙️", weather: "🌦️", body: "🫀", clothes: "👕", kitchen: "🍳", feel: "😊", time: "🗓️", nature: "🌿", animal: "🐨", tech: "📱", law: "⚖️", edu: "🎓", sport: "⚽", jobs: "🧰", verbs: "🏃", adj: "✨", trip: "🧳", hard: "🎯", spotlight: "🎤", debate: "⚖️", meeting: "📋", handshake: "🤝", shield: "🛡️", speech: "🥂", townhall: "🏛️", thought: "💭" };
+var STAGES = { 1: ["第一阶段 · 生活基础", "Pre-A1 → A2 · 打招呼、购物、看病、交通、租房、工作等 10 个日常场景"], 2: ["第二阶段 · 生活进阶", "A2 · 银行、药房、餐厅、退换货、手机网络、生活服务、紧急求助"], 3: ["第三阶段 · 工作与社会", "B1 · 求职面试、政府服务、开车保险、租房申请、旅行、运动和节日文化"], 4: ["第四阶段 · 高阶表达", "B1+ → B2 · 职场自我介绍、礼貌争论、会议发言、谈判加薪、维权、演讲致辞、社区发言、深度讨论"] };
 App.STAGES = STAGES;
 // ------------------------------------------------------------------ key words: 难词/重点词可点击，显示音标和中文
 var KW = null, KW_EASY = { name: 1, street: 1, welcome: 1, family: 1, knock: 1, moved: 1, menu: 1, order: 1, bill: 1, stop: 1, shift: 1, invite: 1, guest: 1, host: 1, weather: 1, main: 1, data: 1, team: 1, match: 1, gate: 1, score: 1, role: 1, trim: 1, cash: 1, special: 1, frozen: 1, spell: 1, term: 1, fare: 1, rent: 1, cancel: 1, service: 1, tablet: 1, layers: 1, notice: 1, cleaner: 1, celebrate: 1, tradition: 1, income: 1, proof: 1, deposit: 1, dent: 1, mobile: 1, message: 1, available: 0 };
@@ -179,7 +179,8 @@ function dsWords(text) {
 }
 function ptCard() {
   var st = S.stageTests || {};
-  var u10 = Prog.unit("u10"), u17 = Prog.unit("u17");
+  var u10 = Prog.unit("u10"), u17 = Prog.unit("u17"), u24 = Prog.unit("u24");
+  if (u24.done[4] && !u24.skipped && !st.stage3) return '<div class="card pt-card"><div class="row"><span class="emoji">🏅</span><div class="grow"><b>第三阶段学完了！做个阶段测评</b><div class="small muted">看看进步多少，再进入高阶表达</div></div></div><button class="btn sm" data-a="ptStart" data-k="stage3" style="margin-top:10px">开始阶段测评（约 5 分钟）</button></div>';
   if (u17.done[4] && !u17.skipped && !st.stage2) return '<div class="card pt-card"><div class="row"><span class="emoji">🏅</span><div class="grow"><b>第二阶段学完了！做个阶段测评</b><div class="small muted">看看进步多少，自动调整后面的学习起点</div></div></div><button class="btn sm" data-a="ptStart" data-k="stage2" style="margin-top:10px">开始阶段测评（约 5 分钟）</button></div>';
   if (u10.done[4] && !u10.skipped && !st.stage1) return '<div class="card pt-card"><div class="row"><span class="emoji">🏅</span><div class="grow"><b>第一阶段学完了！做个阶段测评</b><div class="small muted">看看进步多少，自动调整后面的学习起点</div></div></div><button class="btn sm" data-a="ptStart" data-k="stage1" style="margin-top:10px">开始阶段测评（约 5 分钟）</button></div>';
   if (!S.placement && !S.hidePT) return '<div class="card pt-card"><div class="row"><span class="emoji">📊</span><div class="grow"><b>测一下你的英语水平</b><div class="small muted">5 分钟自适应测评，按水平定起点，会的单元直接跳过</div></div><button class="icon-btn" data-a="hidePT" aria-label="关闭">' + I("x") + '</button></div><button class="btn sm" data-a="ptStart" data-k="first" style="margin-top:10px">开始测评</button></div>';
@@ -400,7 +401,7 @@ Pages.me = function () {
     setSw("自动播放发音", "autoplay") + setSw("对话显示中文", "zh") + setSw("音效", "sfx") + setSw("震动反馈", "haptic") + '</div>';
   var ai = G.nativeJSON("appInfo") || {};
   h += '<div class="sec-title">关于</div><div class="list">' +
-    '<div class="list-item"><span class="emoji">🦘</span><div class="grow"><b>OzTalk 澳式英语</b><div class="small muted">版本 ' + esc(ai.version || "1.0.0") + ' · 课程：澳洲生活英语 24 单元（Pre-A1 → B1）</div></div></div>' +
+    '<div class="list-item"><span class="emoji">🦘</span><div class="grow"><b>OzTalk 澳式英语</b><div class="small muted">版本 ' + esc(ai.version || "1.0.0") + ' · 课程：澳洲生活英语 32 单元（Pre-A1 → B2）</div></div></div>' +
     '<button class="list-item" style="width:100%;text-align:left" data-a="resetAsk"><span class="emoji">🗑️</span><div class="grow"><b style="color:var(--red)">重置学习进度</b><div class="small muted">清除所有进度和复习记录</div></div></button></div>';
   return h + '<div style="height:20px"></div></div>';
 };

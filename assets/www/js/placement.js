@@ -6,21 +6,22 @@
 var G = window, esc = U.esc, I = U.icon;
 
 var PT = G.Placement = { active: false };
-var B = { "Pre-A1": -1.6, "A1": -0.6, "A2": 0.4, "B1": 1.4 };
+var B = { "Pre-A1": -1.6, "A1": -0.6, "A2": 0.4, "B1": 1.4, "B2": 2.2 };
 var LEVELS = [
   { max: -1.1, cefr: "Pre-A1", name: "入门", start: 0, desc: "英语基础比较少。从第 1 单元打招呼和购物开始，先把最常用的句子说顺。" },
   { max: -0.2, cefr: "A1", name: "基础", start: 2, desc: "能听懂简单的日常用语。前两个单元已为你解锁，可以从点餐和看病开始。" },
   { max: 0.6, cefr: "A2", name: "基础+", start: 6, desc: "能应付大部分简单的日常对话。从交通、租房和上班开始，巩固生活必备场景。" },
   { max: 1.1, cefr: "A2+", name: "进阶", start: 10, desc: "生活基础已经不错。直接进入第二阶段：银行、药房、餐厅、投诉、紧急求助。" },
-  { max: 99, cefr: "B1", name: "中级", start: 17, desc: "日常交流没问题。直接进入第三阶段：求职面试、政府服务、保险、租房申请和文化。" }
+  { max: 1.9, cefr: "B1", name: "中级", start: 17, desc: "日常交流没问题。直接进入第三阶段：求职面试、政府服务、保险、租房申请和文化。" },
+  { max: 99, cefr: "B2", name: "中高级", start: 24, desc: "英语已经相当好。直接进入第四阶段高阶表达：职场自我介绍、礼貌争论、谈判、演讲和深度讨论。" }
 ];
 PT.LEVELS = LEVELS;
 var PURPOSE = {
-  life: { name: "移民 / 日常生活", icon: "🏡", units: ["u1", "u2", "u3", "u4", "u7", "u8", "u11", "u12", "u17", "u19", "u21"] },
-  work: { name: "找工作 / 上班", icon: "💼", units: ["u1", "u5", "u9", "u15", "u18", "u19", "u20"] },
+  life: { name: "移民 / 日常生活", icon: "🏡", units: ["u1", "u2", "u3", "u4", "u7", "u8", "u11", "u12", "u17", "u19", "u21", "u29", "u31"] },
+  work: { name: "找工作 / 上班", icon: "💼", units: ["u1", "u5", "u9", "u15", "u18", "u19", "u20", "u25", "u27", "u28"] },
   travel: { name: "旅游 / 探亲", icon: "✈️", units: ["u1", "u3", "u7", "u13", "u14", "u22", "u23"] },
-  social: { name: "交朋友 / 融入社区", icon: "🤝", units: ["u1", "u6", "u10", "u16", "u23", "u24"] },
-  exam: { name: "考试（雅思口语等）", icon: "🎓", units: ["u9", "u10", "u18", "u19", "u21", "u23", "u24"] }
+  social: { name: "交朋友 / 融入社区", icon: "🤝", units: ["u1", "u6", "u10", "u16", "u23", "u24", "u26", "u30", "u32"] },
+  exam: { name: "考试（雅思口语等）", icon: "🎓", units: ["u9", "u10", "u18", "u23", "u24", "u25", "u26", "u30", "u32"] }
 };
 PT.PURPOSE = PURPOSE;
 PT.recommended = function (uid) { var p = PURPOSE[S.purpose]; return !!(p && p.units.indexOf(uid) >= 0); };
@@ -137,7 +138,7 @@ function result() {
   var prev = S.placement;
   S.placement = { theta: Math.round(e.theta * 100) / 100, se: Math.round(e.se * 100) / 100, level: lv.cefr, li: li, date: U.today(), n: T.resp.length, skills: sk, kind: T.kind,
     history: ((prev && prev.history) || []).concat([{ d: U.today(), th: Math.round(e.theta * 100) / 100, lv: lv.cefr, k: T.kind }]).slice(-12) };
-  if (T.kind === "stage1" || T.kind === "stage2") { S.stageTests = S.stageTests || {}; S.stageTests[T.kind] = U.today(); }
+  if (/^stage/.test(T.kind)) { S.stageTests = S.stageTests || {}; S.stageTests[T.kind] = U.today(); }
   G.Store.save();
   var cur = Prog.current().u;
   var canJump = lv.start > cur;
