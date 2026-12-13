@@ -1,0 +1,352 @@
+package com.oztalk.app;
+
+import android.content.Context;
+import android.content.res.AssetManager;
+import android.media.AudioFormat;
+import android.media.AudioRecord;
+import android.media.MediaRecorder;
+
+import org.json.JSONObject;
+import org.vosk.LibVosk;
+import org.vosk.LogLevel;
+import org.vosk.Model;
+import org.vosk.Recognizer;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.io.RandomAccessFile;
+
+/**
+ * 离线英语语音识别（Vosk，完全在手机本地运行，不需要谷歌服务和网络）。
+ * 用于跟读和角色扮演的自动评分：返回识别文本和每个词的置信度。
+ */
+public class OfflineAsr {
+    public interface Sink { void emit(String type, String json); }
+
+    private static final String MODEL_ASSET = "vosk-model";
+    private static final String MODEL_VERSION = "small-en-us-0.15";
+    private static final int RATE = 16000;
+
+    private final Context ctx;
+    private final Sink sink;
+    private volatile String state = "idle"; // idle | loading | ready | error
+    private volatile String error = "";
+    private Model model;
+    private volatile boolean running = false;
+    private volatile boolean stopRequested = false;
+    private volatile boolean cancelRequested = false;
+    private Thread worker;
+    public File wavFile;
+
+    public OfflineAsr(Context ctx, Sink sink) { this.ctx = ctx; this.sink = sink; }
+
+    public String info() {
+        try {
+            JSONObject o = new JSONObject();
+            o.put("state", state);
+            o.put("progress", progress);
+            o.put("error", error);
+            o.put("running", running);
+            return o.toString();
+        } catch (Exception e) { return "{}"; }
+    }
+
+    /** 首次使用时把模型从安装包复制到本地并加载（后台线程，约几秒）。 */
+    private static final String[] SOURCES = {
+        "https://raw.githubusercontent.com/ccoreilly/vosk-browser/gh-pages/models/vosk-model-small-en-us-0.15.tar.gz",
+        "https://ghfast.top/https://raw.githubusercontent.com/ccoreilly/vosk-browser/gh-pages/models/vosk-model-small-en-us-0.15.tar.gz",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/ccoreilly/vosk-browser/gh-pages/models/vosk-model-small-en-us-0.15.tar.gz",
+        "https://ccoreilly.github.io/vosk-browser/models/vosk-model-small-en-us-0.15.tar.gz",
+        "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip"
+    };
+    private volatile int progress = 0;
+
+    private File modelDir() { return new File(ctx.getFilesDir(), "vosk"); }
+    private boolean installed() {
+        File dir = modelDir();
+        return MODEL_VERSION.equals(readSmall(new File(dir, ".version"))) && new File(dir, "am/final.mdl").exists();
+    }
+    private boolean bundled() {
+        try { String[] l = ctx.getAssets().list(MODEL_ASSET); return l != null && l.length > 0; } catch (Exception e) { return false; }
+    }
+
+    /** 加载模型：安装包里带了就复制出来；精简版需要先下载（state=missing）。 */
+    public synchronized void prepare() {
+        if ("ready".equals(state) || "loading".equals(state) || "downloading".equals(state)) return;
+        if (!installed() && !bundled()) { state = "missing"; return; }
+        state = "loading"; error = "";
+        new Thread(new Runnable() { @Override public void run() { load(); } }, "vosk-load").start();
+    }
+
+    private void load() {
+        try {
+            File dir = modelDir();
+            if (!installed()) {
+                deleteRec(dir);
+                copyAssetDir(ctx.getAssets(), MODEL_ASSET, dir);
+                writeSmall(new File(dir, ".version"), MODEL_VERSION);
+            }
+            try { LibVosk.setLogLevel(LogLevel.WARNINGS); } catch (Throwable ignored) {}
+            model = new Model(dir.getAbsolutePath());
+            state = "ready";
+            sink.emit("offline", "{\"type\":\"ready\"}");
+        } catch (Throwable t) {
+            state = "error"; error = String.valueOf(t.getMessage());
+            sink.emit("offline", "{\"type\":\"error\",\"code\":" + JSONObject.quote(error) + "}");
+        }
+    }
+
+    /** 下载评分模型（约 40MB，只需一次），多个下载源依次尝试。 */
+    public synchronized void download() {
+        if ("ready".equals(state) || "loading".equals(state) || "downloading".equals(state)) return;
+        state = "downloading"; error = ""; progress = 0;
+        new Thread(new Runnable() { @Override public void run() {
+            File tmp = new File(ctx.getCacheDir(), "model.part");
+            String last = "";
+            for (int si = 0; si < SOURCES.length; si++) {
+                String url = SOURCES[si];
+                try {
+                    sink.emit("offline", "{\"type\":\"progress\",\"p\":0,\"src\":" + (si + 1) + "}");
+                    fetch(url, tmp);
+                    File dir = modelDir();
+                    deleteRec(dir); dir.mkdirs();
+                    if (url.endsWith(".zip")) unzip(tmp, dir); else untgz(tmp, dir);
+                    if (!new File(dir, "am/final.mdl").exists()) throw new java.io.IOException("bad archive");
+                    writeSmall(new File(dir, ".version"), MODEL_VERSION);
+                    tmp.delete();
+                    state = "loading";
+                    sink.emit("offline", "{\"type\":\"progress\",\"p\":100}");
+                    load();
+                    return;
+                } catch (Throwable t) {
+                    last = String.valueOf(t.getMessage());
+                    tmp.delete();
+                }
+            }
+            state = "dlerror"; error = last;
+            sink.emit("offline", "{\"type\":\"dlerror\",\"code\":" + JSONObject.quote(last) + "}");
+        }}, "vosk-dl").start();
+    }
+
+    private void fetch(String url, File out) throws Exception {
+        java.net.HttpURLConnection c = null;
+        for (int hop = 0; hop < 5; hop++) {
+            c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+            c.setConnectTimeout(10000); c.setReadTimeout(20000);
+            c.setInstanceFollowRedirects(true);
+            c.setRequestProperty("User-Agent", "OzTalk/1.1");
+            int code = c.getResponseCode();
+            if (code >= 300 && code < 400 && c.getHeaderField("Location") != null) { url = new java.net.URL(new java.net.URL(url), c.getHeaderField("Location")).toString(); c.disconnect(); continue; }
+            if (code != 200) throw new java.io.IOException("HTTP " + code);
+            break;
+        }
+        long total = c.getContentLengthLong();
+        String type = String.valueOf(c.getContentType());
+        if (type.contains("text/html")) throw new java.io.IOException("html");
+        InputStream in = c.getInputStream();
+        OutputStream o = new FileOutputStream(out);
+        byte[] b = new byte[65536]; int n; long got = 0; int lastP = -1;
+        while ((n = in.read(b)) > 0) {
+            o.write(b, 0, n); got += n;
+            int p = total > 0 ? (int) (got * 100 / total) : (int) Math.min(99, got * 100 / 41184862L);
+            if (p != lastP) { lastP = p; progress = p; sink.emit("offline", "{\"type\":\"progress\",\"p\":" + Math.min(99, p) + "}"); }
+        }
+        o.close(); in.close(); c.disconnect();
+        if (got < 30000000L) throw new java.io.IOException("too small " + got);
+    }
+
+    private static String stripFirst(String name) {
+        int i = name.indexOf('/');
+        return i >= 0 ? name.substring(i + 1) : "";
+    }
+
+    private static void untgz(File f, File dst) throws Exception {
+        InputStream in = new java.io.BufferedInputStream(new java.util.zip.GZIPInputStream(new java.io.FileInputStream(f), 65536), 65536);
+        byte[] h = new byte[512];
+        byte[] buf = new byte[65536];
+        while (true) {
+            if (!readFully(in, h, 512)) break;
+            boolean zero = true; for (int i = 0; i < 512; i++) if (h[i] != 0) { zero = false; break; }
+            if (zero) break;
+            String name = cstr(h, 0, 100);
+            String prefix = cstr(h, 345, 155);
+            if (prefix.length() > 0 && "ustar".equals(cstr(h, 257, 5))) name = prefix + "/" + name;
+            long size = Long.parseLong(cstr(h, 124, 12).trim().isEmpty() ? "0" : cstr(h, 124, 12).trim(), 8);
+            char type = (char) h[156];
+            String rel = stripFirst(name);
+            String base = rel.substring(rel.lastIndexOf('/') + 1);
+            boolean file = (type == '0' || type == 0) && rel.length() > 0 && !base.startsWith("._");
+            OutputStream o = null;
+            if (file) { File out = new File(dst, rel); out.getParentFile().mkdirs(); o = new FileOutputStream(out); }
+            long left = size;
+            while (left > 0) {
+                int n = in.read(buf, 0, (int) Math.min(buf.length, left));
+                if (n < 0) throw new java.io.EOFException();
+                if (o != null) o.write(buf, 0, n);
+                left -= n;
+            }
+            if (o != null) o.close();
+            long pad = (512 - (size % 512)) % 512;
+            while (pad > 0) { long k = in.skip(pad); if (k <= 0) { if (in.read() < 0) break; k = 1; } pad -= k; }
+        }
+        in.close();
+    }
+    private static boolean readFully(InputStream in, byte[] b, int len) throws java.io.IOException {
+        int off = 0; while (off < len) { int n = in.read(b, off, len - off); if (n < 0) return false; off += n; } return true;
+    }
+    private static String cstr(byte[] b, int off, int len) {
+        int e = off; while (e < off + len && b[e] != 0) e++;
+        try { return new String(b, off, e - off, "UTF-8"); } catch (Exception x) { return ""; }
+    }
+    private static void unzip(File f, File dst) throws Exception {
+        java.util.zip.ZipInputStream z = new java.util.zip.ZipInputStream(new java.io.BufferedInputStream(new java.io.FileInputStream(f), 65536));
+        java.util.zip.ZipEntry e; byte[] buf = new byte[65536];
+        while ((e = z.getNextEntry()) != null) {
+            String rel = stripFirst(e.getName());
+            if (e.isDirectory() || rel.length() == 0 || rel.contains("..") || rel.substring(rel.lastIndexOf('/') + 1).startsWith("._")) continue;
+            File out = new File(dst, rel); out.getParentFile().mkdirs();
+            OutputStream o = new FileOutputStream(out); int n;
+            while ((n = z.read(buf)) > 0) o.write(buf, 0, n);
+            o.close();
+        }
+        z.close();
+    }
+
+    public boolean isRunning() { return running; }
+
+    private String grammar = null;
+
+    public void start(String grammarJson) {
+        grammar = grammarJson == null || grammarJson.length() < 3 ? null : grammarJson;
+        if (!"ready".equals(state) || model == null) { sink.emit("speech", "{\"type\":\"error\",\"code\":\"loading\"}"); prepare(); return; }
+        if (running) cancel();
+        stopRequested = false; cancelRequested = false; running = true;
+        worker = new Thread(new Runnable() { @Override public void run() { loop(); } }, "vosk-rec");
+        worker.start();
+    }
+
+    public void stop() { stopRequested = true; }
+    public void cancel() { cancelRequested = true; stopRequested = true; }
+
+    private void loop() {
+        AudioRecord rec = null;
+        Recognizer r = null, g = null;
+        RandomAccessFile wav = null;
+        long dataLen = 0;
+        try {
+            int min = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
+            int bufSize = Math.max(min, RATE / 5 * 2); // ~200ms
+            rec = new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, bufSize * 2);
+            if (rec.getState() != AudioRecord.STATE_INITIALIZED) throw new IllegalStateException("audio");
+            r = new Recognizer(model, RATE);
+            r.setWords(true);
+            r.setMaxAlternatives(0);
+            if (grammar != null) { try { g = new Recognizer(model, RATE, grammar); g.setWords(true); } catch (Throwable ignored) { g = null; } }
+            wavFile = new File(ctx.getCacheDir(), "my_voice.wav");
+            wav = new RandomAccessFile(wavFile, "rw");
+            wav.setLength(0);
+            wav.write(new byte[44]);
+            byte[] buf = new byte[bufSize];
+            rec.startRecording();
+            sink.emit("speech", "{\"type\":\"ready\"}");
+            long t0 = System.currentTimeMillis();
+            long lastVoice = 0;
+            boolean heard = false;
+            String lastPartial = "";
+            while (!stopRequested) {
+                int n = rec.read(buf, 0, buf.length);
+                if (n <= 0) continue;
+                wav.write(buf, 0, n); dataLen += n;
+                // 简单音量检测：用来判断“说完了”（静音 1.4 秒自动结束）
+                long sum = 0; int cnt = n / 2;
+                for (int i = 0; i + 1 < n; i += 2) { int s = (short) ((buf[i] & 0xff) | (buf[i + 1] << 8)); sum += Math.abs(s); }
+                int level = cnt > 0 ? (int) (sum / cnt) : 0;
+                long now = System.currentTimeMillis();
+                if (level > 700) { lastVoice = now; if (!heard) { heard = true; sink.emit("speech", "{\"type\":\"begin\"}"); } }
+                sink.emit("level", "{\"v\":" + Math.min(100, level / 60) + "}");
+                r.acceptWaveForm(buf, n);
+                if (g != null) g.acceptWaveForm(buf, n);
+                String p = new JSONObject(r.getPartialResult()).optString("partial", "");
+                if (p.length() > 0 && !p.equals(lastPartial)) {
+                    lastPartial = p;
+                    sink.emit("speech", "{\"type\":\"partial\",\"texts\":[" + JSONObject.quote(p) + "]}");
+                }
+                if (heard && now - lastVoice > 1400) break;          // 说完停顿
+                if (!heard && now - t0 > 7000) break;                // 一直没开口
+                if (now - t0 > 20000) break;                         // 最长 20 秒
+            }
+            try { rec.stop(); } catch (Exception ignored) {}
+            finishWav(wav, dataLen); wav = null;
+            if (cancelRequested) { sink.emit("speech", "{\"type\":\"error\",\"code\":\"cancel\"}"); return; }
+            sink.emit("speech", "{\"type\":\"end\"}");
+            JSONObject res = new JSONObject(r.getFinalResult());
+            String text = res.optString("text", "").trim();
+            if (text.length() == 0 && lastPartial.length() > 0) text = lastPartial;
+            if (text.length() == 0) { sink.emit("speech", "{\"type\":\"error\",\"code\":\"nomatch\"}"); return; }
+            JSONObject out = new JSONObject();
+            out.put("type", "result");
+            out.put("engine", "offline");
+            out.put("texts", new org.json.JSONArray().put(text));
+            if (res.has("result")) out.put("words", res.getJSONArray("result"));
+            if (g != null) {
+                JSONObject gr = new JSONObject(g.getFinalResult());
+                out.put("gwords", gr.has("result") ? gr.getJSONArray("result") : new org.json.JSONArray());
+            }
+            sink.emit("speech", out.toString());
+        } catch (Throwable t) {
+            String code = t instanceof IllegalStateException ? "audio" : "offline";
+            sink.emit("speech", "{\"type\":\"error\",\"code\":\"" + code + "\"}");
+        } finally {
+            running = false;
+            try { if (rec != null) rec.release(); } catch (Exception ignored) {}
+            try { if (r != null) r.close(); } catch (Throwable ignored) {}
+            try { if (g != null) g.close(); } catch (Throwable ignored) {}
+            try { if (wav != null) finishWav(wav, dataLen); } catch (Exception ignored) {}
+        }
+    }
+
+    private static void finishWav(RandomAccessFile f, long dataLen) throws java.io.IOException {
+        f.seek(0);
+        f.write(header(dataLen));
+        f.close();
+    }
+
+    private static byte[] header(long dataLen) {
+        long byteRate = RATE * 2;
+        byte[] h = new byte[44];
+        put(h, 0, "RIFF"); le32(h, 4, 36 + dataLen); put(h, 8, "WAVE"); put(h, 12, "fmt ");
+        le32(h, 16, 16); le16(h, 20, 1); le16(h, 22, 1); le32(h, 24, RATE); le32(h, 28, byteRate); le16(h, 32, 2); le16(h, 34, 16);
+        put(h, 36, "data"); le32(h, 40, dataLen);
+        return h;
+    }
+    private static void put(byte[] b, int o, String s) { for (int i = 0; i < 4; i++) b[o + i] = (byte) s.charAt(i); }
+    private static void le32(byte[] b, int o, long v) { for (int i = 0; i < 4; i++) b[o + i] = (byte) (v >> (8 * i)); }
+    private static void le16(byte[] b, int o, int v) { b[o] = (byte) v; b[o + 1] = (byte) (v >> 8); }
+
+    private static void copyAssetDir(AssetManager am, String path, File dst) throws java.io.IOException {
+        String[] list = am.list(path);
+        if (list == null || list.length == 0) {
+            dst.getParentFile().mkdirs();
+            InputStream in = am.open(path);
+            OutputStream out = new FileOutputStream(dst);
+            byte[] b = new byte[65536]; int n;
+            while ((n = in.read(b)) > 0) out.write(b, 0, n);
+            in.close(); out.close();
+            return;
+        }
+        dst.mkdirs();
+        for (String s : list) copyAssetDir(am, path + "/" + s, new File(dst, s));
+    }
+    private static void deleteRec(File f) {
+        if (f.isDirectory()) { File[] l = f.listFiles(); if (l != null) for (File c : l) deleteRec(c); }
+        f.delete();
+    }
+    private static String readSmall(File f) {
+        try { byte[] b = new byte[(int) f.length()]; java.io.FileInputStream in = new java.io.FileInputStream(f); in.read(b); in.close(); return new String(b, "UTF-8"); } catch (Exception e) { return ""; }
+    }
+    private static void writeSmall(File f, String s) throws java.io.IOException {
+        FileOutputStream o = new FileOutputStream(f); o.write(s.getBytes("UTF-8")); o.close();
+    }
+}
