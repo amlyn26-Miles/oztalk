@@ -1,0 +1,20 @@
+# OzTalk 澳式英语
+
+面向成人的澳洲生活英语学习 App（Android）。24 个场景单元（Pre-A1 → B1），听说优先，FSRS 间隔复习，离线发音自动评分（Vosk），自适应水平测评（3PL IRT + EAP）。
+
+## 下载
+到 [Releases](../../releases) 下载最新 APK：
+- `OzTalk-vX.Y.Z-full.apk`：完整版，含发音评分模型（约 46MB），推荐
+- `OzTalk-vX.Y.Z-lite.apk`：精简版（约 3.6MB），评分模型首次使用时在 App 内下载
+
+## 构建
+需要 aapt、dalvik-exchange(dx)、zipalign、apksigner、JDK，以及 `tools/android.jar`（API 34）。
+签名文件 `tools/release.keystore` 不在仓库里，需另外放入（更新安装必须用同一签名）。
+
+```
+./build.sh          # 精简版
+FULL=1 ./build.sh   # 完整版（会自动下载评分模型到 assets/vosk-model）
+```
+
+## 测试
+`tests/` 下是 Playwright 脚本，用模拟的 NativeBridge 在浏览器里跑整套课程。
