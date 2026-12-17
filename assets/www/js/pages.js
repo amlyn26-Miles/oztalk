@@ -169,6 +169,11 @@ App.kwList = function (text) {
   while ((m = KW.re.exec(text || ""))) { var id = KW.map[m[1].toLowerCase()]; if (id && ids.indexOf(id) < 0 && Items.get(id) && Items.get(id).tip) ids.push(id); }
   return ids;
 };
+function dsBody(ds) {
+  return '<div class="row"><span class="chip gold">每日一句</span><div class="grow"></div>' + Lesson.miniSay(ds.en) + '</div><div class="en">' + App.kw(ds.en) + '</div><div class="small muted">' + esc(ds.zh) + '</div>' +
+    (ds.note ? '<div class="small faint" style="margin-top:4px">' + esc(ds.note) + '</div>' : '') + dsWords(ds.en);
+}
+App.dailyBody = function () { return dsBody(daily()); };
 function dsWords(text) {
   return App.kwList(text).map(function (id) {
     var it = Items.get(id);
@@ -196,13 +201,13 @@ function sub(title, right) { return '<div class="subbar"><button class="icon-btn
 function itemRow(it, extra) {
   var c = S.cards[it.id];
   return '<div class="list-item"><button class="speak-btn slow" style="width:40px;height:40px" data-a="say" data-t="' + esc(it.en) + '">' + I("vol") + '</button>' +
-    '<div class="grow" data-a="itemInfo" data-id="' + esc(it.id) + '"><div class="en" style="font-weight:700">' + (it.kind === "word" ? esc(it.en) + (it.ipa ? ' <span class="ipa-s">/' + esc(it.ipa) + '/</span>' : '') : App.kw(it.en)) + '</div><div class="small muted">' + esc(it.zh) + '</div></div>' +
+    '<div class="grow" data-a="itemInfo" data-id="' + esc(it.id) + '"><div class="en" style="font-weight:700">' + (it.kind === "upgrade" ? '<span class="sc-old">' + esc(it.plain) + '</span> → ' + esc(it.en) + ' <span class="ipa-s">/' + esc(it.ipa) + '/</span>' : (it.kind === "word" || it.kind === "idiom") ? esc(it.en) + (it.ipa ? ' <span class="ipa-s">/' + esc(it.ipa) + '/</span>' : '') : App.kw(it.en)) + '</div><div class="small muted">' + esc(it.zh) + '</div></div>' +
     (c ? '<div class="strength" title="记忆强度"><div style="width:' + Math.round(FSRS.strength(c) * 100) + '%"></div></div>' : '<span class="chip">未学</span>') + (extra || "") + '</div>';
 }
 App.itemInfo = function (id) {
   var it = Items.get(id); if (!it) return;
   var c = S.cards[id];
-  App.sheet('<div class="row" style="margin-bottom:8px">' + Lesson.audioBtns(it.en) + '<div class="grow"><div class="big-en en">' + esc(it.en) + '</div>' + (it.ipa ? '<div class="faint small">/' + esc(it.ipa) + '/</div>' : '') + '</div></div>' +
+  App.sheet((it.kind === "upgrade" ? Lesson.sayCard(it) : '') + '<div class="row" style="margin-bottom:8px">' + Lesson.audioBtns(it.en) + '<div class="grow"><div class="big-en en">' + esc(it.en) + '</div>' + (it.ipa ? '<div class="faint small">/' + esc(it.ipa) + '/</div>' : '') + '</div></div>' +
     '<div style="font-size:18px;font-weight:700;margin-bottom:8px">' + esc(it.zh) + '</div>' +
     (it.ex ? '<div class="box"><div class="lbl">例句</div><div class="ex-line">' + Lesson.miniSay(it.ex) + '<div><div class="en">' + App.kw(it.ex, id) + '</div><div class="small muted">' + esc(it.exZh || "") + '</div></div></div></div>' : '') +
     (it.note ? '<div class="box note"><div class="lbl">用法</div>' + esc(it.note) + '</div>' : '') +
@@ -271,12 +276,11 @@ Pages.onboard = function () {
 
 Pages.learn = function () {
   var st = Prog.streak(), tx = Prog.todayXP(), due = Items.due().length, ds = daily();
-  var h = '<div class="topbar"><h1>学习</h1><span class="stat-pill ' + (st ? "fire" : "off") + '">' + I("flame", "fill") + st + '</span><span class="stat-pill xp">' + I("bolt", "fill") + S.xp + '</span></div><div class="wrap">';
+  var h = '<div class="topbar"><h1>学习</h1><span class="stat-pill ' + (st ? "fire" : "off") + '">' + I("flame", "fill") + st + '</span><span class="stat-pill xp">' + I("bolt", "fill") + S.xp + '</span><button class="stat-pill ds-pill" data-a="showDaily" aria-label="每日一句">' + I("book") + '每日一句</button></div><div class="wrap">';
   h += '<div class="card daily">' + ring(tx, S.goal) + '<div class="grow"><div style="font-weight:800">今日目标 ' + tx + ' / ' + S.goal + ' XP</div><div class="small muted">' +
     (tx >= S.goal ? "今天的目标完成啦！继续保持 🔥" : (st ? "已连续学习 " + st + " 天，别断了！" : "学一课就能开始连续打卡")) + '</div></div>' +
     (due ? '<button class="btn sm gold" data-a="startReview">复习 ' + due + '</button>' : '') + '</div>';
-  h += '<div class="card dsent"><div class="row"><span class="chip gold">每日一句</span><div class="grow"></div>' + Lesson.miniSay(ds.en) + '</div><div class="en">' + App.kw(ds.en) + '</div><div class="small muted">' + esc(ds.zh) + '</div>' +
-    (ds.note ? '<div class="small faint" style="margin-top:4px">' + esc(ds.note) + '</div>' : '') + dsWords(ds.en) + '</div>';
+  h += '<div class="card dsent">' + dsBody(ds) + '</div>';
   h += ptCard();
   var c = Prog.current();
   UNITS.forEach(function (u, ui) {
@@ -303,6 +307,9 @@ Pages.learn = function () {
 Pages.practice = function () {
   var mods = [
     ["words", "📖", "单词", "单元词汇 + 扩展词库，配记忆技巧"],
+    ["upgrade", "🔼", "词汇升级", "Don't say “very angry”, say “furious”"],
+    ["roots", "🌱", "词根记单词", "记一个词根，认识一串单词"],
+    ["idioms", "🎯", "地道习语", "常用习语 + 澳洲特色习语，带音标和例句"],
     ["phrases", "💬", "常用短语", "句块、常用句、澳洲口语"],
     ["scenarios", "🎭", "情景模拟", "身处真实场景，选出最地道的说法"],
     ["dialogues", "🗣️", "英语对话", "听对话、逐句跟读、角色扮演"],
@@ -430,6 +437,9 @@ function groupItems(arg) {
   if (p[0] === "u") { var u = UNITS[i]; return { title: u.title + " · 单词", items: u.words.map(function (w, k) { return Items.get("w:" + u.id + ":" + k); }) }; }
   if (p[0] === "x") { var g = LIB.wordGroups[i]; return { title: g.name, items: g.items }; }
   if (p[0] === "c") { var u2 = UNITS[i]; return { title: u2.title + " · 句块", items: u2.chunks.map(function (c, k) { return Items.get("c:" + u2.id + ":" + k); }) }; }
+  if (p[0] === "v") { var vg = LIB.upgrades[i]; return { title: vg.name, items: vg.items, lesson: function (its) { return Lesson.build.cardLesson(its); }, desc: "先看 Don't say / Say 对比，再听、选、跟读，自动打分" }; }
+  if (p[0] === "r") { var rg = LIB.roots[i]; return { title: "词根 " + rg.root + "（" + rg.mean + "）", items: rg.items, root: rg, lesson: function (its) { return Lesson.build.cardLesson(its, rg.items); }, desc: "同一个词根的单词放在一起学，选项也来自同一词族，逼你看清前缀" }; }
+  if (p[0] === "i") { var ig = LIB.idioms[i]; return { title: ig.name, items: ig.items, lesson: function (its) { return Lesson.build.cardLesson(its); }, desc: "每个习语都有音标、中文、例句和用法，跟读例句自动打分" }; }
   if (p[0] === "s") return { title: "澳洲口语", items: LIB.slang };
   if (p[0] === "t") return { title: "常用句", items: LIB.sentences };
   return { title: "", items: [] };
@@ -437,7 +447,8 @@ function groupItems(arg) {
 Pages.wordGroup = function (arg) {
   var g = groupItems(arg), unlearned = g.items.filter(function (x) { return !S.cards[x.id]; });
   var h = sub(g.title) + '<div class="wrap">';
-  h += '<div class="card"><div class="row"><div class="grow"><b>' + (g.items.length - unlearned.length) + ' / ' + g.items.length + ' 已学</b><div class="small muted">每次学 8 个，学完自动进入复习计划</div></div></div><div class="row" style="margin-top:12px">' +
+  if (g.root) h += '<div class="card root-head"><div class="rh-root en">' + esc(g.root.root) + '</div><div class="grow"><b>= ' + esc(g.root.mean) + '</b><div class="small muted">' + esc(g.root.from) + '</div></div></div>';
+  h += '<div class="card"><div class="row"><div class="grow"><b>' + (g.items.length - unlearned.length) + ' / ' + g.items.length + ' 已学</b><div class="small muted">' + esc(g.desc || "每次学 8 个") + '；学完自动进入复习计划</div></div></div><div class="row" style="margin-top:12px">' +
     (unlearned.length ? '<button class="btn grow" data-a="learnGroup" data-arg="' + esc(arg) + '">学新的 ' + Math.min(8, unlearned.length) + ' 个</button>' : '') +
     (g.items.length - unlearned.length >= 4 ? '<button class="btn ghost grow" data-a="practiceGroup" data-arg="' + esc(arg) + '">练习已学</button>' : '') + '</div></div>';
   h += '<div class="list">' + g.items.map(function (it) { return itemRow(it); }).join("") + '</div>';
@@ -461,6 +472,26 @@ Pages.phrases = function () {
     h += '<div class="list">' + g.items.map(function (it) { return itemRow(it); }).join("") + '</div>';
   }
   return h + '</div>';
+};
+function libList(groups, arg, count) {
+  return '<div class="list">' + groups.map(function (g, i) {
+    var n = g.items.filter(function (x) { return S.cards[x.id]; }).length;
+    return '<button class="list-item" style="width:100%;text-align:left" data-a="go" data-v="wordGroup" data-arg="' + arg + ':' + i + '"><span class="emoji">' + (g.icon || "🌱") + '</span><div class="grow"><b>' + esc(g.name || ("词根 " + g.root + " · " + g.mean)) + '</b><div class="small muted">' + n + ' / ' + g.items.length + ' 已学 · ' + esc(g.sub || g.items.slice(0, 4).map(function (x) { return x.en; }).join(", ")) + '</div></div><span class="chev">' + I("chev") + '</span></button>';
+  }).join("") + '</div>';
+}
+Pages.upgrade = function () {
+  var h = sub("词汇升级") + '<div class="wrap"><div class="card say-demo">' + Lesson.sayCard({ plain: "Very busy", en: "Hectic" }) +
+    '<div class="small muted" style="margin-top:8px">母语者很少一直用 very + 普通形容词。把常用的 very 换成一个更准确的词，说出来立刻更地道。每张卡都有音标、中文、例句和用法，跟读例句由 App 自动打分。</div></div>';
+  return h + libList(LIB.upgrades, "v") + '</div>';
+};
+Pages.roots = function () {
+  var h = sub("词根记单词") + '<div class="wrap"><div class="box tip" style="margin-bottom:12px"><div class="lbl">' + I("bulb") + '怎么用</div>英语里大量单词 = 前缀 + 词根 + 后缀。比如 sist（站）：in 里面 + sist → insist 坚持；re 反着 + sist → resist 抵抗。记住一个词根，看到生词也能猜出意思。</div>' +
+    '<details class="card prefix-card"><summary><b>常见前缀速查</b></summary><div class="prefix-grid">' + LIB.prefixes.map(function (p) { return '<div><b class="en">' + esc(p[0]) + '</b><span class="small muted">' + esc(p[1]) + '</span></div>'; }).join("") + '</div></details>';
+  return h + libList(LIB.roots, "r") + '</div>';
+};
+Pages.idioms = function () {
+  var h = sub("地道习语") + '<div class="wrap"><div class="box note" style="margin-bottom:12px"><div class="lbl">' + I("info") + '提示</div>习语的意思不能按字面猜，要整句记。先听懂，再挑几个自己真会用的反复跟读。🦘 澳洲特色习语在澳洲之外很少听到。</div>';
+  return h + libList(LIB.idioms, "i") + '</div>';
 };
 Pages.scenarios = function () {
   var h = sub("情景模拟") + '<div class="wrap"><div class="box tip" style="margin-bottom:12px"><div class="lbl">' + I("bulb") + '怎么练</div>把自己放进场景里：先读情景，听对方说什么，再选最自然、最地道的回答。每题都有解析，告诉你澳洲人为什么这么说。</div><div class="list">';
@@ -609,13 +640,15 @@ var ACT = App.actions = {
   kw: function (el) { App.kwInfo(el.dataset.id); },
   hidePT: function () { S.hidePT = true; Store.save(); App.render(); },
   dlModel: function () { G.native("offlineDownload"); var b = U.$("#dlBtn"); if (b) b.classList.add("hidden"); var t = U.$("#dlTxt"); if (t) t.textContent = "正在连接下载源…"; },
-  addCardKeep: function (el) { Items.learn([el.dataset.id]); App.toast("已加入复习计划"); var y = U.$("#view").scrollTop; App.render(); U.$("#view").scrollTop = y; },
+  showDaily: function () { App.sheet('<div class="dsent ds-sheet">' + App.dailyBody() + '</div><button class="btn ghost" data-a="sheetClose" style="margin-top:12px">关闭</button>'); },
+  addCardKeep: function (el) { Items.learn([el.dataset.id]); App.toast("已加入复习计划"); var y = U.$("#view").scrollTop; App.render(); U.$("#view").scrollTop = y;
+    var ds = U.$("#overlay .ds-sheet"); if (ds) ds.innerHTML = App.dailyBody(); },
   addCard: function (el) { Items.learn([el.dataset.id]); App.closeSheet(); App.toast("已加入复习计划"); App.render(); },
   learnGroup: function (el) {
     var g = groupItems(el.dataset.arg);
     var items = g.items.filter(function (x) { return !S.cards[x.id]; }).slice(0, 8);
     if (!items.length) return;
-    Lesson.start({ title: g.title, exercises: Lesson.build.itemsLesson(items), kind: "learn", xp: 10, onFinish: function () { Items.learn(items.map(function (x) { return x.id; })); } });
+    Lesson.start({ title: g.title, exercises: g.lesson ? g.lesson(items) : Lesson.build.itemsLesson(items), kind: "learn", xp: 10, onFinish: function () { Items.learn(items.map(function (x) { return x.id; })); } });
   },
   practiceGroup: function (el) {
     var g = groupItems(el.dataset.arg);

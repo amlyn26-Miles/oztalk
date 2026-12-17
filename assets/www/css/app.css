@@ -300,3 +300,24 @@ svg.i.fill { fill: currentColor; stroke: none; }
 .pt-card { border: 2px solid var(--pri); }
 .opt.idk { opacity: .75; font-size: 14px; }
 .seg.wrap-seg { flex-wrap: wrap; } .seg.wrap-seg button { flex: 1 1 45%; }
+.ds-pill { border: 0; color: var(--gold-d); font-family: inherit; cursor: pointer; font-size: 13px; padding: 6px 9px; }
+.ds-pill svg { width: 16px; height: 16px; }
+.ds-sheet { max-height: 62vh; overflow-y: auto; padding-left: 12px; }
+/* v1.4 词汇升级 / 词根 / 习语 */
+.say-card { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 4px 0 14px; }
+.say-card .sc-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+.sc-tag { display: inline-block; font-weight: 800; font-size: 15px; padding: 4px 12px; border-radius: 8px; color: #fff; }
+.sc-tag.no { background: #E11D2E; } .sc-tag.yes { background: #16A34A; }
+.sc-w { font-size: 19px; font-weight: 800; text-align: center; line-height: 1.25; }
+.sc-w.yes { color: var(--gold-d, #B7791F); }
+.sc-arrow { font-size: 22px; color: var(--text3); font-weight: 800; padding-top: 30px; }
+.sc-old { text-decoration: line-through; color: var(--text3); font-weight: 600; }
+.say-demo { padding-top: 16px; }
+.root-box { text-align: left; background: rgba(22,163,74,.10); }
+.root-box .lbl { color: #15803D; }
+.root-head { display: flex; align-items: center; gap: 14px; }
+.rh-root { font-size: 28px; font-weight: 900; color: var(--pri); background: var(--card2); border-radius: 14px; padding: 8px 14px; white-space: nowrap; }
+.prefix-card summary { cursor: pointer; list-style: none; }
+.prefix-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-top: 10px; }
+.prefix-grid div { display: flex; flex-direction: column; }
+.ipa-s { white-space: nowrap; }

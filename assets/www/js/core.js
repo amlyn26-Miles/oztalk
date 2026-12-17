@@ -204,6 +204,19 @@ Items.build = function () {
   });
   LIB.slang = LIB.slang.map(function (s, i) { if (typeof s !== "string") return s; var o = parse(s); o.id = "s:" + i; o.kind = "aussie"; o.src = "澳洲口语"; REG[o.id] = o; return o; });
   LIB.sentences = LIB.sentences.map(function (s, i) { if (typeof s !== "string") return s; var p = s.split("|"); var o = { id: "t:" + i, kind: "chunk", en: p[0], zh: p[1], note: p[2] || "", src: "常用句" }; REG[o.id] = o; return o; });
+  (LIB.upgrades || []).forEach(function (g) {
+    g.items = g.items.map(function (s, i) { if (typeof s !== "string") return s; var p = s.split("|");
+      var o = { id: "v:" + g.id + ":" + i, kind: "upgrade", plain: p[0], en: p[1], ipa: p[2], zh: p[3], ex: p[4], exZh: p[5], note: p[6] || "", src: "词汇升级 · " + g.name }; REG[o.id] = o; return o; });
+  });
+  (LIB.roots || []).forEach(function (r, ri) {
+    var rid = r.root.split(" ")[0];
+    r.items = r.items.map(function (s, i) { if (typeof s !== "string") return s; var p = s.split("|");
+      var o = { id: "r:" + rid + ":" + i, kind: "word", root: r.root, rootMean: r.mean, parts: p[0], en: p[1], ipa: p[2], zh: p[3], ex: p[4], exZh: p[5], tip: p[0], src: "词根 " + r.root + "（" + r.mean + "）" }; REG[o.id] = o; return o; });
+  });
+  (LIB.idioms || []).forEach(function (g) {
+    g.items = g.items.map(function (s, i) { if (typeof s !== "string") return s; var p = s.split("|");
+      var o = { id: "i:" + g.id + ":" + i, kind: "idiom", oz: g.id === "oz", en: p[0], ipa: p[1], zh: p[2], ex: p[3], exZh: p[4], note: p[5] || "", src: "习语 · " + g.name }; REG[o.id] = o; return o; });
+  });
 };
 Items.get = function (id) { return REG[id]; };
 Items.all = function () { return Object.keys(REG).map(function (k) { return REG[k]; }); };
@@ -217,7 +230,7 @@ Items.due = function () {
   return Object.keys(S.cards).filter(function (id) { return REG[id] && S.cards[id].due <= now; }).sort(function (a, b) { return S.cards[a].due - S.cards[b].due; });
 };
 Items.learnedCount = function () { return Object.keys(S.cards).filter(function (id) { return REG[id]; }).length; };
-Items.kindName = { word: "单词", chunk: "句块", aussie: "澳洲说法" };
+Items.kindName = { word: "单词", chunk: "句块", aussie: "澳洲说法", upgrade: "词汇升级", idiom: "习语" };
 
 // ------------------------------------------------------------------ native bridge plumbing
 var NB = G.NativeBridge || null;
@@ -279,6 +292,7 @@ var SAYFIX = [
   [/\bsmoko\b/gi, "smoke oh"], [/\bStraya\b/g, "Strayah"], [/\bbikkie\b/gi, "bickie"], [/\bbrekky\b/gi, "brekkie"],
   [/\bwoop woop\b/gi, "whoop whoop"], [/\btriple zero\b/gi, "triple zero"], [/\b000\b/g, "triple zero"],
   [/\bWWCC\b/g, "Working with Children Check"], [/\bentrée/gi, "ontray"], [/\bJP\b/g, "J P"], [/\bRBT\b/g, "R B T"],
+  [/\bU-ey\b/g, "you-ee"], [/\bATO\b/g, "A T O"], [/\bGP\b/g, "G P"],
   [/\bM4\b/g, "M four"], [/\bAMEP\b/g, "A M E P"], [/\bIELTS\b/g, "eye elts"], [/\bNRL\b/g, "N R L"], [/\bAFL\b/g, "A F L"]
 ];
 TTS.fix = function (text) { var t = String(text || ""); SAYFIX.forEach(function (r) { t = t.replace(r[0], r[1]); }); return t; };
@@ -481,7 +495,7 @@ function lev(a, b) {
 function same(a, b) { if (a === b) return true; if (a.length >= 4 && b.length >= 4 && lev(a, b) <= 1) return true; if (a.length >= 7 && lev(a, b) <= 2) return true; return false; }
 // 离线识别模型词表里没有的澳洲词（这些词不计分，显示为灰色）
 Score.OOV = {};
-"abouts,afterpay,ambo,ambos,amep,bikkie,blacktown,blowie,blowies,bonzer,brekkie,brekky,bsb,bunnings,bushwalk,centrelink,chatswood,choccy,chockers,cobber,cossie,dacks,daintree,defo,didja,dinkum,doona,dunny,eftpos,entr,esky,galah,garbos,gday,ielts,kookaburras,maccas,mfour,mozzie,mozzies,mygov,nbn,ninea,panadol,parkrun,payid,payslip,povo,pressie,rbt,rdo,redback,redbacks,rellie,rellies,relo,rockmelon,smoko,snorkelled,spag,straya,sunnies,tafe,tfn,toastie,trackie,trackies,trackwork,tradie,troppo,tuckshop,vinnies,wwcc,yakka".split(",").forEach(function (w) { Score.OOV[w] = 1; });
+"abouts,afterpay,gutser,unpatrolled,ambo,ambos,amep,bikkie,blacktown,blowie,blowies,bonzer,brekkie,brekky,bsb,bunnings,bushwalk,centrelink,chatswood,choccy,chockers,cobber,cossie,dacks,daintree,defo,didja,dinkum,doona,dunny,eftpos,entr,esky,galah,garbos,gday,ielts,kookaburras,maccas,mfour,mozzie,mozzies,mygov,nbn,ninea,panadol,parkrun,payid,payslip,povo,pressie,rbt,rdo,redback,redbacks,rellie,rellies,relo,rockmelon,smoko,snorkelled,spag,straya,sunnies,tafe,tfn,toastie,trackie,trackies,trackwork,tradie,troppo,tuckshop,vinnies,wwcc,yakka".split(",").forEach(function (w) { Score.OOV[w] = 1; });
 // 功能词（冠词、介词、助动词等）权重减半：外国人最容易被吞掉，也最不影响听懂
 var FUNC = {};
 "a,an,the,at,to,of,for,in,on,and,or,is,are,am,was,i,it,do,does,did,can,could,would,will,be,you,me,my,your,have,has,had,that,this,with,from,by,as,so,but,there,we,he,she,they,them,us,just,some,any,not".split(",").forEach(function (w) { FUNC[w] = 1; });

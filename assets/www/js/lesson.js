@@ -186,14 +186,16 @@ T.dialog = {
 
 T.intro = {
   body: function (ex) {
-    var it = ex.item, kindName = { word: "新单词", chunk: "新句块", aussie: "澳洲说法" }[it.kind] || "新内容";
-    var h = '<div class="intro-card"><div class="kind"><span class="chip ' + (it.kind === "aussie" ? "gold" : "pri") + '">' + kindName + '</span></div>' +
-      '<div class="row" style="justify-content:center">' + audioBtns(it.en) + '</div>' +
+    var it = ex.item, kindName = it.root ? "词根 " + it.root + " = " + it.rootMean : it.kind === "idiom" ? (it.oz ? "澳洲习语" : "地道习语") : ({ word: "新单词", chunk: "新句块", aussie: "澳洲说法", upgrade: "词汇升级" }[it.kind] || "新内容");
+    var h = '<div class="intro-card"><div class="kind"><span class="chip ' + (it.kind === "aussie" || it.oz ? "gold" : "pri") + '">' + esc(kindName) + '</span></div>';
+    if (it.kind === "upgrade") h += Lesson.sayCard(it);
+    h += '<div class="row" style="justify-content:center">' + audioBtns(it.en) + '</div>' +
       '<div class="word en">' + esc(it.en) + '</div>' + (it.ipa ? '<div class="ipa">/' + esc(it.ipa) + '/</div>' : '') +
       '<div class="meaning">' + esc(it.zh) + '</div>';
+    if (it.parts) h += '<div class="box root-box"><div class="lbl">' + I("bulb") + '词根拆解</div>' + esc(it.parts) + '</div>';
     if (it.ex) h += '<div class="box"><div class="lbl">例句</div><div class="ex-line">' + miniSay(it.ex) + '<div><div class="en">' + esc(it.ex) + '</div>' + (it.exZh ? '<div class="small muted">' + esc(it.exZh) + '</div>' : '') + '</div></div></div>';
     if (it.note) h += '<div class="box note"><div class="lbl">' + I("info") + '用法</div>' + esc(it.note) + '</div>';
-    if (it.tip) h += '<div class="box tip"><div class="lbl">' + I("bulb") + '记忆技巧</div>' + esc(it.tip) + '</div>';
+    if (it.tip && !it.parts) h += '<div class="box tip"><div class="lbl">' + I("bulb") + '记忆技巧</div>' + esc(it.tip) + '</div>';
     return h + '</div>';
   },
   mount: function (ex) { autoSay(ex.item.en); }
@@ -704,13 +706,42 @@ B.itemsLesson = function (items) {
   U.pick(items, 2).forEach(function (x) { ex.push({ type: "speak", en: x.ex && isWord ? x.ex : x.en, zh: x.ex && isWord ? x.exZh : x.zh }); });
   return ex;
 };
+Lesson.sayCard = function (it) {
+  return '<div class="say-card"><div class="sc-col"><span class="sc-tag no">Don\'t say</span><div class="sc-w en">' + esc(it.plain) + '</div></div>' +
+    '<div class="sc-arrow">→</div><div class="sc-col"><span class="sc-tag yes">Say</span><div class="sc-w en yes">' + esc(it.en) + '</div></div></div>';
+};
+function mcUpgrade(it, pool, cardId) {
+  var d = U.pick(pool.filter(function (e) { return e !== it.en; }), 3), all = U.shuffle([it.en].concat(d));
+  return { type: "mc", q: "别再说 “" + it.plain + "”，换成更地道的说法：", prompt: it.zh, opts: all, ans: all.indexOf(it.en), optLang: "en", cardId: cardId, why: it.note };
+}
+function upgradePool() { var p = []; (LIB.upgrades || []).forEach(function (g) { g.items.forEach(function (x) { p.push(x.en); }); }); return p; }
+function idiomPool(f) { var p = []; (LIB.idioms || []).forEach(function (g) { g.items.forEach(function (x) { p.push(x[f]); }); }); return p; }
+// 词汇升级 / 词根 / 习语 卡片课
+B.cardLesson = function (items, family) {
+  var ex = [], kind = items[0].kind;
+  var enPool = kind === "upgrade" ? upgradePool() : kind === "idiom" ? idiomPool("en") : (family || []).map(function (x) { return x.en; }).concat(allWordsEn());
+  var zhPool = kind === "idiom" ? idiomPool("zh") : kind === "word" && family ? family.map(function (x) { return x.zh; }).concat(allWordsZh()) : allWordsZh();
+  if (kind === "word" && family) { var r = items[0]; ex.push({ type: "tip", title: "词根 " + r.root + " = " + r.rootMean, body: "记住一个词根，就能猜出一串单词的意思。这一组单词都带 “" + r.root + "”：" + family.map(function (x) { return x.en; }).join("、") + "。先看拆解，再听、再说。" }); }
+  for (var i = 0; i < items.length; i += 2) {
+    var a = items[i], b = items[i + 1];
+    ex.push({ type: "intro", item: a }); if (b) ex.push({ type: "intro", item: b });
+    if (kind === "upgrade") { ex.push(mcUpgrade(a, enPool)); if (b) ex.push(mcEn2Zh(b, zhPool, { listen: true })); }
+    else { ex.push(mcEn2Zh(a, zhPool, { listen: true })); if (b) ex.push(mcZh2En(b, enPool)); }
+  }
+  if (items.length >= 4) ex.push({ type: "match", pairs: U.pick(items, Math.min(5, items.length)).map(function (x) { return [kind === "upgrade" ? x.plain : x.en, kind === "upgrade" ? x.en : x.zh]; }) });
+  U.pick(items, Math.min(3, items.length)).forEach(function (x) { ex.push({ type: "speak", en: x.ex || x.en, zh: x.exZh || x.zh }); });
+  return ex;
+};
 // review session from due cards
 B.review = function (ids) {
   var ex = [];
   ids.forEach(function (id, k) {
     var it = Items.get(id); if (!it) return;
     var r = k % 3;
-    if (it.kind === "word" && r === 0) ex.push(mcEn2Zh(it, allWordsZh(), { listen: true, cardId: id }));
+    if (it.kind === "upgrade" && r !== 2) ex.push(mcUpgrade(it, upgradePool(), id));
+    else if (it.kind === "idiom" && r === 0) ex.push(mcEn2Zh(it, idiomPool("zh"), { listen: true, cardId: id }));
+    else if (it.kind === "idiom" && r === 1) ex.push(mcZh2En(it, idiomPool("en"), id));
+    else if (it.kind === "word" && r === 0) ex.push(mcEn2Zh(it, allWordsZh(), { listen: true, cardId: id }));
     else if (it.kind === "word" && r === 1) ex.push(mcZh2En(it, allWordsEn(), id));
     else if (it.kind === "chunk" && r === 1 && toks(it.en).length <= 9) { ex.push({ type: "build", target: it.en, zh: it.zh, cardId: id }); }
     else ex.push({ type: "recall", item: it, cardId: id, dir: (k % 2 ? "zh" : "en") });
