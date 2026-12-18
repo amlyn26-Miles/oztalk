@@ -277,8 +277,19 @@ Pages.onboard = function () {
 // ---- v1.6 情景分级、5 分钟快练、易错本、记忆技巧
 function levelsOf(uid) { return (LIB.levels || []).filter(function (lv) { return lv.u === uid; }); }
 function unitIndex(uid) { var k = -1; UNITS.forEach(function (u, i) { if (u.id === uid) k = i; }); return k; }
+var UNIT_CAT = { u1: "社交和文化", u2: "日常生活", u3: "日常生活", u4: "医疗和健康", u5: "日常生活", u6: "家庭和孩子", u7: "交通和出行", u8: "住房和家居", u9: "学习和工作", u10: "社交和文化", u11: "钱和账单", u12: "医疗和健康", u13: "日常生活", u14: "日常生活", u15: "钱和账单", u16: "日常生活", u17: "安全和紧急", u18: "学习和工作", u19: "社区和政府", u20: "交通和出行", u21: "住房和家居", u22: "交通和出行", u23: "社交和文化", u24: "社交和文化", u25: "学习和工作", u26: "社交和文化", u27: "学习和工作", u28: "学习和工作", u29: "学习和工作", u30: "社交和文化", u31: "社区和政府", u32: "社交和文化" };
+var SCENE_CATS = ["日常生活", "医疗和健康", "家庭和孩子", "住房和家居", "交通和出行", "学习和工作", "钱和账单", "社区和政府", "安全和紧急", "社交和文化"];
+// 所有场景：课程单元里的 + 独立场景（LIB.scenes）
+function allScenes() {
+  var out = [];
+  UNITS.forEach(function (u) { if (levelsOf(u.id).length) out.push({ id: u.id, title: u.title, emoji: App.unitEmoji(u), cat: UNIT_CAT[u.id] || "日常生活", unit: true }); });
+  (LIB.scenes || []).forEach(function (s) { out.push({ id: s.id, title: s.title, emoji: s.emoji, cat: s.cat, from: s.from }); });
+  return out;
+}
+App.allScenes = allScenes;
 function tierRow(uid) {
-  var ui = unitIndex(uid), lvs = levelsOf(uid); if (ui < 0 || !lvs.length) return "";
+  var ui = unitIndex(uid), lvs = levelsOf(uid); if (!lvs.length) return "";
+  if (ui < 0) return '<div class="tier-row">' + lvs.map(function (lv) { var sc = S.lv[lv.id]; return '<button class="tier-btn t' + lv.tier + (sc ? " done" : "") + '" data-a="startLevel" data-l="' + lv.id + '"><b>' + Lesson.tierName(lv.tier) + '</b>' + (sc ? sc + " 分" : esc(lv.title)) + '</button>'; }).join("") + '</div>';
   var b = Prog.unit(uid).sc || Prog.unit(uid).quiz || 0;
   return '<div class="tier-row"><button class="tier-btn t1' + (b ? " done" : "") + '" data-a="startScenario" data-u="' + ui + '"><b>基础</b>' + (b ? b + " 分" : "标准对话") + '</button>' +
     lvs.map(function (lv) { var sc = S.lv[lv.id]; return '<button class="tier-btn t' + lv.tier + (sc ? " done" : "") + '" data-a="startLevel" data-l="' + lv.id + '"><b>' + Lesson.tierName(lv.tier) + '</b>' + (sc ? sc + " 分" : esc(lv.title)) + '</button>'; }).join("") + '</div>';
@@ -330,7 +341,7 @@ Pages.practice = function () {
     ["roots", "🌱", "词根记单词", "记一个词根，认识一串单词"],
     ["idioms", "🎯", "地道习语", "常用习语 + 澳洲特色习语，带音标和例句"],
     ["phrases", "💬", "常用短语", "句块、常用句、澳洲口语"],
-    ["scenarios", "🎭", "情景模拟", "基础 → 进阶 → 高阶：同一场景越来越接近真实生活"],
+    ["scenarios", "🎭", "情景模拟", "48 个生活场景，每个分基础、进阶、高阶三关"],
     ["dialogues", "🗣️", "英语对话", "听对话、逐句跟读、角色扮演"],
     ["pron", "🦘", "澳音训练", "8 节课听懂澳洲口音"],
     ["methods", "🧠", "记忆方法和技巧", "给上班、带家人的你：碎片时间也能记得牢"],
@@ -531,10 +542,17 @@ Pages.idioms = function () {
 };
 Pages.scenarios = function () {
   var h = sub("情景模拟") + '<div class="wrap"><div class="box tip" style="margin-bottom:12px"><div class="lbl">' + I("bulb") + '怎么练</div>把自己放进场景里：先读情景，听对方说什么，再选最自然、最地道的回答。每题都有解析，告诉你澳洲人为什么这么说。</div>';
-  var seen = {};
-  h += '<div class="sec-title">情景分级：基础 → 进阶 → 高阶</div><div class="small muted" style="margin:0 4px 10px">现实生活不会照着课本走：价格扫错、送错货、被转接、押金被扣……同一个场景分三级，越往后越真实，需要你说明情况、讲道理、坚持立场。</div>';
-  (LIB.levels || []).forEach(function (lv) { if (seen[lv.u]) return; seen[lv.u] = 1; var u = UNITS[unitIndex(lv.u)]; if (!u) return;
-    h += '<div class="card"><div class="row"><span class="emoji">' + App.unitEmoji(u) + '</span><b class="grow">' + esc(u.title) + '</b></div>' + tierRow(lv.u) + '</div>'; });
+  var scs = allScenes(), cur = App.seg.sc || "全部", done = 0;
+  App.after = function () { var c = U.$(".cat-chip.on"); if (c && c.parentNode) c.parentNode.scrollLeft = Math.max(0, c.offsetLeft - 16); };
+  scs.forEach(function (s) { levelsOf(s.id).forEach(function (lv) { if (S.lv[lv.id]) done++; }); });
+  h += '<div class="sec-title">' + scs.length + ' 个生活场景 · 每个三关：基础 → 进阶 → 高阶</div><div class="small muted" style="margin:0 4px 10px">现实生活不会照着课本走：价格扫错、送错货、被警察拦下、押金被扣、接到诈骗电话……越往后越真实，需要你说明情况、讲道理、坚持立场。已完成 ' + done + ' 关。</div>';
+  h += '<div class="chips-scroll">' + ["全部"].concat(SCENE_CATS).map(function (c) { var n = c === "全部" ? scs.length : scs.filter(function (s) { return s.cat === c; }).length; return n ? '<button class="cat-chip' + (cur === c ? " on" : "") + '" data-a="scCat" data-v="' + c + '">' + c + ' ' + n + '</button>' : ''; }).join("") + '</div>';
+  SCENE_CATS.forEach(function (c) {
+    if (cur !== "全部" && cur !== c) return;
+    var list = scs.filter(function (s) { return s.cat === c; }); if (!list.length) return;
+    h += '<div class="sec-title">' + c + '</div>';
+    list.forEach(function (s) { h += '<div class="card scene-card"><div class="row"><span class="emoji">' + s.emoji + '</span><b class="grow">' + esc(s.title) + '</b>' + (s.from ? '<span class="chip gold">' + esc(s.from) + '</span>' : '') + '</div>' + tierRow(s.id) + '</div>'; });
+  });
   h += '<div class="sec-title">全部单元的基础情景</div><div class="list">';
   UNITS.forEach(function (u, i) {
     var best = Prog.unit(u.id).sc || 0;
@@ -703,10 +721,11 @@ var ACT = App.actions = {
     if (g.tafe && g.tafe.drill) U.pick(g.tafe.drill, 3).forEach(function (d, k) { exs.splice(Math.min(exs.length, 2 + k * 3), 0, Lesson.drillEx(d)); });
     Lesson.start({ title: g.title, exercises: exs, kind: "review", requeue: false, xp: 5 });
   },
+  scCat: function (el) { App.seg.sc = el.dataset.v; App.render(); },
   startLevel: function (el) {
     var lv = null; (LIB.levels || []).forEach(function (x) { if (x.id === el.dataset.l) lv = x; }); if (!lv) return;
     dlgStop();
-    Lesson.start({ title: Lesson.tierName(lv.tier) + "情景", exercises: Lesson.build.level(lv), kind: "learn", requeue: true, xp: lv.tier === 3 ? 20 : 15,
+    Lesson.start({ title: Lesson.tierName(lv.tier) + "情景", exercises: Lesson.build.level(lv), kind: "learn", requeue: true, xp: [0, 10, 15, 20][lv.tier],
       onFinish: function (r) { S.lv[lv.id] = Math.max(S.lv[lv.id] || 0, r.score); Items.learn(lv.items.map(function (x) { return x.id; })); } });
   },
   startQuick: function () {

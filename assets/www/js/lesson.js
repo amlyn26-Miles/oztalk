@@ -891,13 +891,13 @@ B.story = function (st) {
 // 情景进阶 / 高阶：同一场景更真实、更复杂的版本
 Lesson.tierName = function (t) { return t === 2 ? "进阶" : t === 3 ? "高阶" : "基础"; };
 function levelUnit(lv) {
-  return { id: "lv-" + lv.id, n: 0, title: lv.title, titleEn: lv.title, level: Lesson.tierName(lv.tier), goal: lv.scene, color: lv.tier === 3 ? "#7C5CFC" : "#ff9600",
+  return { id: "lv-" + lv.id, n: 0, title: lv.title, titleEn: lv.title, level: Lesson.tierName(lv.tier), goal: lv.scene, color: lv.tier === 3 ? "#7C5CFC" : lv.tier === 2 ? "#ff9600" : "#12A16B",
     dialogue: { title: lv.title, scene: lv.scene, roles: { A: lv.roles.A, B: "你" }, lines: lv.lines.map(function (l) { return { r: l[0], en: l[1], zh: l[2] }; }) } };
 }
 function levelPool() { var p = []; (LIB.levels || []).forEach(function (x) { x.lines.forEach(function (l) { if (l[0] === "B") p.push(l[1]); }); }); return p; }
 B.level = function (lv) {
   var ex = [], unit = levelUnit(lv), P = kindPools(), items = lv.items, who = { A: lv.roles.A, B: "你" };
-  ex.push({ type: "tip", title: Lesson.tierName(lv.tier) + "情景：" + lv.title, body: lv.scene + "\n\n" + (lv.tier === 2 ? "进阶版：事情没那么顺利，会出点小状况。你要多说几句、说明情况、礼貌提出要求。" : "高阶版：真实生活里的麻烦事。你要讲清事实、拿出依据、坚持立场，还要保持礼貌。") + "\n\n先完整听一遍对话，再学 5 个关键表达，最后排序、快速反应、角色扮演。" });
+  ex.push({ type: "tip", title: Lesson.tierName(lv.tier) + "情景：" + lv.title, body: lv.scene + "\n\n" + (lv.tier === 1 ? "基础版：先把这个场景最常用的说法学会。" : lv.tier === 2 ? "进阶版：事情没那么顺利，会出点小状况。你要多说几句、说明情况、礼貌提出要求。" : "高阶版：真实生活里的麻烦事。你要讲清事实、拿出依据、坚持立场，还要保持礼貌。") + "\n\n先完整听一遍对话，再学 5 个关键表达，最后排序、快速反应、角色扮演。" });
   ex.push({ type: "dialog", unit: unit });
   items.forEach(function (it, i) {
     ex.push({ type: "intro", item: it });
@@ -907,10 +907,15 @@ B.level = function (lv) {
   // 对话排序：连续 4 句
   var n = Math.min(4, lv.lines.length), st = Math.floor(Math.random() * (lv.lines.length - n + 1));
   ex.push({ type: "order", ctx: lv.scene, lines: lv.lines.slice(st, st + n).map(function (l) { return [who[l[0]], l[1], l[2]]; }) });
+  var en = [], hideK = -1, timeK = -1;
+  lv.quiz.forEach(function (q, k) { if (!/[一-龥]/.test(q[2][0])) en.push(k); });
+  en.forEach(function (k) { if (hideK < 0 && k > 0 && lv.quiz[k][1].charAt(0) !== "(") hideK = k; });
+  en.forEach(function (k) { if (timeK < 0 && k !== hideK && k > 0) timeK = k; });
+  if (timeK < 0) en.forEach(function (k) { if (timeK < 0 && k !== hideK) timeK = k; });
   lv.quiz.forEach(function (q, k) {
     var e = { type: "scenario", ctx: q[0], say: q[1], opts: q[2], a: q[3], why: q[4], order: U.shuffle(q[2].map(function (o, i) { return i; })), zhOpts: /[一-龥]/.test(q[2][0]) };
-    if (k === 1 && !e.zhOpts) e.hide = true;
-    if (k === 2 && !e.zhOpts) e.timer = 15;
+    if (k === hideK) e.hide = true;
+    if (k === timeK) e.timer = 15;
     ex.push(e);
   });
   ex.push({ type: "match", pairs: items.map(function (x) { return [x.en, x.zh]; }) });

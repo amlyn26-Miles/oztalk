@@ -12,17 +12,21 @@ function ok(n, c, i) { if (!c) fails++; console.log((c ? 'PASS ' : 'FAIL ') + n 
     const reg = await page.evaluate(() => {
       const lv = LIB.levels, items = Items.all().filter(x => x.id.startsWith('l:'));
       const units = new Set(lv.map(x => x.u)), bad = [];
-      lv.forEach(x => { if (!UNITS.find(u => u.id === x.u)) bad.push('unit ' + x.u); x.quiz.forEach((q, i) => { if (q[2].length !== 3 || q[3] < 0 || q[3] > 2) bad.push(x.id + ' q' + i); }); if (x.lines.some(l => !['A', 'B'].includes(l[0]) || !l[1] || !l[2])) bad.push(x.id + ' line'); if (x.keys.length !== 5) bad.push(x.id + ' keys'); });
+      lv.forEach(x => { if (!UNITS.find(u => u.id === x.u) && !LIB.scenes.find(c => c.id === x.u)) bad.push('unit ' + x.u); if (lv.filter(y => y.id === x.id).length > 1) bad.push('dup ' + x.id); x.quiz.forEach((q, i) => { if (q[2].length !== 3 || q[3] < 0 || q[3] > 2) bad.push(x.id + ' q' + i); }); if (x.lines.some(l => !['A', 'B'].includes(l[0]) || !l[1] || !l[2])) bad.push(x.id + ' line'); if (x.keys.length !== 5) bad.push(x.id + ' keys'); });
       return { n: lv.length, units: units.size, items: items.length, bad, tips: LIB.memTips.length, ex: items.filter(x => x.ex).length };
     });
-    ok('levels registered ' + tag, reg.n === 24 && reg.units === 12 && reg.items === 120 && !reg.bad.length && reg.tips === 12, JSON.stringify(reg));
+    ok('levels registered ' + tag, reg.n === 112 && reg.units === 48 && reg.items === 560 && !reg.bad.length && reg.tips === 12, JSON.stringify(reg));
     // scenarios page shows tier rows
     await page.evaluate(() => { App.tab = 'practice'; App.render(); });
     await T.click(page, '[data-v="scenarios"]'); await T.sleep(300);
-    ok('scenarios page tiers', await page.evaluate(() => document.querySelectorAll('[data-a="startLevel"]').length === 24 && document.querySelectorAll('.tier-btn.t1').length === 12));
+    ok('scenarios page tiers', await page.evaluate(() => document.querySelectorAll('[data-a="startLevel"]').length === 112 && document.querySelectorAll('.tier-btn.t1').length === 48 && document.querySelectorAll('.scene-card').length === 48));
     await page.screenshot({ path: T.SHOTS + 'G_scen_' + tag + '.png' });
+    await T.click(page, '[data-a="scCat"][data-v="安全和紧急"]'); await T.sleep(200);
+    ok('category filter', await page.evaluate(() => document.querySelectorAll('.scene-card').length === 4), await page.evaluate(() => document.querySelectorAll('.scene-card').length));
+    await page.screenshot({ path: T.SHOTS + 'G_cat_' + tag + '.png' });
+    await T.click(page, '[data-a="scCat"][data-v="全部"]'); await T.sleep(200);
     // play every level? two per viewport + spot check
-    const ids = tag === 412 ? ['u2-2', 'u2-3', 'u8-3', 'u14-3', 'u5-3', 'u4-2'] : ['u9-3', 'u11-2', 'u15-3'];
+    const ids = tag === 412 ? ['u2-2', 'u2-3', 'police-1', 'police-3', 'scam-2', 'u30-3', 'u17-3', 'burglary-3', 'tafe-1'] : ['u9-3', 'u11-2', 'u15-3', 'ed-2', 'u25-2', 'driving-2'];
     for (const id of ids) {
       await page.evaluate(() => { App.mode = 'main'; App.stack = []; App.go('scenarios'); }); await T.sleep(200);
       await T.click(page, `[data-a="startLevel"][data-l="${id}"]`); await T.sleep(300);
@@ -36,7 +40,7 @@ function ok(n, c, i) { if (!c) fails++; console.log((c ? 'PASS ' : 'FAIL ') + n 
       await T.solveLesson(page, 'wrong-first', log);
       await T.sleep(400);
       const r = await page.evaluate((id) => ({ sc: S.lv[id], cards: Object.keys(S.cards).filter(k => k.startsWith('l:' + id + ':')).length }), id);
-      ok('level ' + id + ' ' + tag, r.sc > 0 && r.cards === 5 && types.includes('order') && types.includes('scenario:t') && types.includes('scenario:h') && types.includes('roleplay') && types.includes('match'), JSON.stringify(r) + ' ' + [...new Set(types)].join(','));
+      ok('level ' + id + ' ' + tag, r.sc > 0 && r.cards === 5 && types.includes('order') && (types.includes('scenario:t') || types.includes('scenario:h')) && types.includes('roleplay') && types.includes('match'), JSON.stringify(r) + ' ' + [...new Set(types)].join(','));
       await T.click(page, '[data-a="lessonDone"]').catch(() => {});
     }
     // timeout path on timed question

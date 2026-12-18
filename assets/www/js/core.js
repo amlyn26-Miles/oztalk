@@ -230,7 +230,7 @@ Items.build = function () {
   (LIB.levels || []).forEach(function (lv) {
     lv.id = lv.u + "-" + lv.tier;
     lv.items = lv.keys.map(function (k, i) { var id = "l:" + lv.id + ":" + i;
-      var o = { id: id, kind: "chunk", en: k[0], zh: k[1], note: k[2] || "", src: (lv.tier === 2 ? "进阶情景 · " : "高阶情景 · ") + lv.title, lv: lv.id };
+      var o = { id: id, kind: "chunk", en: k[0], zh: k[1], note: k[2] || "", src: (["", "基础情景 · ", "进阶情景 · ", "高阶情景 · "][lv.tier]) + lv.title, lv: lv.id };
       lv.lines.forEach(function (l) { if (!o.ex && l[1] !== o.en && l[1].toLowerCase().indexOf(o.en.replace(/[.?!…]+$/, "").replace(/\s*…$/, "").toLowerCase().slice(0, 18)) >= 0) { o.ex = l[1]; o.exZh = l[2]; } });
       REG[id] = o; return o; });
   });
@@ -512,7 +512,7 @@ Score.norm = function (s) {
   s = s.replace(/g'day/g, "gday").replace(/good day/g, "gday").replace(/\bokay\b/g, "ok");
   s = s.replace(/can't/g, "can not").replace(/won't/g, "will not").replace(/n't/g, " not").replace(/'m/g, " am").replace(/'re/g, " are").replace(/'ve/g, " have").replace(/'ll/g, " will").replace(/'d/g, " would").replace(/(\w)'s/g, "$1 is");
   s = s.replace(/-/g, " ").replace(/[^a-z' ]+/g, " ").replace(/'/g, "");
-  s = s.replace(/\bneighbour/g, "neighbor");
+  s = s.replace(/\bneighbour/g, "neighbor").replace(/\bmum(s?)\b/g, "mom$1");
   return s.split(/\s+/).filter(Boolean);
 };
 function lev(a, b) {
@@ -524,7 +524,7 @@ function lev(a, b) {
 function same(a, b) { if (a === b) return true; if (a.length >= 4 && b.length >= 4 && lev(a, b) <= 1) return true; if (a.length >= 7 && lev(a, b) <= 2) return true; return false; }
 // 离线识别模型词表里没有的澳洲词（这些词不计分，显示为灰色）
 Score.OOV = {};
-"abouts,barramundi,cleaner,flybuys,lucy,lucys,afterpay,gutser,chooks,chippie,ekka,housefly,houseflies,eal,erhu,lamington,showbags,hillview,bogong,policelink,sunnybank,unpatrolled,ambo,ambos,amep,bikkie,blacktown,blowie,blowies,bonzer,brekkie,brekky,bsb,bunnings,bushwalk,centrelink,chatswood,choccy,chockers,cobber,cossie,dacks,daintree,defo,didja,dinkum,doona,dunny,eftpos,entr,esky,galah,garbos,gday,ielts,kookaburras,maccas,mfour,mozzie,mozzies,mygov,nbn,ninea,panadol,parkrun,payid,payslip,povo,pressie,rbt,rdo,redback,redbacks,rellie,rellies,relo,rockmelon,smoko,snorkelled,spag,straya,sunnies,tafe,tfn,toastie,trackie,trackies,trackwork,tradie,troppo,tuckshop,vinnies,wwcc,yakka".split(",").forEach(function (w) { Score.OOV[w] = 1; });
+"abouts,beenleigh,cakeage,colorbond,ppsr,qbcc,regas,scamwatch,workcover,barramundi,cleaner,flybuys,lucy,lucys,afterpay,gutser,chooks,chippie,ekka,housefly,houseflies,eal,erhu,lamington,showbags,hillview,bogong,policelink,sunnybank,unpatrolled,ambo,ambos,amep,bikkie,blacktown,blowie,blowies,bonzer,brekkie,brekky,bsb,bunnings,bushwalk,centrelink,chatswood,choccy,chockers,cobber,cossie,dacks,daintree,defo,didja,dinkum,doona,dunny,eftpos,entr,esky,galah,garbos,gday,ielts,kookaburras,maccas,mfour,mozzie,mozzies,mygov,nbn,ninea,panadol,parkrun,payid,payslip,povo,pressie,rbt,rdo,redback,redbacks,rellie,rellies,relo,rockmelon,smoko,snorkelled,spag,straya,sunnies,tafe,tfn,toastie,trackie,trackies,trackwork,tradie,troppo,tuckshop,vinnies,wwcc,yakka".split(",").forEach(function (w) { Score.OOV[w] = 1; });
 // 功能词（冠词、介词、助动词等）权重减半：外国人最容易被吞掉，也最不影响听懂
 var FUNC = {};
 "a,an,the,at,to,of,for,in,on,and,or,is,are,am,was,i,it,do,does,did,can,could,would,will,be,you,me,my,your,have,has,had,that,this,with,from,by,as,so,but,there,we,he,she,they,them,us,just,some,any,not".split(",").forEach(function (w) { FUNC[w] = 1; });
