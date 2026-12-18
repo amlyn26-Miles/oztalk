@@ -308,6 +308,7 @@ Pages.learn = function () {
     (tx >= S.goal ? "今天的目标完成啦！继续保持 🔥" : (st ? "已连续学习 " + st + " 天，别断了！" : "学一课就能开始连续打卡")) + '</div></div>' +
     (due ? '<button class="btn sm gold" data-a="startReview">复习 ' + due + '</button>' : '') + '</div>';
   h += '<div class="card dsent">' + dsBody(ds) + '</div>';
+  h += Checkin.card();
   h += quickCard();
   h += ptCard();
   var c = Prog.current();
@@ -420,7 +421,7 @@ Pages.me = function () {
   var wk = ["日", "一", "二", "三", "四", "五", "六"];
   h += '<div class="card"><div class="row"><b class="grow">最近 7 天</b><span class="small muted">目标 ' + S.goal + ' XP/天</span></div><div class="bars">' +
     days.map(function (x) { var p = x[0].split("-"); var dd = new Date(+p[0], +p[1] - 1, +p[2]); return '<div class="bar"><div class="n">' + (x[1] || "") + '</div><div class="b ' + (x[1] ? "" : "zero") + '" style="height:' + Math.max(3, Math.round(80 * x[1] / max)) + 'px;' + (x[1] >= S.goal ? "" : (x[1] ? "opacity:.55" : "")) + '"></div><div class="d">' + (x[0] === U.today() ? "今天" : "周" + wk[dd.getDay()]) + '</div></div>'; }).join("") + '</div></div>';
-  h += '<div class="card"><b>成就</b><div class="badges" style="margin-top:12px">' + BADGES.map(function (b) { var on = b[2](); return '<div class="badge ' + (on ? "" : "off") + '"><div class="e">' + b[0] + '</div>' + b[1] + '</div>'; }).join("") + '</div></div>';
+  h += Checkin.meCard();
   // voice status
   var acc2 = TTS.accent(), asr = ASR.available(), mode = ASR.resolveMode();
   h += '<div class="sec-title">语音</div>';

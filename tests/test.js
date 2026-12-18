@@ -12,6 +12,7 @@ async function newPage(browser, opt) {
   const errors = [];
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.type() + ': ' + m.text()); });
+  await page.addInitScript('window.__noCelebrate = ' + (opt.celebrate ? 'false' : 'true') + ';');
   if (opt.native !== false) await page.addInitScript('window.__mockCfg = ' + JSON.stringify(opt.cfg || {}) + ';\n' + mock);
   if (opt.storage) await page.addInitScript('try{localStorage.setItem("oztalk.v1", ' + JSON.stringify(opt.storage) + ')}catch(e){}');
   await page.goto(URL);
