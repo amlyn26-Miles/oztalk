@@ -1,0 +1,4 @@
+build/
+tools/release.keystore
+*.keystore
+android.jar

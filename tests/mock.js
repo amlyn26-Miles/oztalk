@@ -27,6 +27,7 @@
     stopListen: function(){}, cancelListen: function(){},
     offlinePrepare: function(){ window.__calls.push(['offPrep']); if (cfg.offline === 'loading') setTimeout(function(){ cfg.offline = 'ready'; }, 200); },
     offlineStop: function(){}, offlineCancel: function(){},
+    setReminder: function(h, m){ (window.__calls = window.__calls || []).push(['setReminder', h, m]); }, cancelReminder: function(){ (window.__calls = window.__calls || []).push(['cancelReminder']); },
     offlineDownload: function(){ window.__calls.push(['offDl']); cfg.offline = 'downloading'; var p = 0;
       var t = setInterval(function(){ p += 25;
         if (cfg.dlFail && p >= 50) { clearInterval(t); cfg.offline = 'dlerror'; cfg.dlFail = false; window.__native('offline', {type:'dlerror', code:'HTTP 403'}); return; }

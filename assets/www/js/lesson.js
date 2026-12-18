@@ -22,7 +22,7 @@ Lesson.start = function (opt) {
 };
 
 Lesson.quit = function () {
-  TTS.stop(); ASR.cancel();
+  stopTimer(); TTS.stop(); ASR.cancel();
   if (Rec.state === "rec") Rec.stop();
   L = null; G.App.exitLesson();
 };
@@ -42,10 +42,30 @@ function confirmQuit() {
 }
 
 function cur() { return L.items[L.idx]; }
-function isGraded(ex) { return ["mc", "build", "match", "speak", "roleplay", "recall", "scenario"].indexOf(ex.type) >= 0; }
+function isGraded(ex) { return ["mc", "build", "match", "speak", "roleplay", "recall", "scenario", "order"].indexOf(ex.type) >= 0; }
 
 // ------------------------------------------------------------------ render
+var qTimer = null;
+function stopTimer() { if (qTimer) { clearInterval(qTimer); qTimer = null; } }
+function startTimer(ex) {
+  var bar = U.$("#qtBar"), secs = ex.timer, t0 = Date.now();
+  qTimer = setInterval(function () {
+    if (!L || cur() !== ex || ex._s.done) { stopTimer(); return; }
+    var left = secs - (Date.now() - t0) / 1000;
+    if (bar) bar.style.width = Math.max(0, 100 * left / secs) + "%";
+    var n = U.$("#qtNum"); if (n) n.textContent = Math.max(0, Math.ceil(left));
+    if (left <= 0) {
+      stopTimer();
+      U.$$(".opt").forEach(function (b) { b.disabled = true; });
+      var right = ex.type === "scenario" ? ex.opts[ex.a] : ex.opts[ex.ans];
+      if (ex.type !== "scenario" || !ex.zhOpts) TTS.speak(right);
+      feedback(false, '<div class="en">' + esc(right) + '</div>' + (ex.why ? '<div class="small" style="margin-top:4px">' + esc(ex.why) + '</div>' : ''), { title: "时间到！正确答案：" });
+    }
+  }, 100);
+}
+function timerHTML(ex) { return ex.timer ? '<div class="qtimer"><div class="qt-track"><div id="qtBar" style="width:100%"></div></div><b id="qtNum">' + ex.timer + '</b></div>' : ''; }
 function render() {
+  stopTimer();
   if (!L) return;
   if (L.idx >= L.items.length) { finish(); return; }
   var ex = cur();
@@ -61,10 +81,12 @@ function render() {
   U.$("#view").innerHTML = html;
   U.$("#lbody").scrollTop = 0;
   if (T[ex.type].mount) T[ex.type].mount(ex);
+  if (ex.timer) startTimer(ex);
 }
 
 function foot(ex) {
   if (T[ex.type].foot) return T[ex.type].foot(ex);
+  if (ex.timer) return '<div class="center small muted" style="padding:10px 0">点选项即作答，凭第一反应</div>';
   if (!isGraded(ex)) return '<button class="btn" data-a="next">继续</button>';
   return '<button class="btn" id="checkBtn" data-a="check" disabled>检查</button>';
 }
@@ -72,7 +94,7 @@ function enableCheck(on) { var b = U.$("#checkBtn"); if (b) b.disabled = !on; }
 
 function feedback(ok, html, opts) {
   opts = opts || {};
-  var ex = cur(); ex._s.done = true;
+  var ex = cur(); ex._s.done = true; stopTimer();
   if (opts.graded !== false) grade(ex, ok);
   var fb = U.$("#fb");
   var title = ok ? (opts.title || praise()) : (opts.title || "正确答案：");
@@ -204,7 +226,7 @@ T.intro = {
 T.tip = {
   body: function (ex) {
     return '<div class="center" style="font-size:52px;margin-top:10px">💡</div><div class="q-title center">' + esc(ex.title) + '</div>' +
-      '<div class="box tip" style="font-size:16px;line-height:1.7">' + esc(ex.body) + '</div>';
+      '<div class="box tip" style="font-size:16px;line-height:1.7;white-space:pre-line">' + esc(ex.body) + '</div>';
   }
 };
 
@@ -229,7 +251,7 @@ Lesson.fill = function (pat, slot) {
 // multiple choice
 T.mc = {
   body: function (ex) {
-    var h = '<div class="q-title">' + esc(ex.q) + '</div>';
+    var h = timerHTML(ex) + '<div class="q-title">' + esc(ex.q) + '</div>';
     if (ex.ctx) h += '<div class="q-ctx">' + I("map") + '<div>' + esc(ex.ctx) + '</div></div>';
     if (ex.audio) h += '<div class="prompt-box">' + audioBtns(ex.audio) + (ex.showText ? '<div class="bubble en grow">' + esc(ex.audio) + '</div>' : '') + '</div>';
     else if (ex.prompt) h += '<div class="prompt-box"><div class="bubble grow ' + (ex.promptLang === "en" ? "en" : "") + '" style="font-size:19px;font-weight:700">' + esc(ex.prompt) + '</div></div>';
@@ -249,8 +271,10 @@ T.mc = {
 };
 T.scenario = {
   body: function (ex) {
-    var h = '<div class="q-title">情景：你会怎么说？</div><div class="q-ctx">' + I("map") + '<div>' + esc(ex.ctx) + '</div></div>';
-    if (ex.say) h += '<div class="dl A" style="margin-bottom:16px"><div class="av">' + I("users") + '</div><div class="bub"><div class="en">' + esc(ex.say) + '</div></div>' + miniSay(ex.say) + '</div>';
+    var listenOnly = ex.hide && ex.say && ex.say.charAt(0) !== "(";
+    var h = timerHTML(ex) + '<div class="q-title">' + (ex.timer ? "快速反应：" + ex.timer + " 秒内选出回答" : listenOnly ? "只听不看：对方说了什么？你怎么回？" : "情景：你会怎么说？") + '</div><div class="q-ctx">' + I("map") + '<div>' + esc(ex.ctx) + '</div></div>';
+    if (listenOnly) h += '<div class="prompt-box">' + audioBtns(ex.say) + '<button class="toggle" id="showSay" data-a="showSay">' + I("eye") + '看原文</button></div><div class="dl A hidden" id="sayText" style="margin-bottom:16px"><div class="av">' + I("users") + '</div><div class="bub"><div class="en">' + esc(ex.say) + '</div></div></div>';
+    else if (ex.say) h += '<div class="dl A" style="margin-bottom:16px"><div class="av">' + I("users") + '</div><div class="bub"><div class="en">' + esc(ex.say) + '</div></div>' + miniSay(ex.say) + '</div>';
     h += '<div class="opts">';
     ex.order.forEach(function (oi, i) { h += '<button class="opt ' + (ex.zhOpts ? "" : "en") + '" data-a="mcSel" data-i="' + i + '"><span class="k">' + (i + 1) + '</span><span>' + esc(ex.opts[oi]) + '</span></button>'; });
     return h + '</div>';
@@ -261,7 +285,8 @@ T.scenario = {
     var ok = ex._s.sel === correctPos;
     U.$$(".opt").forEach(function (b, i) { b.disabled = true; if (i === correctPos) b.classList.add("good"); else if (i === ex._s.sel) b.classList.add("bad"); });
     if (!ex.zhOpts) TTS.speak(ex.opts[ex.a]);
-    feedback(ok, (ok ? "" : '<div class="en">' + esc(ex.opts[ex.a]) + '</div>') + '<div class="small" style="margin-top:4px">' + esc(ex.why) + '</div>');
+    var st = U.$("#sayText"); if (st) st.classList.remove("hidden");
+    feedback(ok, (ok ? "" : '<div class="en">' + esc(ex.opts[ex.a]) + '</div>') + (ex.hide && ex.say ? '<div class="small en" style="margin-top:4px">对方说：' + esc(ex.say) + '</div>' : '') + '<div class="small" style="margin-top:4px">' + esc(ex.why) + '</div>');
   }
 };
 
@@ -371,8 +396,8 @@ T.roleplay = {
     ex._useChoice = mode !== "asr" || Date.now() < S.noSpeakUntil;
     if (ex._useChoice) {
       if (!ex._opts) {
-        var pool = [];
-        UNITS.forEach(function (x) { x.dialogue.lines.forEach(function (l) { if (l.r === "B" && l.en !== me.en) pool.push(l.en); }); });
+        var pool = (ex.pool || []).filter(function (e) { return e !== me.en; });
+        if (pool.length < 2) UNITS.forEach(function (x) { x.dialogue.lines.forEach(function (l) { if (l.r === "B" && l.en !== me.en) pool.push(l.en); }); });
         ex._opts = U.shuffle([me.en].concat(U.pick(pool, 2)));
       }
       h += '<div class="opts">';
@@ -400,6 +425,30 @@ T.roleplay = {
   }
 };
 function hint(en) { return toks(en).map(function (w, i) { return i < 2 ? w : w.charAt(0) + "…"; }).join(" "); }
+
+// 对话排序：把打乱的几句对话按顺序点出来
+T.order = {
+  body: function (ex) {
+    if (!ex._sh) { var n = ex.lines.length, sh; do { sh = U.shuffle(ex.lines.map(function (l, i) { return i; })); } while (n > 1 && sh.every(function (v, i) { return v === i; })); ex._sh = sh; }
+    ex._s.picked = [];
+    var h = '<div class="q-title">对话排序：按先后顺序点出这段对话</div>' + (ex.ctx ? '<div class="q-ctx">' + I("map") + '<div>' + esc(ex.ctx) + '</div></div>' : '') +
+      '<div class="ord-ans" id="ordAns"><div class="small faint center">从下面依次点选 ' + ex.lines.length + ' 句</div></div><div class="ord-pool" id="ordPool">';
+    ex._sh.forEach(function (li) { var l = ex.lines[li]; h += '<button class="ord-item" data-a="ordSel" data-i="' + li + '"><span class="who">' + esc(l[0]) + '</span><span class="en">' + esc(l[1]) + '</span></button>'; });
+    return h + '</div>';
+  },
+  check: function (ex) {
+    var ok = ex._s.picked.every(function (v, i) { return v === i; });
+    U.$$(".ord-item").forEach(function (b) { b.disabled = true; });
+    U.$$("#ordAns .ord-item").forEach(function (b, k) { b.classList.add(ex._s.picked[k] === k ? "good" : "bad"); });
+    feedback(ok, ok ? "" : ex.lines.map(function (l, i) { return '<div class="small"><b>' + (i + 1) + '.</b> <span class="en">' + esc(l[1]) + '</span>　' + esc(l[2] || "") + '</div>'; }).join(""), { title: ok ? "顺序完全正确！" : "正确顺序：" });
+  }
+};
+function renderOrder(ex) {
+  var a = U.$("#ordAns"); if (!a) return;
+  a.innerHTML = ex._s.picked.length ? ex._s.picked.map(function (li, k) { var l = ex.lines[li]; return '<button class="ord-item picked" data-a="ordUn" data-k="' + k + '"><span class="num">' + (k + 1) + '</span><span class="who">' + esc(l[0]) + '</span><span class="en">' + esc(l[1]) + '</span></button>'; }).join("") : '<div class="small faint center">从下面依次点选 ' + ex.lines.length + ' 句</div>';
+  U.$$("#ordPool .ord-item").forEach(function (b) { b.classList.toggle("used", ex._s.picked.indexOf(+b.dataset.i) >= 0); });
+  enableCheck(ex._s.picked.length === ex.lines.length);
+}
 
 // review flashcard (self-rated, FSRS)
 T.recall = {
@@ -550,9 +599,17 @@ var A = Lesson.actions = {
     var ex = cur(); if (ex._s.done) return;
     ex._s.sel = +el.dataset.i;
     U.$$(".opt").forEach(function (b) { b.classList.remove("sel"); }); el.classList.add("sel");
+    if (ex.timer) { G.haptic(); T[ex.type].check(ex); return; }
     if (ex.optLang === "en" || ex.type === "roleplay" || (ex.type === "scenario" && !ex.zhOpts)) TTS.speak(el.textContent.replace(/^\d/, ""));
     enableCheck(true); G.haptic();
   },
+  ordSel: function (el) {
+    var ex = cur(); if (ex._s.done) return; var i = +el.dataset.i;
+    if (ex._s.picked.indexOf(i) >= 0) return;
+    ex._s.picked.push(i); renderOrder(ex); TTS.speak(ex.lines[i][1]); G.haptic();
+  },
+  ordUn: function (el) { var ex = cur(); if (ex._s.done) return; ex._s.picked.splice(+el.dataset.k, 1); renderOrder(ex); },
+  showSay: function () { var t = U.$("#sayText"); if (t) t.classList.remove("hidden"); var b = U.$("#showSay"); if (b) b.classList.add("hidden"); },
   tile: function (el) {
     var ex = cur(); if (ex._s.done) return; var i = +el.dataset.i;
     if (ex._s.picked.indexOf(i) >= 0) return;
@@ -721,7 +778,7 @@ B.cardLesson = function (items, family) {
   var ex = [], kind = items[0].kind;
   var enPool = kind === "upgrade" ? upgradePool() : kind === "idiom" ? idiomPool("en") : (family || []).map(function (x) { return x.en; }).concat(allWordsEn());
   var zhPool = kind === "idiom" ? idiomPool("zh") : kind === "word" && family ? family.map(function (x) { return x.zh; }).concat(allWordsZh()) : allWordsZh();
-  if (kind === "word" && family) { var r = items[0]; ex.push({ type: "tip", title: "词根 " + r.root + " = " + r.rootMean, body: "记住一个词根，就能猜出一串单词的意思。这一组单词都带 “" + r.root + "”：" + family.map(function (x) { return x.en; }).join("、") + "。先看拆解，再听、再说。" }); }
+  if (kind === "word" && family && items[0].root) { var r = items[0]; ex.push({ type: "tip", title: "词根 " + r.root + " = " + r.rootMean, body: "记住一个词根，就能猜出一串单词的意思。这一组单词都带 “" + r.root + "”：" + family.map(function (x) { return x.en; }).join("、") + "。先看拆解，再听、再说。" }); }
   for (var i = 0; i < items.length; i += 2) {
     var a = items[i], b = items[i + 1];
     ex.push({ type: "intro", item: a }); if (b) ex.push({ type: "intro", item: b });
@@ -732,20 +789,147 @@ B.cardLesson = function (items, family) {
   U.pick(items, Math.min(3, items.length)).forEach(function (x) { ex.push({ type: "speak", en: x.ex || x.en, zh: x.exZh || x.zh }); });
   return ex;
 };
+// ---- 反复换题型：同一个知识点每次复习换一种题型出现（听辨、看中选英、填空、拼句、开口说、跟读、语法题、回忆）
+function hashId(id) { var h = 0; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return h; }
+function kindPools() {
+  var P = {};
+  Items.all().forEach(function (x) { var k = x.kind === "aussie" ? "chunk" : x.kind; (P[k] = P[k] || { en: [], zh: [] }); P[k].en.push(x.en); P[k].zh.push(x.zh); });
+  return P;
+}
+function tafeGroup(it) { if (!it.tafe) return null; var g = null; (LIB.tafe || []).forEach(function (x) { if (x.id === it.tafe) g = x; }); return g; }
+function poolFor(it, P, f) {
+  var k = it.kind === "aussie" ? "chunk" : it.kind, base = (P[k] || P.word)[f], g = tafeGroup(it), near = [];
+  if (g) near = g.items.map(function (x) { return x[f]; });
+  else if (it.root) LIB.roots.forEach(function (r) { if (r.root === it.root) near = r.items.map(function (x) { return x[f]; }); });
+  near = near.filter(function (v) { return v !== it[f]; });
+  var pool = U.pick(near, Math.min(2, near.length)).concat(U.pick(base.filter(function (v) { return v !== it[f] && near.indexOf(v) < 0; }), 12));
+  return [it[f]].concat(pool);
+}
+function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+function clozeEx(it, P, cardId) {
+  if (!it.ex || toks(it.en).length > 3) return null;
+  var re = new RegExp("\\b" + reEsc(it.en) + "(s|es|ed|d|ing)?\\b", "i"), m = it.ex.match(re);
+  if (!m) return null;
+  var k = it.kind === "aussie" ? "chunk" : it.kind, base = (P[k] || P.word).en.filter(function (v) { return v.toLowerCase() !== it.en.toLowerCase() && toks(v).length <= 3 && it.ex.toLowerCase().indexOf(v.toLowerCase()) < 0; });
+  var g = tafeGroup(it), near = g ? g.items.map(function (x) { return x.en; }).filter(function (v) { return v !== it.en && toks(v).length <= 3; }) : [];
+  var d = U.pick(near, Math.min(2, near.length)); d = d.concat(U.pick(base.filter(function (v) { return d.indexOf(v) < 0; }), 3 - d.length));
+  var all = U.shuffle([it.en].concat(d));
+  return { type: "mc", q: "填空：选出合适的词", prompt: it.ex.replace(re, "_____"), promptLang: "en", opts: all, ans: all.indexOf(it.en), optLang: "en", cardId: cardId, why: it.zh + (it.exZh ? "｜" + it.exZh : "") };
+}
+function drillEx(d, cardId) {
+  var idx = d[1].map(function (o, i) { return i; }), sh = U.shuffle(idx);
+  var opts = sh.map(function (i) { return d[1][i]; });
+  return { type: "mc", q: d[0], opts: opts, ans: sh.indexOf(d[2]), optLang: /[一-龥]/.test(opts.join("")) ? "" : "en", why: d[3], cardId: cardId };
+}
+Lesson.drillEx = drillEx;
+function variedEx(it, id, t, P) {
+  var c = S.cards[id] || { reps: 0 };
+  var types;
+  if (it.kind === "upgrade") types = ["upg", "lz", "say", "ze", "shadow", "recall"];
+  else if (it.kind === "word" || it.kind === "idiom") types = ["lz", "cloze", "ze", "say", "shadow", "recall"];
+  else types = ["lz", "build", "ze", "say", "shadow", "recall"];
+  types.splice(4, 0, "fast");
+  var g = tafeGroup(it); if (g && g.drill && g.drill.length) types.splice(2, 0, "drill");
+  var start = (c.reps + hashId(id) + t) % types.length;
+  for (var n = 0; n < types.length; n++) {
+    var ty = types[(start + n) % types.length], e = null;
+    if (ty === "lz") e = mcEn2Zh(it, poolFor(it, P, "zh"), { listen: true, cardId: id });
+    else if (ty === "ze") e = mcZh2En(it, poolFor(it, P, "en"), id);
+    else if (ty === "upg") e = mcUpgrade(it, poolFor(it, P, "en"), id);
+    else if (ty === "cloze") e = clozeEx(it, P, id);
+    else if (ty === "build") { var tk = toks(it.en).length; if (tk >= 3 && tk <= 9) e = { type: "build", target: it.en, zh: it.zh, cardId: id }; }
+    else if (ty === "say") { if (toks(it.en).length <= 12) e = { type: "speak", en: it.en, zh: it.zh, recall: true, cardId: id }; }
+    else if (ty === "shadow") { if (it.ex && it.ex !== it.en) e = { type: "speak", en: it.ex, zh: it.exZh || it.zh, cardId: id }; }
+    else if (ty === "fast") { if (c.reps >= 2 && toks(it.en).length <= 10) { e = mcZh2En(it, poolFor(it, P, "en"), id); e.timer = toks(it.en).length > 5 ? 12 : 8; e.q = "限时 " + e.timer + " 秒：选出正确的英文"; } }
+    else if (ty === "drill") e = drillEx(g.drill[Math.floor(Math.random() * g.drill.length)], id);
+    else e = { type: "recall", item: it, cardId: id, dir: (c.reps + t) % 2 ? "zh" : "en" };
+    if (e) { e.vt = ty; return e; }
+  }
+  return { type: "recall", item: it, cardId: id, dir: "en" };
+}
+Lesson.variedEx = variedEx;
 // review session from due cards
 B.review = function (ids) {
-  var ex = [];
-  ids.forEach(function (id, k) {
-    var it = Items.get(id); if (!it) return;
-    var r = k % 3;
-    if (it.kind === "upgrade" && r !== 2) ex.push(mcUpgrade(it, upgradePool(), id));
-    else if (it.kind === "idiom" && r === 0) ex.push(mcEn2Zh(it, idiomPool("zh"), { listen: true, cardId: id }));
-    else if (it.kind === "idiom" && r === 1) ex.push(mcZh2En(it, idiomPool("en"), id));
-    else if (it.kind === "word" && r === 0) ex.push(mcEn2Zh(it, allWordsZh(), { listen: true, cardId: id }));
-    else if (it.kind === "word" && r === 1) ex.push(mcZh2En(it, allWordsEn(), id));
-    else if (it.kind === "chunk" && r === 1 && toks(it.en).length <= 9) { ex.push({ type: "build", target: it.en, zh: it.zh, cardId: id }); }
-    else ex.push({ type: "recall", item: it, cardId: id, dir: (k % 2 ? "zh" : "en") });
+  var ex = [], P = kindPools();
+  ids.forEach(function (id, k) { var it = Items.get(id); if (it) ex.push(variedEx(it, id, k, P)); });
+  return ex;
+};
+// TAFE 课堂笔记：学新内容（要点 → 认识 → 听辨/选英 → 语法题 → 配对 → 开口）
+B.tafeLesson = function (items, g) {
+  var ex = [], P = kindPools(), dr = U.shuffle((g.drill || []).slice());
+  if (g.tip) ex.push({ type: "tip", title: g.name, body: g.tip });
+  for (var i = 0; i < items.length; i += 2) {
+    var a = items[i], b = items[i + 1];
+    ex.push({ type: "intro", item: a }); if (b) ex.push({ type: "intro", item: b });
+    if (a.kind === "upgrade") ex.push(mcUpgrade(a, poolFor(a, P, "en"))); else ex.push(mcEn2Zh(a, poolFor(a, P, "zh"), { listen: true }));
+    if (b) ex.push(mcZh2En(b, poolFor(b, P, "en")));
+    if (dr.length && i % 4 === 2) ex.push(drillEx(dr.shift()));
+  }
+  if (items.length >= 4) ex.push({ type: "match", pairs: U.pick(items, Math.min(5, items.length)).map(function (x) { return [x.kind === "upgrade" ? x.plain : x.en, x.kind === "upgrade" ? x.en : x.zh]; }) });
+  var bl = items.filter(function (x) { var n = toks(x.en).length; return x.kind !== "word" && n >= 3 && n <= 9; });
+  if (bl.length) { var x0 = U.pick(bl, 1)[0]; ex.push({ type: "build", target: x0.en, zh: x0.zh, listen: true }); }
+  dr.slice(0, 3).forEach(function (d) { ex.push(drillEx(d)); });
+  U.pick(items, Math.min(2, items.length)).forEach(function (x) { ex.push({ type: "speak", en: x.ex || x.en, zh: x.exZh || x.zh }); });
+  var r = U.pick(items, 1)[0]; if (r && toks(r.en).length <= 12) ex.push({ type: "speak", en: r.en, zh: r.zh, recall: true });
+  return ex;
+};
+// TAFE 听力 / 阅读：原创短文或对话 + 理解题 + 跟读
+B.story = function (st) {
+  var listen = st.kind === "listen";
+  var unit = { id: "story", n: 0, title: st.title, titleEn: st.title, level: "TAFE", goal: st.scene, color: "#1cb0f6",
+    dialogue: { title: st.title, scene: st.scene, roles: st.roles, lines: st.lines.map(function (l) { return { r: l[0], en: l[1], zh: l[2] }; }) } };
+  var ex = [{ type: "tip", title: (listen ? "听力：" : "阅读：") + st.title, body: st.scene + (listen ? "\n先点“播放全部”完整听一遍，不看中文；听完再做题。" : "\n先通读一遍，遇到生词点一下看解释；读完再做题。") }];
+  ex.push({ type: "dialog", unit: unit });
+  st.questions.forEach(function (q) {
+    var idx = q[1].map(function (o, i) { return i; }), tf = /^True/.test(q[1][0]), sh = tf ? idx : U.shuffle(idx);
+    var opts = sh.map(function (i) { return q[1][i]; });
+    ex.push({ type: "mc", q: listen ? "根据听力内容回答" : "根据短文回答", prompt: q[0], promptLang: /[一-龥]/.test(q[0]) ? "" : "en", opts: opts, ans: sh.indexOf(q[2]), optLang: /[一-龥]/.test(opts.join("")) ? "" : "en", why: q[3] });
   });
+  (st.speak || []).forEach(function (s) { var zh = ""; st.lines.forEach(function (l) { if (l[1] === s) zh = l[2]; }); ex.push({ type: "speak", en: s, zh: zh }); });
+  return ex;
+};
+// 情景进阶 / 高阶：同一场景更真实、更复杂的版本
+Lesson.tierName = function (t) { return t === 2 ? "进阶" : t === 3 ? "高阶" : "基础"; };
+function levelUnit(lv) {
+  return { id: "lv-" + lv.id, n: 0, title: lv.title, titleEn: lv.title, level: Lesson.tierName(lv.tier), goal: lv.scene, color: lv.tier === 3 ? "#7C5CFC" : "#ff9600",
+    dialogue: { title: lv.title, scene: lv.scene, roles: { A: lv.roles.A, B: "你" }, lines: lv.lines.map(function (l) { return { r: l[0], en: l[1], zh: l[2] }; }) } };
+}
+function levelPool() { var p = []; (LIB.levels || []).forEach(function (x) { x.lines.forEach(function (l) { if (l[0] === "B") p.push(l[1]); }); }); return p; }
+B.level = function (lv) {
+  var ex = [], unit = levelUnit(lv), P = kindPools(), items = lv.items, who = { A: lv.roles.A, B: "你" };
+  ex.push({ type: "tip", title: Lesson.tierName(lv.tier) + "情景：" + lv.title, body: lv.scene + "\n\n" + (lv.tier === 2 ? "进阶版：事情没那么顺利，会出点小状况。你要多说几句、说明情况、礼貌提出要求。" : "高阶版：真实生活里的麻烦事。你要讲清事实、拿出依据、坚持立场，还要保持礼貌。") + "\n\n先完整听一遍对话，再学 5 个关键表达，最后排序、快速反应、角色扮演。" });
+  ex.push({ type: "dialog", unit: unit });
+  items.forEach(function (it, i) {
+    ex.push({ type: "intro", item: it });
+    if (i % 2 === 0) ex.push(mcEn2Zh(it, poolFor(it, P, "zh"), { listen: true }));
+    else ex.push(mcZh2En(it, poolFor(it, P, "en")));
+  });
+  // 对话排序：连续 4 句
+  var n = Math.min(4, lv.lines.length), st = Math.floor(Math.random() * (lv.lines.length - n + 1));
+  ex.push({ type: "order", ctx: lv.scene, lines: lv.lines.slice(st, st + n).map(function (l) { return [who[l[0]], l[1], l[2]]; }) });
+  lv.quiz.forEach(function (q, k) {
+    var e = { type: "scenario", ctx: q[0], say: q[1], opts: q[2], a: q[3], why: q[4], order: U.shuffle(q[2].map(function (o, i) { return i; })), zhOpts: /[一-龥]/.test(q[2][0]) };
+    if (k === 1 && !e.zhOpts) e.hide = true;
+    if (k === 2 && !e.zhOpts) e.timer = 15;
+    ex.push(e);
+  });
+  ex.push({ type: "match", pairs: items.map(function (x) { return [x.en, x.zh]; }) });
+  var pool = levelPool(), bi = [];
+  unit.dialogue.lines.forEach(function (l, i) { if (l.r === "B") bi.push(i); });
+  var step = Math.max(1, Math.floor(bi.length / 4));
+  bi.filter(function (v, k) { return k % step === 0; }).slice(0, 4).forEach(function (i) { ex.push({ type: "roleplay", unit: unit, li: i, pool: pool }); });
+  var r = U.pick(items.filter(function (x) { return toks(x.en).length <= 10; }), 1)[0];
+  if (r) ex.push({ type: "speak", en: r.en, zh: r.zh, recall: true, cardId: r.id });
+  return ex;
+};
+// 5 分钟快练：换题型复习 + 一题限时快速反应
+B.quick = function (ids) {
+  var ex = B.review(ids);
+  var done = (LIB.levels || []).filter(function (lv) { return S.lv && S.lv[lv.id]; });
+  if (done.length) {
+    var lv = U.pick(done, 1)[0], q = U.pick(lv.quiz.filter(function (q) { return !/[一-龥]/.test(q[2][0]); }), 1)[0];
+    if (q) ex.splice(Math.min(ex.length, 3), 0, { type: "scenario", ctx: q[0], say: q[1], opts: q[2], a: q[3], why: q[4], order: U.shuffle(q[2].map(function (o, i) { return i; })), zhOpts: false, timer: 12 });
+  }
   return ex;
 };
 // pronunciation drill

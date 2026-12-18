@@ -30,7 +30,7 @@ async function runTest(page, theta, shots) {
     await page.screenshot({ path: T.SHOTS + 'P_result_' + label + '.png', fullPage: true });
     res.push(label + ':' + r.pl.level + ' th=' + r.pl.theta + ' n=' + r.pl.n);
     if (label === 'novice') ok('novice -> Pre-A1/A1, no jump beyond u3', ['Pre-A1', 'A1'].includes(r.pl.level), JSON.stringify(r.pl).slice(0, 160));
-    if (label === 'strong') ok('strong -> A2+/B1 and can jump', ['A2+', 'B1'].includes(r.pl.level) && r.apply, JSON.stringify(r.pl).slice(0, 160));
+    if (label === 'strong') ok('strong -> A2+/B1/B2 and can jump', ['A2+', 'B1', 'B2'].includes(r.pl.level) && r.apply, JSON.stringify(r.pl).slice(0, 160));
     ok('n within 10..16 (' + label + ')', r.pl.n >= 10 && r.pl.n <= 16, 'n=' + r.pl.n);
     if (r.apply) {
       await T.click(page, '[data-a="ptApply"]'); await T.sleep(300);

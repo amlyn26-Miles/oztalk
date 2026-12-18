@@ -8,7 +8,7 @@ function ok(n, c, i) { if (!c) fails++; console.log((c ? 'PASS ' : 'FAIL ') + n 
     const page = await T.newPage(browser, { cfg: { mic: true, offline: 'ready', offMode: 'echo' }, vp: vp, dark: vp.width === 360 });
     const errs = []; page.on('pageerror', e => errs.push(e.message));
     await T.onboard(page);
-    const reg = await page.evaluate(() => { const a = Items.all(); return { v: a.filter(x => x.kind === 'upgrade').length, r: a.filter(x => x.root).length, i: a.filter(x => x.kind === 'idiom').length, bad: a.filter(x => (x.kind === 'upgrade' || x.kind === 'idiom' || x.root) && (!x.ipa || !x.zh || !x.ex)).map(x => x.id) }; });
+    const reg = await page.evaluate(() => { const a = Items.all().filter(x => !x.id.startsWith('f:')); return { v: a.filter(x => x.kind === 'upgrade').length, r: a.filter(x => x.root).length, i: a.filter(x => x.kind === 'idiom').length, bad: a.filter(x => (x.kind === 'upgrade' || x.kind === 'idiom' || x.root) && (!x.ipa || !x.zh || !x.ex)).map(x => x.id) }; });
     ok('registered ' + tag, reg.v === 93 && reg.r === 155 && reg.i === 70 && !reg.bad.length, JSON.stringify(reg));
     await page.evaluate(() => { App.tab = 'practice'; App.render(); });
     const mods = await page.evaluate(() => [...document.querySelectorAll('[data-a="go"]')].map(e => e.dataset.v));

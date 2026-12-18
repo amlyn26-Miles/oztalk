@@ -442,6 +442,14 @@ public class MainActivity extends Activity {
     class Bridge {
         @JavascriptInterface public String ttsInfo() { return MainActivity.this.ttsInfo(); }
 
+        @JavascriptInterface public void setReminder(final int h, final int m) {
+            if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
+                ui.post(new Runnable() { @Override public void run() { requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 102); } });
+            }
+            Reminder.set(MainActivity.this, h, m);
+        }
+        @JavascriptInterface public void cancelReminder() { Reminder.cancel(MainActivity.this); }
+
         @JavascriptInterface public void speak(final String text, final float rate, final String id) {
             ui.post(new Runnable() { @Override public void run() {
                 if (tts == null || !ttsReady) { emit("ttsDone", JSONObject.quote(id)); return; }

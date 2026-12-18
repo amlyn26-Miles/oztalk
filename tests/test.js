@@ -39,19 +39,23 @@ async function solveLesson(page, mode, log) {
       if (!L) return { done: true };
       const ex = L.items[L.idx];
       if (!ex) return { done: true };
-      return { type: ex.type, ans: ex.ans, a: ex.a, order: ex.order, target: ex.target, tiles: ex._tiles, en: ex.en, opts: ex._opts, useChoice: ex._useChoice, mode: ex._mode, pairs: ex.pairs ? ex.pairs.length : 0, nopts: ex.opts ? ex.opts.length : 0, idx: L.idx, n: L.items.length };
+      return { type: ex.type, timer: ex.timer || 0, nlines: ex.lines ? ex.lines.length : 0, ans: ex.ans, a: ex.a, order: ex.order, target: ex.target, tiles: ex._tiles, en: ex.en, opts: ex._opts, useChoice: ex._useChoice, mode: ex._mode, pairs: ex.pairs ? ex.pairs.length : 0, nopts: ex.opts ? ex.opts.length : 0, idx: L.idx, n: L.items.length };
     });
     if (st.done) return;
     log && log.push(st.type);
     const fbShown = await page.$('.feedback.show');
     if (fbShown) { await click(page, '.feedback.show [data-a="next"]'); continue; }
-    const wrong = mode === 'wrong-first' && wrongDone < 2 && ['mc', 'build', 'scenario'].includes(st.type);
+    const wrong = mode === 'wrong-first' && wrongDone < 2 && ['mc', 'build', 'scenario', 'order'].includes(st.type);
     switch (st.type) {
       case 'mc':
         await click(page, `.opt[data-i="${wrong ? (st.ans + 1) % st.nopts : st.ans}"]`); if (wrong) wrongDone++;
-        await click(page, '#checkBtn'); break;
+        if (!st.timer) await click(page, '#checkBtn'); break;
       case 'scenario':
         await click(page, `.opt[data-i="${wrong ? (st.order.indexOf(st.a) + 1) % 3 : st.order.indexOf(st.a)}"]`); if (wrong) wrongDone++;
+        if (!st.timer) await click(page, '#checkBtn'); break;
+      case 'order':
+        for (let i = 0; i < st.nlines; i++) await click(page, `#ordPool .ord-item[data-i="${wrong && i < 2 ? 1 - i : i}"]`);
+        if (wrong) wrongDone++;
         await click(page, '#checkBtn'); break;
       case 'build': {
         const words = st.target.replace(/[.,!?;:]+(\s|$)/g, ' ').trim().split(/\s+/);

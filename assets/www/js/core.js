@@ -82,7 +82,9 @@ function defaults() {
     stats: { lessons: 0, perfect: 0, speak: 0, correct: 0, answered: 0, reviews: 0, minutes: 0 },
     purpose: null, placement: null, stageTests: {}, hidePT: false,
     settings: { rate: 0.95, slow: 0.6, autoplay: true, theme: "system", speak: "auto", sfx: true, haptic: true, zh: true, fs: 16 },
-    noSpeakUntil: 0
+    noSpeakUntil: 0,
+    lv: {},             // 情景进阶 id -> best score
+    remind: { on: false, h: 20, m: 0 }
   };
 }
 var S;
@@ -153,8 +155,10 @@ Prog.unitsPassed = function () { var n = 0; UNITS.forEach(function (u) { if (Pro
 var W = [0.4872, 1.4003, 3.7145, 13.8206, 5.1618, 1.2298, 0.8975, 0.031, 1.6474, 0.1367, 1.0461, 2.1072, 0.0793, 0.3246, 1.587, 0.2272, 2.8755];
 var DECAY = -0.5, FACTOR = 19 / 81, DAY = 86400000;
 var FSRS = G.FSRS = {};
+// 目标记忆保持率 0.92（默认 0.9）：复习来得更勤，适合需要反复巩固的成年学习者
+FSRS.RET = 0.92;
 FSRS.retr = function (t, s) { return Math.pow(1 + FACTOR * t / s, DECAY); };
-FSRS.interval = function (s) { return Math.max(1, Math.round(s / FACTOR * (Math.pow(0.9, 1 / DECAY) - 1))); };
+FSRS.interval = function (s) { return Math.max(1, Math.round(s / FACTOR * (Math.pow(FSRS.RET, 1 / DECAY) - 1))); };
 function d0(g) { return U.clamp(W[4] - Math.exp(W[5] * (g - 1)) + 1, 1, 10); }
 FSRS.review = function (c, g, now) {
   now = now || Date.now();
@@ -217,6 +221,19 @@ Items.build = function () {
     g.items = g.items.map(function (s, i) { if (typeof s !== "string") return s; var p = s.split("|");
       var o = { id: "i:" + g.id + ":" + i, kind: "idiom", oz: g.id === "oz", en: p[0], ipa: p[1], zh: p[2], ex: p[3], exZh: p[4], note: p[5] || "", src: "习语 · " + g.name }; REG[o.id] = o; return o; });
   });
+  (LIB.tafe || []).forEach(function (g) {
+    g.items = g.items.map(function (s, i) { if (typeof s !== "string") return s; var p = s.split("|"), id = "f:" + g.id + ":" + i, src = "TAFE · " + g.name, o;
+      if (g.kind === "upgrade") o = { id: id, kind: "upgrade", plain: p[0], en: p[1], ipa: p[2], zh: p[3], ex: p[4], exZh: p[5], note: p[6] || "", src: src, tafe: g.id };
+      else o = { id: id, kind: g.kind, en: p[0], ipa: p[1] || "", zh: p[2], ex: p[3] || "", exZh: p[4] || "", note: p[5] || "", src: src, tafe: g.id };
+      REG[id] = o; return o; });
+  });
+  (LIB.levels || []).forEach(function (lv) {
+    lv.id = lv.u + "-" + lv.tier;
+    lv.items = lv.keys.map(function (k, i) { var id = "l:" + lv.id + ":" + i;
+      var o = { id: id, kind: "chunk", en: k[0], zh: k[1], note: k[2] || "", src: (lv.tier === 2 ? "进阶情景 · " : "高阶情景 · ") + lv.title, lv: lv.id };
+      lv.lines.forEach(function (l) { if (!o.ex && l[1] !== o.en && l[1].toLowerCase().indexOf(o.en.replace(/[.?!…]+$/, "").replace(/\s*…$/, "").toLowerCase().slice(0, 18)) >= 0) { o.ex = l[1]; o.exZh = l[2]; } });
+      REG[id] = o; return o; });
+  });
 };
 Items.get = function (id) { return REG[id]; };
 Items.all = function () { return Object.keys(REG).map(function (k) { return REG[k]; }); };
@@ -228,6 +245,17 @@ Items.learn = function (ids, grade) {
 Items.due = function () {
   var now = Date.now();
   return Object.keys(S.cards).filter(function (id) { return REG[id] && S.cards[id].due <= now; }).sort(function (a, b) { return S.cards[a].due - S.cards[b].due; });
+};
+// 易错本：忘过 2 次以上的内容
+Items.leeches = function () {
+  return Object.keys(S.cards).filter(function (id) { return REG[id] && (S.cards[id].lapses || 0) >= 2; }).sort(function (a, b) { return S.cards[b].lapses - S.cards[a].lapses || S.cards[a].s - S.cards[b].s; });
+};
+// 5 分钟快练：最急的待复习 + 易错 + 最不稳的，最多 n 条
+Items.quick = function (n) {
+  n = n || 8; var due = Items.due(), out = due.slice(0, n);
+  Items.leeches().forEach(function (id) { if (out.length < n && out.indexOf(id) < 0) out.push(id); });
+  if (out.length < n) Object.keys(S.cards).filter(function (id) { return REG[id] && out.indexOf(id) < 0; }).sort(function (a, b) { return S.cards[a].s - S.cards[b].s; }).slice(0, n - out.length).forEach(function (id) { out.push(id); });
+  return out;
 };
 Items.learnedCount = function () { return Object.keys(S.cards).filter(function (id) { return REG[id]; }).length; };
 Items.kindName = { word: "单词", chunk: "句块", aussie: "澳洲说法", upgrade: "词汇升级", idiom: "习语" };
@@ -292,7 +320,7 @@ var SAYFIX = [
   [/\bsmoko\b/gi, "smoke oh"], [/\bStraya\b/g, "Strayah"], [/\bbikkie\b/gi, "bickie"], [/\bbrekky\b/gi, "brekkie"],
   [/\bwoop woop\b/gi, "whoop whoop"], [/\btriple zero\b/gi, "triple zero"], [/\b000\b/g, "triple zero"],
   [/\bWWCC\b/g, "Working with Children Check"], [/\bentrée/gi, "ontray"], [/\bJP\b/g, "J P"], [/\bRBT\b/g, "R B T"],
-  [/\bU-ey\b/g, "you-ee"], [/\bATO\b/g, "A T O"], [/\bGP\b/g, "G P"],
+  [/\bU-ey\b/g, "you-ee"], [/\bATO\b/g, "A T O"], [/\bGP\b/g, "G P"], [/\bEkka\b/g, "Ekkah"], [/\bEAL\b/g, "E A L"], [/\bETA\b/g, "E T A"], [/\bEDP\b/g, "E D P"], [/\bEDT\b/g, "E D T"], [/\bservo\b/gi, "servvo"], [/\bsanga\b/gi, "sanger"], [/\bchook(s?)\b/gi, "chook$1"], [/\bCostco\b/g, "Cost co"],
   [/\bM4\b/g, "M four"], [/\bAMEP\b/g, "A M E P"], [/\bIELTS\b/g, "eye elts"], [/\bNRL\b/g, "N R L"], [/\bAFL\b/g, "A F L"]
 ];
 TTS.fix = function (text) { var t = String(text || ""); SAYFIX.forEach(function (r) { t = t.replace(r[0], r[1]); }); return t; };
@@ -484,6 +512,7 @@ Score.norm = function (s) {
   s = s.replace(/g'day/g, "gday").replace(/good day/g, "gday").replace(/\bokay\b/g, "ok");
   s = s.replace(/can't/g, "can not").replace(/won't/g, "will not").replace(/n't/g, " not").replace(/'m/g, " am").replace(/'re/g, " are").replace(/'ve/g, " have").replace(/'ll/g, " will").replace(/'d/g, " would").replace(/(\w)'s/g, "$1 is");
   s = s.replace(/-/g, " ").replace(/[^a-z' ]+/g, " ").replace(/'/g, "");
+  s = s.replace(/\bneighbour/g, "neighbor");
   return s.split(/\s+/).filter(Boolean);
 };
 function lev(a, b) {
@@ -495,7 +524,7 @@ function lev(a, b) {
 function same(a, b) { if (a === b) return true; if (a.length >= 4 && b.length >= 4 && lev(a, b) <= 1) return true; if (a.length >= 7 && lev(a, b) <= 2) return true; return false; }
 // 离线识别模型词表里没有的澳洲词（这些词不计分，显示为灰色）
 Score.OOV = {};
-"abouts,afterpay,gutser,unpatrolled,ambo,ambos,amep,bikkie,blacktown,blowie,blowies,bonzer,brekkie,brekky,bsb,bunnings,bushwalk,centrelink,chatswood,choccy,chockers,cobber,cossie,dacks,daintree,defo,didja,dinkum,doona,dunny,eftpos,entr,esky,galah,garbos,gday,ielts,kookaburras,maccas,mfour,mozzie,mozzies,mygov,nbn,ninea,panadol,parkrun,payid,payslip,povo,pressie,rbt,rdo,redback,redbacks,rellie,rellies,relo,rockmelon,smoko,snorkelled,spag,straya,sunnies,tafe,tfn,toastie,trackie,trackies,trackwork,tradie,troppo,tuckshop,vinnies,wwcc,yakka".split(",").forEach(function (w) { Score.OOV[w] = 1; });
+"abouts,barramundi,cleaner,flybuys,lucy,lucys,afterpay,gutser,chooks,chippie,ekka,housefly,houseflies,eal,erhu,lamington,showbags,hillview,bogong,policelink,sunnybank,unpatrolled,ambo,ambos,amep,bikkie,blacktown,blowie,blowies,bonzer,brekkie,brekky,bsb,bunnings,bushwalk,centrelink,chatswood,choccy,chockers,cobber,cossie,dacks,daintree,defo,didja,dinkum,doona,dunny,eftpos,entr,esky,galah,garbos,gday,ielts,kookaburras,maccas,mfour,mozzie,mozzies,mygov,nbn,ninea,panadol,parkrun,payid,payslip,povo,pressie,rbt,rdo,redback,redbacks,rellie,rellies,relo,rockmelon,smoko,snorkelled,spag,straya,sunnies,tafe,tfn,toastie,trackie,trackies,trackwork,tradie,troppo,tuckshop,vinnies,wwcc,yakka".split(",").forEach(function (w) { Score.OOV[w] = 1; });
 // 功能词（冠词、介词、助动词等）权重减半：外国人最容易被吞掉，也最不影响听懂
 var FUNC = {};
 "a,an,the,at,to,of,for,in,on,and,or,is,are,am,was,i,it,do,does,did,can,could,would,will,be,you,me,my,your,have,has,had,that,this,with,from,by,as,so,but,there,we,he,she,they,them,us,just,some,any,not".split(",").forEach(function (w) { FUNC[w] = 1; });
