@@ -194,7 +194,7 @@ function micTap() {
   var btn = U.$("#micBtn"); if (!btn) return;
   if (btn.classList.contains("on")) { ASR.stop(); return; }
   var it = T.cur;
-  TTS.stop(); btn.classList.add("on"); U.$("#micTip").textContent = "正在听… 读完稍停一下";
+  TTS.stop(); btn.classList.add("on"); U.$("#micTip").textContent = "正在录音… 整句读完后再点一下麦克风提交";
   ASR.listen(function (p) { var h = U.$("#heard"); if (h) h.textContent = p[0] || ""; }, it.en).then(function (r) {
     if (!T || T.cur !== it) return;
     btn.classList.remove("on");

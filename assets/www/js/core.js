@@ -464,7 +464,7 @@ ASR.listen = function (onPartial, target) {
   return new Promise(function (resolve) {
     var finished = false;
     var finish = function (r) { if (finished) return; finished = true; asrActive = null; clearTimeout(to); resolve(r); };
-    var to = setTimeout(function () { ASR.stop(); finish({ ok: false, code: "timeout" }); }, 25000);
+    var to = setTimeout(function () { ASR.stop(); finish({ ok: false, code: "timeout" }); }, 45000);
     if (G.hasNative) {
       asrActive = function (d) {
         if (d.type === "partial" && onPartial) onPartial(d.texts || []);
@@ -595,13 +595,19 @@ Score.compare = function (target, texts, opt) {
     var a = align(t, hyp);
     var g = opt.gwords && k === 0 ? align(t, toks("", opt.gwords)).m : null;
     var st = [], wsum = 0, got = 0;
+    // 自由识别听出了目标句多少（按词加权）。对照识别只认目标词，说错句子时也会“硬套”出目标词，
+    // 所以只有自由识别也基本听到了这句话，才采信对照识别的结果。
+    var cw = 0, ch = 0;
+    for (var j = 0; j < t.length; j++) { if (Score.OOV[t[j]]) continue; var w0 = FUNC[t[j]] ? 0.5 : 1; cw += w0; if (a.m[j]) ch += w0; }
+    var cov = cw ? ch / cw : 1;
     for (var i = 0; i < t.length; i++) {
       var s;
       if (Score.OOV[t[i]]) s = "skip";
       else {
         var fc = a.m[i] ? a.m[i].c : -1, gc = g && g[i] ? g[i].c : -1;
-        if ((fc >= 0.6) || gc >= 0.8 || (fc >= 0 && !opt.gwords)) s = "ok";
-        else if (fc >= 0 || gc >= 0.5) s = "weak";
+        if (fc >= 0.6 || (fc >= 0 && !opt.gwords)) s = "ok";
+        else if (gc >= 0.8) s = cov >= 0.45 ? "ok" : cov >= 0.25 ? "weak" : "no";
+        else if (fc >= 0 || gc >= 0.5) s = cov >= 0.25 ? "weak" : "no";
         else s = "no";
       }
       st.push(s);

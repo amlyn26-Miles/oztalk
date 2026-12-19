@@ -309,27 +309,34 @@ public class OfflineAsr {
             long lastVoice = 0;
             boolean heard = false;
             String lastPartial = "";
+            // 目标句越长，给的时间越多；以用户点“说完了”为准，自动结束只是兜底
+            int words = 6;
+            if (grammar != null) { try { words = Math.max(1, new org.json.JSONArray(grammar).length() - 1); } catch (Exception ignored) {} }
+            long minMs = 1500 + 450L * words;        // 至少录这么久才允许自动结束
+            long silenceMs = 3000;                     // 说过话之后连续安静 3 秒才自动结束
+            int floor = Integer.MAX_VALUE;             // 环境噪声估计（自适应音量门限）
             while (!stopRequested) {
                 int n = rec.read(buf, 0, buf.length);
                 if (n <= 0) continue;
                 wav.write(buf, 0, n); dataLen += n;
-                // 简单音量检测：用来判断“说完了”（静音 1.4 秒自动结束）
                 long sum = 0; int cnt = n / 2;
                 for (int i = 0; i + 1 < n; i += 2) { int s = (short) ((buf[i] & 0xff) | (buf[i + 1] << 8)); sum += Math.abs(s); }
                 int level = cnt > 0 ? (int) (sum / cnt) : 0;
+                if (level > 0 && level < floor) floor = level;
+                int thr = Math.max(180, Math.min(900, floor * 3));
                 long now = System.currentTimeMillis();
-                if (level > 700) { lastVoice = now; if (!heard) { heard = true; sink.emit("speech", "{\"type\":\"begin\"}"); } }
+                if (level > thr) { lastVoice = now; if (!heard) { heard = true; sink.emit("speech", "{\"type\":\"begin\"}"); } }
                 sink.emit("level", "{\"v\":" + Math.min(100, level / 60) + "}");
                 VoskNative.recAccept(r, buf, n);
                 if (g != 0) VoskNative.recAccept(g, buf, n);
                 String p = new JSONObject(VoskNative.recPartial(r)).optString("partial", "");
                 if (p.length() > 0 && !p.equals(lastPartial)) {
-                    lastPartial = p;
+                    lastPartial = p; lastVoice = now; heard = true;   // 识别出新词也算在说话
                     sink.emit("speech", "{\"type\":\"partial\",\"texts\":[" + JSONObject.quote(p) + "]}");
                 }
-                if (heard && now - lastVoice > 1400) break;          // 说完停顿
-                if (!heard && now - t0 > 7000) break;                // 一直没开口
-                if (now - t0 > 20000) break;                         // 最长 20 秒
+                if (heard && now - lastVoice > silenceMs && now - t0 > minMs) break;   // 说完并安静了
+                if (!heard && now - t0 > 12000) break;                               // 一直没开口
+                if (now - t0 > 40000) break;                                         // 最长 40 秒
             }
             try { rec.stop(); } catch (Exception ignored) {}
             finishWav(wav, dataLen); wav = null;

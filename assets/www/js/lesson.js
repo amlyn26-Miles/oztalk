@@ -492,7 +492,8 @@ Speak.area = function (ex) {
   }
   if (mode === "asr") {
     return '<div class="mic-area"><button class="mic" id="micBtn" data-a="micTap" aria-label="说话">' + I("mic") + '</button>' +
-      '<div class="small muted" id="micTip">点击麦克风，说完自动打分</div><div class="heard en" id="heard"></div></div>';
+      '<div class="small muted" id="micTip">点击麦克风开始，整句说完再点“说完了，评分”</div><div class="heard en" id="heard"></div>' +
+      '<button class="btn hidden" id="doneBtn" data-a="micDone" style="width:100%;margin-top:10px">' + I("check") + '说完了，评分</button></div>';
   }
   if (mode === "fix") {
     return '<div class="mic-area">' + ASR.fixBox() + '<button class="btn ghost" data-a="skipSpeak" style="width:100%;margin-top:8px">这题先跳过（不计分）</button></div>';
@@ -521,10 +522,12 @@ Speak.micTap = function (ex) {
   G.App.ensureMic(function (ok) {
     if (!ok) return;
     TTS.stop();
-    btn.classList.add("on"); U.$("#micTip").textContent = "正在听… 说完稍停一下"; U.$("#heard").textContent = "";
+    btn.classList.add("on"); btn.innerHTML = I("stop"); U.$("#micTip").textContent = "正在录音… 把整句说完，再点下面的“说完了，评分”"; U.$("#heard").textContent = "";
+    var done = U.$("#doneBtn"); if (done) done.classList.remove("hidden");
     ASR.listen(function (partial) { var h = U.$("#heard"); if (h) h.textContent = partial[0] || ""; }, ex.en).then(function (r) {
       if (!L || cur() !== ex) return;
-      btn.classList.remove("on");
+      btn.classList.remove("on"); btn.innerHTML = I("mic");
+      var d2 = U.$("#doneBtn"); if (d2) d2.classList.add("hidden");
       if (!r.ok) {
         if (r.code === "cancel") return;
         if (r.code === "permission") { U.$("#micTip").textContent = "没有麦克风权限"; G.App.ensureMic(function () {}); return; }
@@ -623,6 +626,7 @@ var A = Lesson.actions = {
   mL: function (el) { matchTap(cur(), "L", +el.dataset.i, el); },
   mR: function (el) { matchTap(cur(), "R", +el.dataset.i, el); },
   micTap: function () { Speak.micTap(cur()); },
+  micDone: function () { var t = U.$("#micTip"); if (t) t.textContent = "正在评分…"; ASR.stop(); },
   recTap: function () { Speak.recTap(cur()); },
   playMine: function () { TTS.stop(); Rec.play(); },
   asrRetry: function () { ASR.retry(); Speak.refresh(); var n = 0; var t = setInterval(function () { var o = ASR.offline() || {}; if (o.state !== "loading" || ++n > 60) { clearInterval(t); Speak.refresh(); } }, 1000); },
