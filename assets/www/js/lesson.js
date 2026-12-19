@@ -302,14 +302,14 @@ T.build = {
       ex._tiles = U.shuffle(words.concat(extra));
     }
     ex._s.picked = [];
-    var h = '<div class="q-title">' + (ex.listen ? "听写：点词组成你听到的句子" : "用英语怎么说？") + '</div>';
+    var h = '<div class="q-title">' + (ex.listen ? "听写：点词组成你听到的句子" : "用英语怎么说？") + '</div><div class="small faint" style="margin:-6px 0 8px">点词放进句子；按住词可以拖到任意位置，拖出去就是取消</div>';
     if (ex.listen) h += '<div class="prompt-box">' + audioBtns(ex.target) + '</div>';
     else h += '<div class="prompt-box"><div class="bubble grow" style="font-size:18px;font-weight:700">' + esc(ex.zh) + '</div></div>';
     h += '<div class="answer-line en" id="ansLine"></div><div class="tiles en" id="tiles">';
     ex._tiles.forEach(function (w, i) { h += '<button class="tile" data-a="tile" data-i="' + i + '">' + esc(w) + '</button>'; });
     return h + '</div>';
   },
-  mount: function (ex) { if (ex.listen) autoSay(ex.target); },
+  mount: function (ex) { if (ex.listen) autoSay(ex.target); tileDrag(ex); },
   check: function (ex) {
     var ans = ex._s.picked.map(function (i) { return ex._tiles[i]; }).join(" ");
     var ok = normEq(ans, ex.target);
@@ -318,6 +318,75 @@ T.build = {
     feedback(ok, ok ? '<div class="en">' + esc(ex.target) + '</div>' + (ex.zh && ex.listen ? '<div class="small">' + esc(ex.zh) + '</div>' : '') : '<div class="en">' + esc(ex.target) + '</div>' + (ex.zh ? '<div class="small">' + esc(ex.zh) + '</div>' : ''));
   }
 };
+// 拖动排词：已选的词可以拖到句子里任意位置；词库里的词可以直接拖进句子的某个位置；把句子里的词拖出去就是取消。点按仍然可用。
+var dragJust = 0;
+document.addEventListener("click", function (e) { if (Date.now() - dragJust < 400 && e.target.closest && e.target.closest(".tile")) { e.stopPropagation(); e.preventDefault(); } }, true);
+function tileDrag(ex) {
+  if (tileDrag.off) { tileDrag.off(); tileDrag.off = null; }
+  var line = U.$("#ansLine"), pool = U.$("#tiles"); if (!line || !pool) return;
+  var st = null;
+  function insIndex(x, y, skipEl) {
+    var items = U.$$("#ansLine .tile").filter(function (b) { return b !== skipEl; });
+    for (var n = 0; n < items.length; n++) {
+      var r = items[n].getBoundingClientRect();
+      if (y < r.top - 4) return { i: n, el: items[n] };
+      if (y <= r.bottom + 4 && x < r.left + r.width / 2) return { i: n, el: items[n] };
+    }
+    return { i: items.length, el: null };
+  }
+  function overLine(x, y) { var r = line.getBoundingClientRect(); return x >= r.left - 10 && x <= r.right + 10 && y >= r.top - 24 && y <= r.bottom + 24; }
+  function clearMarks() { U.$$("#ansLine .ins-before").forEach(function (b) { b.classList.remove("ins-before"); }); line.classList.remove("ins-end", "drop-on"); }
+  function down(e) {
+    if (ex._s.done || e.button > 0) return;
+    var el = e.target.closest(".tile"); if (!el || el.classList.contains("used") || el.disabled) return;
+    st = { el: el, fromLine: line.contains(el), x0: e.clientX, y0: e.clientY, id: e.pointerId, ghost: null };
+  }
+  function move(e) {
+    if (!st || e.pointerId !== st.id) return;
+    var dx = e.clientX - st.x0, dy = e.clientY - st.y0;
+    if (!st.ghost) {
+      if (dx * dx + dy * dy < 64) return;
+      var r = st.el.getBoundingClientRect();
+      var g = st.el.cloneNode(true); g.classList.add("tile-ghost"); g.removeAttribute("data-a");
+      g.style.left = r.left + "px"; g.style.top = r.top + "px"; g.style.width = r.width + "px";
+      document.body.appendChild(g); st.ghost = g; st.ox = st.x0 - r.left; st.oy = st.y0 - r.top;
+      st.el.classList.add("dragging");
+      try { st.el.setPointerCapture(e.pointerId); } catch (x) {}
+    }
+    e.preventDefault();
+    st.ghost.style.left = (e.clientX - st.ox) + "px"; st.ghost.style.top = (e.clientY - st.oy) + "px";
+    clearMarks();
+    if (overLine(e.clientX, e.clientY)) {
+      line.classList.add("drop-on");
+      var t = insIndex(e.clientX, e.clientY, st.fromLine ? st.el : null);
+      if (t.el) t.el.classList.add("ins-before"); else line.classList.add("ins-end");
+    }
+  }
+  function up(e) {
+    if (!st || e.pointerId !== st.id) return;
+    var s0 = st; st = null;
+    if (!s0.ghost) return; // 只是点按，交给原来的点击逻辑
+    dragJust = Date.now();
+    s0.ghost.remove(); s0.el.classList.remove("dragging"); clearMarks();
+    var p = ex._s.picked, inLine = overLine(e.clientX, e.clientY);
+    var t = inLine ? insIndex(e.clientX, e.clientY, s0.fromLine ? s0.el : null).i : -1;
+    if (s0.fromLine) {
+      var k = +s0.el.dataset.k, v = p[k];
+      p.splice(k, 1);
+      if (inLine) p.splice(Math.min(t, p.length), 0, v);
+    } else if (inLine) {
+      var i = +s0.el.dataset.i;
+      if (p.indexOf(i) < 0) p.splice(Math.min(t, p.length), 0, i);
+    }
+    renderAnswerLine(ex); G.haptic();
+  }
+  function cancel() { if (st && st.ghost) { st.ghost.remove(); st.el.classList.remove("dragging"); clearMarks(); } st = null; }
+  [line, pool].forEach(function (c) { c.addEventListener("pointerdown", down); });
+  document.addEventListener("pointermove", move, { passive: false });
+  document.addEventListener("pointerup", up);
+  document.addEventListener("pointercancel", cancel);
+  tileDrag.off = function () { document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", cancel); };
+}
 function renderAnswerLine(ex) {
   var line = U.$("#ansLine"); if (!line) return;
   line.innerHTML = ex._s.picked.map(function (i, k) { return '<button class="tile" data-a="untile" data-k="' + k + '">' + esc(ex._tiles[i]) + '</button>'; }).join("");
