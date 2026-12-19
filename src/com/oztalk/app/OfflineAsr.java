@@ -77,7 +77,47 @@ public class OfflineAsr {
         if ("ready".equals(state) || "loading".equals(state) || "downloading".equals(state)) return;
         if (!installed() && !bundled()) { state = "missing"; return; }
         state = "loading"; error = "";
-        new Thread(new Runnable() { @Override public void run() { load(); } }, "vosk-load").start();
+        // 模型加载（Kaldi）用较大的线程栈，避免部分机型栈不够导致失败
+        new Thread(null, new Runnable() { @Override public void run() { load(); } }, "vosk-load", 32L << 20).start();
+    }
+
+    private static boolean libsLoaded = false;
+    /** 先用系统方式加载本地库，失败时从 APK 的 lib 目录按绝对路径再试一次。 */
+    private void loadLibs() {
+        if (libsLoaded) return;
+        try { System.setProperty("jna.tmpdir", ctx.getCacheDir().getAbsolutePath()); } catch (Throwable ignored) {}
+        try { System.setProperty("jna.nounpack", "true"); } catch (Throwable ignored) {}
+        String dir = ctx.getApplicationInfo().nativeLibraryDir;
+        for (String n : new String[] { "jnidispatch", "vosk" }) {
+            try { System.loadLibrary(n); }
+            catch (Throwable t) { System.load(new File(dir, "lib" + n + ".so").getAbsolutePath()); }
+        }
+        libsLoaded = true;
+    }
+
+    private static String describe(Throwable t) {
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; t != null && i < 3; i++, t = t.getCause()) {
+            if (i > 0) b.append(" <- ");
+            b.append(t.getClass().getSimpleName()).append(": ").append(String.valueOf(t.getMessage()));
+        }
+        return b.length() > 300 ? b.substring(0, 300) : b.toString();
+    }
+
+    /** 诊断信息：失败时显示在 App 里，方便定位真机问题。 */
+    public String diag() {
+        try {
+            JSONObject o = new JSONObject();
+            o.put("state", state); o.put("error", error);
+            o.put("abi", android.os.Build.SUPPORTED_ABIS.length > 0 ? android.os.Build.SUPPORTED_ABIS[0] : "");
+            o.put("sdk", android.os.Build.VERSION.SDK_INT);
+            String dir = ctx.getApplicationInfo().nativeLibraryDir;
+            String[] l = new File(dir).list();
+            o.put("libs", l == null ? "none" : java.util.Arrays.toString(l));
+            o.put("model", installed() ? "installed" : (bundled() ? "bundled" : "missing"));
+            o.put("free", ctx.getFilesDir().getUsableSpace() / 1048576L);
+            return o.toString();
+        } catch (Throwable e) { return "{}"; }
     }
 
     private void load() {
@@ -88,12 +128,21 @@ public class OfflineAsr {
                 copyAssetDir(ctx.getAssets(), MODEL_ASSET, dir);
                 writeSmall(new File(dir, ".version"), MODEL_VERSION);
             }
+            loadLibs();
             try { LibVosk.setLogLevel(LogLevel.WARNINGS); } catch (Throwable ignored) {}
-            model = new Model(dir.getAbsolutePath());
+            try { model = new Model(dir.getAbsolutePath()); }
+            catch (java.io.IOException first) {
+                // 模型文件可能不完整（上次复制/下载被打断）：删掉重来一次
+                deleteRec(dir);
+                if (!bundled()) throw first;
+                copyAssetDir(ctx.getAssets(), MODEL_ASSET, dir);
+                writeSmall(new File(dir, ".version"), MODEL_VERSION);
+                model = new Model(dir.getAbsolutePath());
+            }
             state = "ready";
             sink.emit("offline", "{\"type\":\"ready\"}");
         } catch (Throwable t) {
-            state = "error"; error = String.valueOf(t.getMessage());
+            state = "error"; error = describe(t);
             sink.emit("offline", "{\"type\":\"error\",\"code\":" + JSONObject.quote(error) + "}");
         }
     }

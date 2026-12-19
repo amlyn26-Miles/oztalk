@@ -382,14 +382,25 @@ ASR.available = function () {
 };
 // resolved speaking mode: "asr" | "record" | "self"
 ASR.resolveMode = function () {
-  var pref = S.settings.speak;
-  // 所有口语题都由 App 自动评分，不再提供“自评”模式；只有评分引擎不可用时才退回录音（不计分）
-  if (pref === "asr") return ASR.available() ? "asr" : (G.hasNative ? "record" : "self");
-  if (ASR.mode) return ASR.mode;
-  ASR.mode = ASR.available() ? "asr" : (G.hasNative ? "record" : "self");
-  return ASR.mode;
+  // 所有口语题都由 App 自动评分。每次都重新判断，评分引擎准备好后立刻切回自动打分（不再“一次失败就一直不计分”）
+  if (!G.hasNative) return ASR.available() ? "asr" : "self";
+  if (ASR.mode) return ASR.mode; // 只有“系统识别只认中文”时才会固定
+  var o = ASR.offline();
+  if (o && o.state === "error") { var si = G.nativeJSON("speechInfo"); return si && si.available ? "asr" : "fix"; }
+  return ASR.available() ? "asr" : (o ? "fix" : "record");
 };
 ASR.degrade = function (code) { ASR.mode = G.hasNative ? "record" : "self"; ASR.lastError = code; };
+ASR.retry = function () { ASR.mode = null; ASR.lastError = ""; G.native("offlinePrepare"); };
+ASR.diag = function () { var d = G.hasNative ? G.nativeJSON("offlineDiag") : null; return d || {}; };
+// 评分引擎启动失败时显示：错误原因 + 一键重试（不让用户自己评分）
+ASR.fixBox = function () {
+  var o = ASR.offline() || {}, d = ASR.diag();
+  var loading = o.state === "loading";
+  return '<div class="box note fix-box" style="width:100%"><div class="lbl">' + U.icon("alert") + (loading ? "评分引擎正在启动…" : "评分引擎启动失败") + '</div>' +
+    '<div class="small">' + (loading ? "首次启动要准备约 40MB 的识别模型，大约 5–20 秒，好了会自动切换到自动打分。" : "点下面的按钮重新启动。如果还是不行，请把这一页截图发给我们。") + '</div>' +
+    (loading ? '' : '<div class="small faint en" style="margin-top:6px;word-break:break-all">' + U.esc((o.error || d.error || "unknown") + " · " + (d.abi || "") + " · SDK " + (d.sdk || "") + " · model " + (d.model || "") + " · libs " + (d.libs || "") + " · free " + (d.free || "") + "MB") + '</div>') +
+    '<button class="btn' + (loading ? " hidden" : "") + '" data-a="asrRetry" style="margin-top:8px">重新启动评分引擎</button></div>';
+};
 var asrActive = null;
 // 语法表：只含目标句的词，用于第二路“对照识别”，判断每个词读得准不准
 // 评分模型下载（精简版安装包里不带模型）
@@ -413,7 +424,10 @@ G.onNative("offline", function (d) {
     if (txt) txt.textContent = "下载失败：网络连不上下载源。可以换个网络（或开代理）后重试。";
     if (btn) { btn.classList.remove("hidden"); btn.textContent = "重试下载"; }
     if (fill) fill.parentNode.classList.add("hidden");
+  } else if (d.type === "error") {
+    if (U.$(".fix-box") && G.Speak && G.Speak.refresh) G.Speak.refresh();
   } else if (d.type === "ready") {
+    if (U.$(".fix-box")) { if (G.App && G.App.toast) G.App.toast("评分引擎好了，可以开始说了"); if (G.Speak && G.Speak.refresh) G.Speak.refresh(); else if (G.App) G.App.render(); }
     if (U.$(".model-box")) { if (G.App && G.App.toast) G.App.toast("评分模型准备好了，可以开始说了"); if (G.Speak && G.Speak.refresh) G.Speak.refresh(); else if (G.App) G.App.render(); }
   }
 });

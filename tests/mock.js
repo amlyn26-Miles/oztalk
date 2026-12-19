@@ -9,7 +9,7 @@
     stopSpeak: function(){}, reinitTts: function(){},
     speechInfo: function(){ return JSON.stringify({available: cfg.asr, services: cfg.asr ? ['com.google.android.googlequicksearchbox'] : [], mic: cfg.mic}); },
     micGranted: function(){ return cfg.mic; },
-    offlineInfo: cfg.offline ? function(){ return JSON.stringify({state: cfg.offline, progress: 0}); } : undefined,
+    offlineInfo: cfg.offline ? function(){ return JSON.stringify({state: cfg.offline, progress: 0, error: cfg.offline === 'error' ? 'UnsatisfiedLinkError: test' : ''}); } : undefined,
     requestMic: function(){ cfg.mic = cfg.grant; emit('perm', {granted: cfg.grant, canAskAgain: cfg.canAsk}); },
     startListen: function(lang){
       window.__calls.push(['listen', lang]);
@@ -25,7 +25,10 @@
       }, 80);
     },
     stopListen: function(){}, cancelListen: function(){},
-    offlinePrepare: function(){ window.__calls.push(['offPrep']); if (cfg.offline === 'loading') setTimeout(function(){ cfg.offline = 'ready'; }, 200); },
+    offlinePrepare: function(){ window.__calls.push(['offPrep']);
+      if (cfg.offline === 'error') { cfg.offline = 'loading'; setTimeout(function(){ if (cfg.failAgain) { cfg.offline = 'error'; window.__native('offline', {type:'error', code:'x'}); } else { cfg.offline = 'ready'; window.__native('offline', {type:'ready'}); } }, 600); }
+      else if (cfg.offline === 'loading') setTimeout(function(){ cfg.offline = 'ready'; }, 200); },
+    offlineDiag: function(){ return JSON.stringify({state: cfg.offline, error: cfg.offline === 'error' ? 'UnsatisfiedLinkError: test' : '', abi: 'arm64-v8a', sdk: 36, libs: '[libvosk.so, libjnidispatch.so]', model: 'installed', free: 9000}); },
     offlineStop: function(){}, offlineCancel: function(){},
     setReminder: function(h, m){ (window.__calls = window.__calls || []).push(['setReminder', h, m]); }, cancelReminder: function(){ (window.__calls = window.__calls || []).push(['cancelReminder']); },
     offlineDownload: function(){ window.__calls.push(['offDl']); cfg.offline = 'downloading'; var p = 0;

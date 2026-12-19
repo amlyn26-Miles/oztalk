@@ -98,10 +98,10 @@ public class MainActivity extends Activity {
             }
         });
         setContentView(web);
-        web.loadUrl("file:///android_asset/www/index.html");
-        initTts();
         offline = new OfflineAsr(this, new OfflineAsr.Sink() { @Override public void emit(String t, String j) { MainActivity.this.emit(t, j); } });
         offline.prepare();
+        web.loadUrl("file:///android_asset/www/index.html");
+        initTts();
     }
 
     // ---------------------------------------------------------------- TTS
@@ -482,7 +482,8 @@ public class MainActivity extends Activity {
             } catch (Exception e) { return "{}"; }
         }
 
-        @JavascriptInterface public String offlineInfo() { return offline == null ? "{}" : offline.info(); }
+        @JavascriptInterface public String offlineInfo() { return offline == null ? "{\"state\":\"loading\"}" : offline.info(); }
+        @JavascriptInterface public String offlineDiag() { return offline == null ? "{}" : offline.diag(); }
         @JavascriptInterface public void offlinePrepare() { if (offline != null) offline.prepare(); }
         @JavascriptInterface public void offlineDownload() { if (offline != null) offline.download(); }
         @JavascriptInterface public void offlineStart(final String grammar) {

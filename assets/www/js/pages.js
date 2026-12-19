@@ -430,8 +430,8 @@ Pages.me = function () {
   h += '<div class="list">' +
     '<div class="list-item"><span class="emoji">🔊</span><div class="grow"><b>朗读引擎</b><div class="small muted">' + esc(acc2) + (TTS.info.engine ? ' · ' + esc(TTS.info.engine) : '') + '</div></div><button class="btn sm ghost" data-a="say" data-t="G\'day mate! How ya going?">试听</button></div>' +
     '<div class="list-item"><span class="emoji">⚙️</span><div class="grow"><b>系统语音设置</b><div class="small muted">选择引擎、下载澳洲口音</div></div><button class="btn sm ghost" data-a="openTts">打开</button></div>' +
-    '<div class="list-item"><span class="emoji">🎙️</span><div class="grow"><b>口语评测</b><div class="small muted">' + (mode === "asr" ? (ASR.engine() === "offline" ? "App 自动打分（内置离线英语识别，不需要网络和谷歌服务）" : "系统语音识别打分（en-AU）") : mode === "record" ? "评分引擎不可用（可跳过口语题）" : "评分引擎不可用（可跳过口语题）") + (asr ? "" : " · 本机无语音识别服务") + '</div></div>' +
-    (Mic.granted() ? '<span class="chip pri">麦克风已允许</span>' : '<button class="btn sm" data-a="askMic">允许麦克风</button>') + '</div>' + (ASR.needModel() ? '<div style="padding:0 4px 8px">' + ASR.modelBox() + '</div>' : '') + '</div>';
+    '<div class="list-item"><span class="emoji">🎙️</span><div class="grow"><b>口语评测</b><div class="small muted">' + (mode === "asr" ? (ASR.engine() === "offline" ? "App 自动打分（内置离线英语识别，不需要网络和谷歌服务）" : "系统语音识别打分（en-AU）") : mode === "fix" ? ((ASR.offline() || {}).state === "loading" ? "评分引擎正在启动…" : "评分引擎启动失败，请点“重新启动”") : "评分引擎不可用（可跳过口语题）") + (asr ? "" : " · 本机无语音识别服务") + '</div></div>' +
+    (Mic.granted() ? '<span class="chip pri">麦克风已允许</span>' : '<button class="btn sm" data-a="askMic">允许麦克风</button>') + '</div>' + (ASR.needModel() ? '<div style="padding:0 4px 8px">' + ASR.modelBox() + '</div>' : (mode === "fix" ? '<div style="padding:0 4px 8px">' + ASR.fixBox() + '</div>' : '')) + '</div>';
   // settings
   var rm = S.remind || { on: false, h: 20, m: 0 };
   h += '<div class="sec-title">每日提醒</div><div class="card"><div class="row"><div class="grow"><b>每天提醒我学 5 分钟</b><div class="small muted">' + (rm.on ? "每天 " + U.pad(rm.h) + ":" + U.pad(rm.m) + " 通知提醒" : "关闭") + (G.hasNative ? "" : " · 仅手机 App 可用") + '</div></div><button class="switch ' + (rm.on ? "on" : "") + '" data-a="remindToggle" aria-label="每日提醒"></button></div>' +
@@ -704,6 +704,7 @@ var ACT = App.actions = {
   itemInfo: function (el) { App.itemInfo(el.dataset.id); },
   kw: function (el) { App.kwInfo(el.dataset.id); },
   hidePT: function () { S.hidePT = true; Store.save(); App.render(); },
+  asrRetry: function () { ASR.retry(); App.render(); var n = 0; var t = setInterval(function () { var o = ASR.offline() || {}; if (o.state !== "loading" || ++n > 60) { clearInterval(t); App.render(); } }, 1000); },
   dlModel: function () { G.native("offlineDownload"); var b = U.$("#dlBtn"); if (b) b.classList.add("hidden"); var t = U.$("#dlTxt"); if (t) t.textContent = "正在连接下载源…"; },
   showDaily: function () { App.sheet('<div class="dsent ds-sheet">' + App.dailyBody() + '</div><button class="btn ghost" data-a="sheetClose" style="margin-top:12px">关闭</button>'); },
   addCardKeep: function (el) { Items.learn([el.dataset.id]); App.toast("已加入复习计划"); var y = U.$("#view").scrollTop; App.render(); U.$("#view").scrollTop = y;

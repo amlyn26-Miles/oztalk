@@ -494,6 +494,9 @@ Speak.area = function (ex) {
     return '<div class="mic-area"><button class="mic" id="micBtn" data-a="micTap" aria-label="说话">' + I("mic") + '</button>' +
       '<div class="small muted" id="micTip">点击麦克风，说完自动打分</div><div class="heard en" id="heard"></div></div>';
   }
+  if (mode === "fix") {
+    return '<div class="mic-area">' + ASR.fixBox() + '<button class="btn ghost" data-a="skipSpeak" style="width:100%;margin-top:8px">这题先跳过（不计分）</button></div>';
+  }
   var why = '<div class="box note small" style="width:100%;margin-bottom:10px"><div class="lbl">' + I("bulb") + '自动评分暂不可用</div>' + (ASR.lastError === "offline" ? "离线评分引擎启动失败，重启 App 后会自动重试。" : "评分引擎还没准备好，可以先跟读练习，这题不计分。") + '</div>';
   if (mode === "record") {
     return '<div class="mic-area">' + why + '<button class="mic" id="micBtn" data-a="recTap" aria-label="录音">' + I("mic") + '</button>' +
@@ -530,7 +533,7 @@ Speak.micTap = function (ex) {
         if (r.code === "missing" || r.code === "downloading") { Speak.refresh(); return; }
         if (r.code === "loading") { U.$("#micTip").textContent = "离线评分引擎正在准备（首次约 5–10 秒），请稍后再点麦克风"; return; }
         if (r.code === "audio") { U.$("#micTip").textContent = "麦克风被占用，请关闭其他录音 App 后再试"; return; }
-        if (r.engine !== "offline" && ASR.engine() === "offline" && r.code !== "offline") { U.$("#micTip").textContent = "没听清，再说一次"; return; }
+        if (ASR.engine() === "offline") { U.$("#micTip").textContent = r.code === "offline" ? "识别出了点问题，请再点一次麦克风" : "没听清，再说一次"; return; }
         ASR.degrade(r.code);
         G.App.toast("自动评分暂不可用，这题可以先跳过");
         U.$("#speakArea").innerHTML = Speak.area(ex);
@@ -621,6 +624,7 @@ var A = Lesson.actions = {
   micTap: function () { Speak.micTap(cur()); },
   recTap: function () { Speak.recTap(cur()); },
   playMine: function () { TTS.stop(); Rec.play(); },
+  asrRetry: function () { ASR.retry(); Speak.refresh(); var n = 0; var t = setInterval(function () { var o = ASR.offline() || {}; if (o.state !== "loading" || ++n > 60) { clearInterval(t); Speak.refresh(); } }, 1000); },
   skipSpeak: function () { var ex = cur(); if (ex._s.done) return; if (Rec.state === "rec") Rec.stop(); next(); },
   speakSkip: function () {
     var ex = cur(); if (ex._s.done) return;

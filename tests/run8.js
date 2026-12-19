@@ -58,12 +58,36 @@ async function toSpeak(page) {
     ok('errors loading', page._errors.length === 0, page._errors.join(' | '));
     await page.context().close();
   }
-  // offline error -> falls back to system ASR or record
+  // offline error -> never self-rated: shows error + retry, then scores automatically
   {
-    const page = await T.newPage(browser, { cfg: { mic: true, asr: false, offline: 'error' } });
+    const page = await T.newPage(browser, { cfg: { mic: true, asr: false, offline: 'error', offMode: 'echo' } });
     await T.onboard(page);
     const m = await page.evaluate(() => [ASR.engine(), ASR.resolveMode()]);
-    ok('offline error -> record fallback', m[0] === 'system' && m[1] === 'record', m.join());
+    ok('offline error -> fix mode', m[0] === 'system' && m[1] === 'fix', m.join());
+    await page.evaluate(() => { Lesson.start({ title: 't', exercises: [{ type: 'speak', en: 'See you later!', zh: '回头见' }], kind: 'test', requeue: false }); });
+    await T.sleep(300);
+    const box = await page.evaluate(() => [(document.querySelector('.fix-box') || {}).textContent || '', !!document.querySelector('[data-a=recTap]'), !!document.querySelector('[data-a=playMine]')]);
+    ok('fix box shows error, no self-rating', /启动失败/.test(box[0]) && /UnsatisfiedLinkError/.test(box[0]) && !box[1] && !box[2], box.join(' | ').slice(0, 160));
+    await T.click(page, '[data-a=asrRetry]'); await T.sleep(200);
+    const ld = await page.evaluate(() => [(ASR.offline() || {}).state, ((document.querySelector('.fix-box') || {}).textContent || '') + ((document.querySelector('#micTip') || {}).textContent || '')]);
+    ok('retry -> loading', ld[0] === 'loading' && /正在启动|麦克风/.test(ld[1]), ld.join(' | ').slice(0, 80));
+    await T.sleep(1200);
+    ok('ready -> mic', await page.evaluate(() => !!document.querySelector('#micBtn[data-a=micTap]')));
+    await T.click(page, '#micBtn'); await T.sleep(600);
+    const fb = await page.evaluate(() => (document.querySelector('.feedback.show') || {}).textContent || '');
+    ok('after retry -> auto score', /分/.test(fb), fb.slice(0, 50));
+    ok('errors fix', page._errors.length === 0, page._errors.join(' | '));
+    await page.context().close();
+  }
+  // retry fails again -> still error box on Me page
+  {
+    const page = await T.newPage(browser, { cfg: { mic: true, asr: false, offline: 'error', failAgain: true } });
+    await T.onboard(page);
+    await page.evaluate(() => { App.tab = 'me'; App.render(); }); await T.sleep(200);
+    ok('me page fix box', await page.evaluate(() => !!document.querySelector('.fix-box [data-a=asrRetry]')));
+    await T.click(page, '.fix-box [data-a=asrRetry]'); await T.sleep(1500);
+    ok('fails again -> retry button back', await page.evaluate(() => !!document.querySelector('.fix-box [data-a=asrRetry]:not(.hidden)')));
+    ok('errors me', page._errors.length === 0, page._errors.join(' | '));
     await page.context().close();
   }
   await browser.close();
