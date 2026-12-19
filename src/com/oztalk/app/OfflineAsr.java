@@ -100,8 +100,10 @@ public class OfflineAsr {
         for (int i = 0; t != null && i < 3; i++, t = t.getCause()) {
             if (i > 0) b.append(" <- ");
             b.append(t.getClass().getSimpleName()).append(": ").append(String.valueOf(t.getMessage()));
+            StackTraceElement[] st = t.getStackTrace();
+            if (st != null && st.length > 0) b.append(" @").append(st[0].getClassName().replaceAll(".*\\.", "")).append(".").append(st[0].getMethodName()).append(":").append(st[0].getLineNumber());
         }
-        return b.length() > 300 ? b.substring(0, 300) : b.toString();
+        return b.length() > 400 ? b.substring(0, 400) : b.toString();
     }
 
     /** 诊断信息：失败时显示在 App 里，方便定位真机问题。 */
@@ -346,7 +348,7 @@ public class OfflineAsr {
             sink.emit("speech", out.toString());
         } catch (Throwable t) {
             String code = t instanceof IllegalStateException ? "audio" : "offline";
-            sink.emit("speech", "{\"type\":\"error\",\"code\":\"" + code + "\"}");
+            sink.emit("speech", "{\"type\":\"error\",\"code\":\"" + code + "\",\"detail\":" + JSONObject.quote(describe(t)) + "}");
         } finally {
             running = false;
             try { if (rec != null) rec.release(); } catch (Exception ignored) {}

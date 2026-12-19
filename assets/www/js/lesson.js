@@ -533,7 +533,8 @@ Speak.micTap = function (ex) {
         if (r.code === "missing" || r.code === "downloading") { Speak.refresh(); return; }
         if (r.code === "loading") { U.$("#micTip").textContent = "离线评分引擎正在准备（首次约 5–10 秒），请稍后再点麦克风"; return; }
         if (r.code === "audio") { U.$("#micTip").textContent = "麦克风被占用，请关闭其他录音 App 后再试"; return; }
-        if (ASR.engine() === "offline") { U.$("#micTip").textContent = r.code === "offline" ? "识别出了点问题，请再点一次麦克风" : "没听清，再说一次"; return; }
+        ASR.log("listen", r.code + (r.detail ? " " + r.detail : ""));
+        if (r.code === "engine" || ASR.offline()) { Speak.refresh(); if (ex.type === "roleplay") render(); if (ASR.engine() === "offline" && U.$("#micTip")) U.$("#micTip").textContent = r.code === "offline" ? "识别出了点问题，请再点一次麦克风" : "没听清，再说一次"; return; }
         ASR.degrade(r.code);
         G.App.toast("自动评分暂不可用，这题可以先跳过");
         U.$("#speakArea").innerHTML = Speak.area(ex);

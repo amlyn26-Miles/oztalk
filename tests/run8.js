@@ -63,7 +63,7 @@ async function toSpeak(page) {
     const page = await T.newPage(browser, { cfg: { mic: true, asr: false, offline: 'error', offMode: 'echo' } });
     await T.onboard(page);
     const m = await page.evaluate(() => [ASR.engine(), ASR.resolveMode()]);
-    ok('offline error -> fix mode', m[0] === 'system' && m[1] === 'fix', m.join());
+    ok('offline error -> fix mode', m[0] === 'offline' && m[1] === 'fix', m.join());
     await page.evaluate(() => { Lesson.start({ title: 't', exercises: [{ type: 'speak', en: 'See you later!', zh: '回头见' }], kind: 'test', requeue: false }); });
     await T.sleep(300);
     const box = await page.evaluate(() => [(document.querySelector('.fix-box') || {}).textContent || '', !!document.querySelector('[data-a=recTap]'), !!document.querySelector('[data-a=playMine]')]);
@@ -77,6 +77,21 @@ async function toSpeak(page) {
     const fb = await page.evaluate(() => (document.querySelector('.feedback.show') || {}).textContent || '');
     ok('after retry -> auto score', /分/.test(fb), fb.slice(0, 50));
     ok('errors fix', page._errors.length === 0, page._errors.join(' | '));
+    await page.context().close();
+  }
+  // offline error while the phone has a (Chinese-only) system recogniser: must NOT fall back to it or to self-practice
+  {
+    const page = await T.newPage(browser, { cfg: { mic: true, asr: true, asrMode: 'chinese', offline: 'error', failAgain: true } });
+    await T.onboard(page);
+    await page.evaluate(() => { Lesson.start({ title: 't', exercises: [{ type: 'speak', en: 'Hi, how can I help you today?', zh: '您好' }], kind: 'test', requeue: false }); });
+    await T.sleep(300);
+    const r = await page.evaluate(() => [ASR.resolveMode(), !!document.querySelector('.fix-box'), !!document.querySelector('[data-a=recTap]'), __calls.filter(c => c[0] === 'listen').length]);
+    ok('system ASR ignored, fix box shown', r[0] === 'fix' && r[1] && !r[2] && r[3] === 0, r.join());
+    await page.evaluate(() => { ASR.log('load', 'UnsatisfiedLinkError: x'); Lesson.quit ? Lesson.quit() : 0; App.mode = 'main'; App.stack = []; App.tab = 'me'; App.render(); });
+    await T.sleep(200);
+    const me = await page.evaluate(() => document.body.innerText);
+    ok('me page shows engine log', /评分引擎状态/.test(me) && /UnsatisfiedLinkError: x/.test(me), '');
+    ok('errors sys', page._errors.length === 0, page._errors.join(' | '));
     await page.context().close();
   }
   // retry fails again -> still error box on Me page

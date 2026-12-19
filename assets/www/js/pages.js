@@ -431,7 +431,7 @@ Pages.me = function () {
     '<div class="list-item"><span class="emoji">🔊</span><div class="grow"><b>朗读引擎</b><div class="small muted">' + esc(acc2) + (TTS.info.engine ? ' · ' + esc(TTS.info.engine) : '') + '</div></div><button class="btn sm ghost" data-a="say" data-t="G\'day mate! How ya going?">试听</button></div>' +
     '<div class="list-item"><span class="emoji">⚙️</span><div class="grow"><b>系统语音设置</b><div class="small muted">选择引擎、下载澳洲口音</div></div><button class="btn sm ghost" data-a="openTts">打开</button></div>' +
     '<div class="list-item"><span class="emoji">🎙️</span><div class="grow"><b>口语评测</b><div class="small muted">' + (mode === "asr" ? (ASR.engine() === "offline" ? "App 自动打分（内置离线英语识别，不需要网络和谷歌服务）" : "系统语音识别打分（en-AU）") : mode === "fix" ? ((ASR.offline() || {}).state === "loading" ? "评分引擎正在启动…" : "评分引擎启动失败，请点“重新启动”") : "评分引擎不可用（可跳过口语题）") + (asr ? "" : " · 本机无语音识别服务") + '</div></div>' +
-    (Mic.granted() ? '<span class="chip pri">麦克风已允许</span>' : '<button class="btn sm" data-a="askMic">允许麦克风</button>') + '</div>' + (ASR.needModel() ? '<div style="padding:0 4px 8px">' + ASR.modelBox() + '</div>' : (mode === "fix" ? '<div style="padding:0 4px 8px">' + ASR.fixBox() + '</div>' : '')) + '</div>';
+    (Mic.granted() ? '<span class="chip pri">麦克风已允许</span>' : '<button class="btn sm" data-a="askMic">允许麦克风</button>') + '</div>' + (ASR.needModel() ? '<div style="padding:0 4px 8px">' + ASR.modelBox() + '</div>' : (mode === "fix" ? '<div style="padding:0 4px 8px">' + ASR.fixBox() + '</div>' : '')) + asrLogHTML() + '</div>';
   // settings
   var rm = S.remind || { on: false, h: 20, m: 0 };
   h += '<div class="sec-title">每日提醒</div><div class="card"><div class="row"><div class="grow"><b>每天提醒我学 5 分钟</b><div class="small muted">' + (rm.on ? "每天 " + U.pad(rm.h) + ":" + U.pad(rm.m) + " 通知提醒" : "关闭") + (G.hasNative ? "" : " · 仅手机 App 可用") + '</div></div><button class="switch ' + (rm.on ? "on" : "") + '" data-a="remindToggle" aria-label="每日提醒"></button></div>' +
@@ -449,6 +449,11 @@ Pages.me = function () {
     '<button class="list-item" style="width:100%;text-align:left" data-a="resetAsk"><span class="emoji">🗑️</span><div class="grow"><b style="color:var(--red)">重置学习进度</b><div class="small muted">清除所有进度和复习记录</div></div></button></div>';
   return h + '<div style="height:20px"></div></div>';
 };
+function asrLogHTML() {
+  var a = S.asrLog || [], o = ASR.offline() || {};
+  return '<div class="list-item" style="display:block"><div class="row"><b class="grow">评分引擎状态</b><span class="chip ' + (o.state === "ready" ? "pri" : "") + '">' + esc({ ready: "正常", loading: "启动中", error: "启动失败", missing: "未下载", downloading: "下载中", dlerror: "下载失败" }[o.state] || (o.state || "无")) + '</span></div>' +
+    (a.length ? '<div class="small faint en" style="margin-top:6px;word-break:break-all">' + a.slice(-5).reverse().map(function (x) { return esc(x.t + "  " + x.m + (x.n > 1 ? " ×" + x.n : "")); }).join("<br>") + '</div>' : '<div class="small muted" style="margin-top:4px">没有出错记录</div>') + '</div>';
+}
 function setSeg(label, key, opts, val) {
   return '<div style="margin-bottom:14px"><div class="small muted" style="margin-bottom:6px;font-weight:700">' + label + '</div><div class="seg">' +
     opts.map(function (o) { return '<button class="' + (String(o[0]) === String(val) ? "on" : "") + '" data-a="set" data-k="' + key + '" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join("") + '</div></div>';

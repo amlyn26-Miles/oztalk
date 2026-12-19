@@ -375,7 +375,8 @@ G.haptic = function (k) { if (S.settings.haptic) G.native("haptic", k || "tap");
 var ASR = G.ASR = { mode: null, lastError: "" };
 // 识别引擎：offline = 内置离线英语识别（Vosk，不需要谷歌和网络）；system = 系统语音识别
 ASR.offline = function () { if (!G.hasNative) return null; var i = G.nativeJSON("offlineInfo"); return i && i.state ? i : null; };
-ASR.engine = function () { var o = ASR.offline(); return o && o.state !== "error" ? "offline" : "system"; };
+// 只要 App 带了离线引擎，就只用它（ColorOS 的系统识别只认中文，不能用来给英语打分）
+ASR.engine = function () { return ASR.offline() ? "offline" : "system"; };
 ASR.available = function () {
   if (G.hasNative) { if (ASR.engine() === "offline") return true; var i = G.nativeJSON("speechInfo"); return !!(i && i.available); }
   return !!(G.webkitSpeechRecognition || G.SpeechRecognition);
@@ -386,10 +387,22 @@ ASR.resolveMode = function () {
   if (!G.hasNative) return ASR.available() ? "asr" : "self";
   if (ASR.mode) return ASR.mode; // 只有“系统识别只认中文”时才会固定
   var o = ASR.offline();
-  if (o && o.state === "error") { var si = G.nativeJSON("speechInfo"); return si && si.available ? "asr" : "fix"; }
+  if (o && o.state === "error") return "fix";
   return ASR.available() ? "asr" : (o ? "fix" : "record");
 };
 ASR.degrade = function (code) { ASR.mode = G.hasNative ? "record" : "self"; ASR.lastError = code; };
+// 评分引擎问题日志：保存在本机，“我的”页可以随时查看（提示一闪而过也能看到原因）
+ASR.log = function (code, detail) {
+  try {
+    var a = S.asrLog || (S.asrLog = []);
+    var d = new Date(), t = (d.getMonth() + 1) + "/" + d.getDate() + " " + U.pad(d.getHours()) + ":" + U.pad(d.getMinutes());
+    var msg = String(code || "") + (detail ? ": " + String(detail).slice(0, 240) : "");
+    if (a.length && a[a.length - 1].m === msg) { a[a.length - 1].t = t; a[a.length - 1].n = (a[a.length - 1].n || 1) + 1; }
+    else a.push({ t: t, m: msg });
+    if (a.length > 12) a.splice(0, a.length - 12);
+    Store.save();
+  } catch (e) {}
+};
 ASR.retry = function () { ASR.mode = null; ASR.lastError = ""; G.native("offlinePrepare"); };
 ASR.diag = function () { var d = G.hasNative ? G.nativeJSON("offlineDiag") : null; return d || {}; };
 // 评分引擎启动失败时显示：错误原因 + 一键重试（不让用户自己评分）
@@ -398,7 +411,7 @@ ASR.fixBox = function () {
   var loading = o.state === "loading";
   return '<div class="box note fix-box" style="width:100%"><div class="lbl">' + U.icon("alert") + (loading ? "评分引擎正在启动…" : "评分引擎启动失败") + '</div>' +
     '<div class="small">' + (loading ? "首次启动要准备约 40MB 的识别模型，大约 5–20 秒，好了会自动切换到自动打分。" : "点下面的按钮重新启动。如果还是不行，请把这一页截图发给我们。") + '</div>' +
-    (loading ? '' : '<div class="small faint en" style="margin-top:6px;word-break:break-all">' + U.esc((o.error || d.error || "unknown") + " · " + (d.abi || "") + " · SDK " + (d.sdk || "") + " · model " + (d.model || "") + " · libs " + (d.libs || "") + " · free " + (d.free || "") + "MB") + '</div>') +
+    (loading ? '' : '<div class="small faint en" style="margin-top:6px;word-break:break-all">' + U.esc((o.error || d.error || "unknown") + " · " + (d.abi || "") + " · SDK " + (d.sdk || "") + " · model " + (d.model || "") + " · libs " + (d.libs || "") + " · free " + (d.free || "") + "MB · v" + ((G.nativeJSON("appInfo") || {}).version || "?")) + '</div>') +
     '<button class="btn' + (loading ? " hidden" : "") + '" data-a="asrRetry" style="margin-top:8px">重新启动评分引擎</button></div>';
 };
 var asrActive = null;
@@ -425,12 +438,22 @@ G.onNative("offline", function (d) {
     if (btn) { btn.classList.remove("hidden"); btn.textContent = "重试下载"; }
     if (fill) fill.parentNode.classList.add("hidden");
   } else if (d.type === "error") {
+    ASR.log("load", d.code);
     if (U.$(".fix-box") && G.Speak && G.Speak.refresh) G.Speak.refresh();
   } else if (d.type === "ready") {
     if (U.$(".fix-box")) { if (G.App && G.App.toast) G.App.toast("评分引擎好了，可以开始说了"); if (G.Speak && G.Speak.refresh) G.Speak.refresh(); else if (G.App) G.App.render(); }
     if (U.$(".model-box")) { if (G.App && G.App.toast) G.App.toast("评分模型准备好了，可以开始说了"); if (G.Speak && G.Speak.refresh) G.Speak.refresh(); else if (G.App) G.App.render(); }
   }
 });
+// 启动后留意评分引擎：失败原因记进日志（事件可能在页面加载前就发出了）
+(function () {
+  if (!G.hasNative) return;
+  var n = 0, t = setInterval(function () {
+    var o = ASR.offline(); n++;
+    if (!o || o.state === "ready" || n > 60) { clearInterval(t); return; }
+    if (o.state === "error") { clearInterval(t); if (G.S) ASR.log("load", o.error); }
+  }, 2000);
+})();
 ASR.grammar = function (target) {
   if (!target) return "";
   var raw = String(target).toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z' \-]+/g, " ").replace(/-/g, " ").split(/\s+/).filter(Boolean);
@@ -446,8 +469,10 @@ ASR.listen = function (onPartial, target) {
       asrActive = function (d) {
         if (d.type === "partial" && onPartial) onPartial(d.texts || []);
         else if (d.type === "result") finish({ ok: true, texts: d.texts || [], words: d.words || null, gwords: d.gwords || null, engine: d.engine || "system" });
-        else if (d.type === "error") finish({ ok: false, code: d.code });
+        else if (d.type === "error") finish({ ok: false, code: d.code, detail: d.detail });
       };
+      var o0 = ASR.offline();
+      if (o0 && o0.state === "error") { ASR.log("engine", o0.error); finish({ ok: false, code: "engine" }); return; }
       if (ASR.engine() === "offline") {
         var oi = ASR.offline();
         if (oi.state !== "ready") {
