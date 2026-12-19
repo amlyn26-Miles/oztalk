@@ -7,10 +7,6 @@ import android.media.AudioRecord;
 import android.media.MediaRecorder;
 
 import org.json.JSONObject;
-import org.vosk.LibVosk;
-import org.vosk.LogLevel;
-import org.vosk.Model;
-import org.vosk.Recognizer;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -33,7 +29,7 @@ public class OfflineAsr {
     private final Sink sink;
     private volatile String state = "idle"; // idle | loading | ready | error
     private volatile String error = "";
-    private Model model;
+    private long model = 0;
     private volatile boolean running = false;
     private volatile boolean stopRequested = false;
     private volatile boolean cancelRequested = false;
@@ -85,10 +81,8 @@ public class OfflineAsr {
     /** 先用系统方式加载本地库，失败时从 APK 的 lib 目录按绝对路径再试一次。 */
     private void loadLibs() {
         if (libsLoaded) return;
-        try { System.setProperty("jna.tmpdir", ctx.getCacheDir().getAbsolutePath()); } catch (Throwable ignored) {}
-        try { System.setProperty("jna.nounpack", "true"); } catch (Throwable ignored) {}
         String dir = ctx.getApplicationInfo().nativeLibraryDir;
-        for (String n : new String[] { "jnidispatch", "vosk" }) {
+        for (String n : new String[] { "vosk", "voskjni" }) {
             try { System.loadLibrary(n); }
             catch (Throwable t) { System.load(new File(dir, "lib" + n + ".so").getAbsolutePath()); }
         }
@@ -96,14 +90,20 @@ public class OfflineAsr {
     }
 
     private static String describe(Throwable t) {
+        // 先写最深层的根本原因（带调用栈），再写外层
+        java.util.ArrayList<Throwable> chain = new java.util.ArrayList<Throwable>();
+        for (Throwable x = t; x != null && chain.size() < 10; x = x.getCause()) { chain.add(x); if (x.getCause() == x) break; }
         StringBuilder b = new StringBuilder();
-        for (int i = 0; t != null && i < 3; i++, t = t.getCause()) {
-            if (i > 0) b.append(" <- ");
-            b.append(t.getClass().getSimpleName()).append(": ").append(String.valueOf(t.getMessage()));
-            StackTraceElement[] st = t.getStackTrace();
-            if (st != null && st.length > 0) b.append(" @").append(st[0].getClassName().replaceAll(".*\\.", "")).append(".").append(st[0].getMethodName()).append(":").append(st[0].getLineNumber());
+        Throwable root = chain.get(chain.size() - 1);
+        b.append("ROOT ").append(root.getClass().getName()).append(": ").append(String.valueOf(root.getMessage()));
+        StackTraceElement[] st = root.getStackTrace();
+        for (int i = 0; st != null && i < st.length && i < 10; i++)
+            b.append(" | ").append(st[i].getClassName().replaceAll(".*\\.", "")).append(".").append(st[i].getMethodName()).append(":").append(st[i].getLineNumber());
+        for (int k = chain.size() - 2; k >= 0; k--) {
+            Throwable x = chain.get(k);
+            b.append(" <<< ").append(x.getClass().getSimpleName()).append(": ").append(String.valueOf(x.getMessage()));
         }
-        return b.length() > 400 ? b.substring(0, 400) : b.toString();
+        return b.length() > 1500 ? b.substring(0, 1500) : b.toString();
     }
 
     /** 诊断信息：失败时显示在 App 里，方便定位真机问题。 */
@@ -131,16 +131,18 @@ public class OfflineAsr {
                 writeSmall(new File(dir, ".version"), MODEL_VERSION);
             }
             loadLibs();
-            try { LibVosk.setLogLevel(LogLevel.WARNINGS); } catch (Throwable ignored) {}
-            try { model = new Model(dir.getAbsolutePath()); }
-            catch (java.io.IOException first) {
+            try { VoskNative.setLogLevel(-1); } catch (Throwable ignored) {}
+            long m = VoskNative.modelNew(dir.getAbsolutePath());
+            if (m == 0) {
                 // 模型文件可能不完整（上次复制/下载被打断）：删掉重来一次
                 deleteRec(dir);
-                if (!bundled()) throw first;
+                if (!bundled()) throw new java.io.IOException("model files damaged, please download again");
                 copyAssetDir(ctx.getAssets(), MODEL_ASSET, dir);
                 writeSmall(new File(dir, ".version"), MODEL_VERSION);
-                model = new Model(dir.getAbsolutePath());
+                m = VoskNative.modelNew(dir.getAbsolutePath());
+                if (m == 0) throw new java.io.IOException("vosk_model_new failed: " + dir.getAbsolutePath());
             }
+            model = m;
             state = "ready";
             sink.emit("offline", "{\"type\":\"ready\"}");
         } catch (Throwable t) {
@@ -271,7 +273,7 @@ public class OfflineAsr {
 
     public void start(String grammarJson) {
         grammar = grammarJson == null || grammarJson.length() < 3 ? null : grammarJson;
-        if (!"ready".equals(state) || model == null) { sink.emit("speech", "{\"type\":\"error\",\"code\":\"loading\"}"); prepare(); return; }
+        if (!"ready".equals(state) || model == 0) { sink.emit("speech", "{\"type\":\"error\",\"code\":\"loading\"}"); prepare(); return; }
         if (running) cancel();
         stopRequested = false; cancelRequested = false; running = true;
         worker = new Thread(new Runnable() { @Override public void run() { loop(); } }, "vosk-rec");
@@ -283,7 +285,7 @@ public class OfflineAsr {
 
     private void loop() {
         AudioRecord rec = null;
-        Recognizer r = null, g = null;
+        long r = 0, g = 0;
         RandomAccessFile wav = null;
         long dataLen = 0;
         try {
@@ -291,10 +293,11 @@ public class OfflineAsr {
             int bufSize = Math.max(min, RATE / 5 * 2); // ~200ms
             rec = new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, bufSize * 2);
             if (rec.getState() != AudioRecord.STATE_INITIALIZED) throw new IllegalStateException("audio");
-            r = new Recognizer(model, RATE);
-            r.setWords(true);
-            r.setMaxAlternatives(0);
-            if (grammar != null) { try { g = new Recognizer(model, RATE, grammar); g.setWords(true); } catch (Throwable ignored) { g = null; } }
+            r = VoskNative.recNew(model, RATE, null);
+            if (r == 0) throw new java.io.IOException("vosk_recognizer_new failed");
+            VoskNative.recSetWords(r, true);
+            VoskNative.recSetMaxAlternatives(r, 0);
+            if (grammar != null) { try { g = VoskNative.recNew(model, RATE, grammar); if (g != 0) VoskNative.recSetWords(g, true); } catch (Throwable ignored) { g = 0; } }
             wavFile = new File(ctx.getCacheDir(), "my_voice.wav");
             wav = new RandomAccessFile(wavFile, "rw");
             wav.setLength(0);
@@ -317,9 +320,9 @@ public class OfflineAsr {
                 long now = System.currentTimeMillis();
                 if (level > 700) { lastVoice = now; if (!heard) { heard = true; sink.emit("speech", "{\"type\":\"begin\"}"); } }
                 sink.emit("level", "{\"v\":" + Math.min(100, level / 60) + "}");
-                r.acceptWaveForm(buf, n);
-                if (g != null) g.acceptWaveForm(buf, n);
-                String p = new JSONObject(r.getPartialResult()).optString("partial", "");
+                VoskNative.recAccept(r, buf, n);
+                if (g != 0) VoskNative.recAccept(g, buf, n);
+                String p = new JSONObject(VoskNative.recPartial(r)).optString("partial", "");
                 if (p.length() > 0 && !p.equals(lastPartial)) {
                     lastPartial = p;
                     sink.emit("speech", "{\"type\":\"partial\",\"texts\":[" + JSONObject.quote(p) + "]}");
@@ -332,7 +335,7 @@ public class OfflineAsr {
             finishWav(wav, dataLen); wav = null;
             if (cancelRequested) { sink.emit("speech", "{\"type\":\"error\",\"code\":\"cancel\"}"); return; }
             sink.emit("speech", "{\"type\":\"end\"}");
-            JSONObject res = new JSONObject(r.getFinalResult());
+            JSONObject res = new JSONObject(VoskNative.recFinal(r));
             String text = res.optString("text", "").trim();
             if (text.length() == 0 && lastPartial.length() > 0) text = lastPartial;
             if (text.length() == 0) { sink.emit("speech", "{\"type\":\"error\",\"code\":\"nomatch\"}"); return; }
@@ -341,8 +344,8 @@ public class OfflineAsr {
             out.put("engine", "offline");
             out.put("texts", new org.json.JSONArray().put(text));
             if (res.has("result")) out.put("words", res.getJSONArray("result"));
-            if (g != null) {
-                JSONObject gr = new JSONObject(g.getFinalResult());
+            if (g != 0) {
+                JSONObject gr = new JSONObject(VoskNative.recFinal(g));
                 out.put("gwords", gr.has("result") ? gr.getJSONArray("result") : new org.json.JSONArray());
             }
             sink.emit("speech", out.toString());
@@ -352,8 +355,8 @@ public class OfflineAsr {
         } finally {
             running = false;
             try { if (rec != null) rec.release(); } catch (Exception ignored) {}
-            try { if (r != null) r.close(); } catch (Throwable ignored) {}
-            try { if (g != null) g.close(); } catch (Throwable ignored) {}
+            try { if (r != 0) VoskNative.recFree(r); } catch (Throwable ignored) {}
+            try { if (g != 0) VoskNative.recFree(g); } catch (Throwable ignored) {}
             try { if (wav != null) finishWav(wav, dataLen); } catch (Exception ignored) {}
         }
     }

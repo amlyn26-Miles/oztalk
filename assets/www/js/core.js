@@ -396,7 +396,7 @@ ASR.log = function (code, detail) {
   try {
     var a = S.asrLog || (S.asrLog = []);
     var d = new Date(), t = (d.getMonth() + 1) + "/" + d.getDate() + " " + U.pad(d.getHours()) + ":" + U.pad(d.getMinutes());
-    var msg = String(code || "") + (detail ? ": " + String(detail).slice(0, 240) : "");
+    var msg = String(code || "") + (detail ? ": " + String(detail).slice(0, 800) : "");
     if (a.length && a[a.length - 1].m === msg) { a[a.length - 1].t = t; a[a.length - 1].n = (a[a.length - 1].n || 1) + 1; }
     else a.push({ t: t, m: msg });
     if (a.length > 12) a.splice(0, a.length - 12);
