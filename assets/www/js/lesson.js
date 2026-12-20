@@ -253,7 +253,7 @@ T.mc = {
   body: function (ex) {
     var h = timerHTML(ex) + '<div class="q-title">' + esc(ex.q) + '</div>';
     if (ex.ctx) h += '<div class="q-ctx">' + I("map") + '<div>' + esc(ex.ctx) + '</div></div>';
-    if (ex.audio) h += '<div class="prompt-box">' + audioBtns(ex.audio) + (ex.showText ? '<div class="bubble en grow">' + esc(ex.audio) + '</div>' : '') + '</div>';
+    if (ex.audio) h += '<div class="prompt-box">' + audioBtns(ex.audio) + (ex.showText ? '<div class="bubble en grow">' + esc(typeof ex.showText === "string" ? ex.showText : ex.audio) + '</div>' : '') + '</div>';
     else if (ex.prompt) h += '<div class="prompt-box"><div class="bubble grow ' + (ex.promptLang === "en" ? "en" : "") + '" style="font-size:19px;font-weight:700">' + esc(ex.prompt) + '</div></div>';
     h += '<div class="opts">';
     ex.opts.forEach(function (o, i) { h += '<button class="opt ' + (ex.optLang === "en" ? "en" : "") + '" data-a="mcSel" data-i="' + i + '"><span class="k">' + (i + 1) + '</span><span>' + esc(o) + '</span></button>'; });
@@ -460,8 +460,9 @@ T.roleplay = {
     var me = lines[li];
     ex.en = me.en; ex.zh = me.zh;
     var h = '<div class="q-title">角色扮演：轮到你了</div><div class="dlg" style="margin-bottom:12px">';
-    if (prev) h += '<div class="dl A"><div class="av">' + esc(u.dialogue.roles.A.charAt(0)) + '</div><div class="bub"><div class="who">' + esc(u.dialogue.roles.A) + '</div><div class="en">' + G.App.kw(prev.en) + '</div><div class="zh">' + esc(prev.zh) + '</div></div>' + miniSay(prev.en) + '</div>';
-    h += '<div class="dl B pending"><div class="av">你</div><div class="bub">你想说：' + esc(me.zh) + '</div></div></div>';
+    var pw = prev ? (prev.who || u.dialogue.roles.A) : "";
+    if (prev) h += '<div class="dl A' + (prev.c != null ? " c" + prev.c : "") + '"><div class="av">' + esc(pw.charAt(0)) + '</div><div class="bub"><div class="who">' + esc(pw) + '</div><div class="en">' + G.App.kw(prev.en) + '</div><div class="zh">' + esc(prev.zh) + '</div></div>' + miniSay(prev.en) + '</div>';
+    h += '<div class="dl B pending"><div class="av">你</div><div class="bub">' + (me.who ? '<div class="who">你演 ' + esc(me.who) + '</div>' : '') + '你想说：' + esc(me.zh) + '</div></div></div>';
     ex._useChoice = mode !== "asr" || Date.now() < S.noSpeakUntil;
     if (ex._useChoice) {
       if (!ex._opts) {
@@ -1003,6 +1004,83 @@ B.level = function (lv) {
   bi.filter(function (v, k) { return k % step === 0; }).slice(0, 4).forEach(function (i) { ex.push({ type: "roleplay", unit: unit, li: i, pool: pool }); });
   var r = U.pick(items.filter(function (x) { return toks(x.en).length <= 10; }), 1)[0];
   if (r) ex.push({ type: "speak", en: r.en, zh: r.zh, recall: true, cardId: r.id });
+  return ex;
+};
+// ------------------------------------------------------------------ 情景喜剧《6B 合租屋》
+var SC_CAST = {};
+function scCast() { if (!SC_CAST._ok) { (LIB.sitcom.cast || []).forEach(function (c, i) { SC_CAST[c.name] = i; }); SC_CAST._ok = 1; } return SC_CAST; }
+Lesson.sitcomUnit = function (ep) {
+  var cc = scCast();
+  return { id: "sc-" + ep.id, n: 0, title: ep.title, titleEn: ep.titleEn, level: "情景剧", goal: ep.scene, color: "#7C5CFC",
+    dialogue: { title: "第 " + ep.n + " 集 · " + ep.title, scene: ep.scene, roles: { A: "", B: ep.me + "（你）" },
+      lines: ep.lines.map(function (l) { var mine = l[0] === ep.me; return { r: mine ? "B" : "A", who: mine ? ep.me + "（你）" : l[0], c: cc[l[0]] != null ? cc[l[0]] : 6, en: l[1], zh: l[2] }; }) } };
+};
+function scWords(ep) { var w = []; ep.lines.forEach(function (l) { toks(l[1]).forEach(function (x) { x = x.replace(/^[^A-Za-z']+|[^A-Za-z']+$/g, ""); if (x.length >= 4 && !FUNCW[x.toLowerCase()]) w.push(x); }); }); return w; }
+var FUNCW = { that: 1, this: 1, with: 1, have: 1, what: 1, your: 1, from: 1, they: 1, them: 1, were: 1, will: 1, just: 1, about: 1, there: 1, then: 1, when: 1, been: 1, into: 1, also: 1, "it's": 1, "i'm": 1, "don't": 1, "you're": 1, "that's": 1 };
+function scCloze(ep, l) {
+  var ws = toks(l[1]).map(function (x) { return x.replace(/^[^A-Za-z']+|[^A-Za-z']+$/g, ""); });
+  var keyW = {}; ep.keys.forEach(function (k) { toks(k[0]).forEach(function (x) { keyW[x.toLowerCase().replace(/[^a-z']/g, "")] = 1; }); });
+  var cand = ws.filter(function (x) { return x.length >= 4 && !FUNCW[x.toLowerCase()] && !/^[A-Z]/.test(x); });
+  if (!cand.length) cand = ws.filter(function (x) { return x.length >= 3; });
+  if (!cand.length) return null;
+  var kc = cand.filter(function (x) { return keyW[x.toLowerCase()]; });
+  var w = U.pick(kc.length ? kc : cand, 1)[0];
+  var pool = {}; LIB.sitcom.episodes.forEach(function (e) { scWords(e).forEach(function (x) { if (x.toLowerCase() !== w.toLowerCase() && !/^[A-Z]/.test(x)) pool[x.toLowerCase()] = 1; }); });
+  var d = U.pick(Object.keys(pool), 3), opts = U.shuffle([w.toLowerCase()].concat(d));
+  var re = new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b");
+  return { type: "mc", q: "听台词，选出空里的词", audio: l[1], showText: l[1].replace(re, "_____"), opts: opts, ans: opts.indexOf(w.toLowerCase()), optLang: "en" };
+}
+function scWho(ep, l) {
+  var names = {}; ep.lines.forEach(function (x) { names[x[0]] = 1; });
+  var others = Object.keys(names).filter(function (n) { return n !== l[0]; });
+  var opts = U.shuffle([l[0]].concat(U.pick(others, Math.min(2, others.length))));
+  return { type: "mc", q: "这句台词是谁说的？", audio: l[1], showText: true, opts: opts, ans: opts.indexOf(l[0]), optLang: "en" };
+}
+function scQuiz(q) { var o = U.shuffle(q[1].map(function (x, i) { return i; })); var opts = o.map(function (i) { return q[1][i]; }); return { type: "mc", q: q[0], opts: opts, ans: o.indexOf(q[2]), why: q[3] }; }
+function scKeyPool(f) { var p = []; LIB.sitcom.episodes.forEach(function (e) { e.keys.forEach(function (k) { p.push(f === "zh" ? k[1] : k[0]); }); }); return p; }
+function scBuildLine(ep, mineOnly) {
+  var c = ep.lines.filter(function (l) { var n = toks(l[1]).length; return n >= 4 && n <= 9 && (!mineOnly || l[0] === ep.me); });
+  var l = U.pick(c.length ? c : ep.lines, 1)[0];
+  return { type: "build", target: l[1], zh: l[2], listen: true };
+}
+// 每次进来题目都不同：台词、挖空的词、顺序都随机，适合反复刷
+B.sitcom = function (ep, replay) {
+  var unit = Lesson.sitcomUnit(ep), ex = [], items = ep.items, P1 = scKeyPool("zh"), P2 = scKeyPool("en");
+  var mine = []; unit.dialogue.lines.forEach(function (l, i) { if (l.r === "B") mine.push(i); });
+  ex.push({ type: "tip", title: "第 " + ep.n + " 集：" + ep.title + "（" + ep.titleEn + "）", body: ep.scene + "\n\n这一集你演 " + ep.me + "。" + (replay ? "\n\n再刷一遍：这次的填空、听写、角色扮演都换了新的台词。" : "\n\n先完整看一遍剧（可以开中文、慢速、点任意一句重听），再学这一集的地道表达，最后填空、排序、听写、跟读、角色扮演。") });
+  ex.push({ type: "dialog", unit: unit });
+  if (!replay) items.forEach(function (it, i) { ex.push({ type: "intro", item: it }); ex.push(i % 2 ? mcZh2En(it, P2, it.id) : mcEn2Zh(it, P1, { listen: true, cardId: it.id })); });
+  var mid = [];
+  var lines = U.shuffle(ep.lines.filter(function (l) { return toks(l[1]).length >= 5; }));
+  lines.slice(0, replay ? 3 : 2).forEach(function (l) { var c = scCloze(ep, l); if (c) mid.push(c); });
+  U.pick(ep.lines, replay ? 2 : 1).forEach(function (l) { mid.push(scWho(ep, l)); });
+  ep.quiz.forEach(function (q) { mid.push(scQuiz(q)); });
+  if (replay) U.pick(items, 3).forEach(function (it, i) { mid.push(i % 2 ? mcEn2Zh(it, P1, { listen: true, cardId: it.id }) : mcZh2En(it, P2, it.id)); });
+  ex = ex.concat(U.shuffle(mid));
+  var n = Math.min(replay ? 5 : 4, ep.lines.length), st = Math.floor(Math.random() * (ep.lines.length - n + 1));
+  ex.push({ type: "order", ctx: ep.scene, lines: ep.lines.slice(st, st + n).map(function (l) { return [l[0] === ep.me ? ep.me + "（你）" : l[0], l[1], l[2]]; }) });
+  ex.push(scBuildLine(ep)); ex.push(scBuildLine(ep, true));
+  ex.push({ type: "match", pairs: U.pick(items, Math.min(5, items.length)).map(function (x) { return [x.en, x.zh]; }) });
+  var sh = U.pick(ep.lines.filter(function (l) { var k = toks(l[1]).length; return k >= 3 && k <= 12; }), replay ? 2 : 1);
+  sh.forEach(function (l) { ex.push({ type: "speak", en: l[1], zh: l[2], who: l[0] }); });
+  var pool = []; LIB.sitcom.episodes.forEach(function (e) { e.lines.forEach(function (l) { pool.push(l[1]); }); });
+  var picks = replay ? U.pick(mine, Math.min(4, mine.length)) : mine.filter(function (v, k) { return k % Math.max(1, Math.floor(mine.length / 3)) === 0; }).slice(0, 3);
+  picks.sort(function (a, b) { return a - b; }).forEach(function (i) { ex.push({ type: "roleplay", unit: unit, li: i, pool: pool }); });
+  return ex;
+};
+// 整季随机练：从看过的集里混合出题
+B.sitcomMix = function (eps) {
+  var ex = [], pool = []; LIB.sitcom.episodes.forEach(function (e) { e.lines.forEach(function (l) { pool.push(l[1]); }); });
+  var P1 = scKeyPool("zh"), P2 = scKeyPool("en");
+  for (var k = 0; k < 12; k++) {
+    var ep = U.pick(eps, 1)[0], t = k % 6, l = U.pick(ep.lines.filter(function (x) { return toks(x[1]).length >= 5; }), 1)[0];
+    if (t === 0) { var c = scCloze(ep, l); if (c) ex.push(c); }
+    else if (t === 1) ex.push(scWho(ep, l));
+    else if (t === 2) { var it = U.pick(ep.items, 1)[0]; ex.push(mcZh2En(it, P2, it.id)); }
+    else if (t === 3) ex.push(scBuildLine(ep));
+    else if (t === 4) { var u = Lesson.sitcomUnit(ep), m = []; u.dialogue.lines.forEach(function (x, i) { if (x.r === "B" && i > 0) m.push(i); }); if (m.length) ex.push({ type: "roleplay", unit: u, li: U.pick(m, 1)[0], pool: pool }); }
+    else { var it2 = U.pick(ep.items, 1)[0]; ex.push(mcEn2Zh(it2, P1, { listen: true, cardId: it2.id })); }
+  }
   return ex;
 };
 // 5 分钟快练：换题型复习 + 一题限时快速反应

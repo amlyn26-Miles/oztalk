@@ -84,6 +84,7 @@ function defaults() {
     settings: { rate: 0.95, slow: 0.6, autoplay: true, theme: "system", speak: "auto", sfx: true, haptic: true, zh: true, fs: 16 },
     noSpeakUntil: 0,
     lv: {},             // 情景进阶 id -> best score
+    sitcom: {},         // 情景剧 集 id -> { best, n }
     remind: { on: false, h: 20, m: 0 }
   };
 }
@@ -232,6 +233,15 @@ Items.build = function () {
     lv.items = lv.keys.map(function (k, i) { var id = "l:" + lv.id + ":" + i;
       var o = { id: id, kind: "chunk", en: k[0], zh: k[1], note: k[2] || "", src: (["", "基础情景 · ", "进阶情景 · ", "高阶情景 · "][lv.tier]) + lv.title, lv: lv.id };
       lv.lines.forEach(function (l) { if (!o.ex && l[1] !== o.en && l[1].toLowerCase().indexOf(o.en.replace(/[.?!…]+$/, "").replace(/\s*…$/, "").toLowerCase().slice(0, 18)) >= 0) { o.ex = l[1]; o.exZh = l[2]; } });
+      REG[id] = o; return o; });
+  });
+  // 情景喜剧《6B 合租屋》的重点表达
+  if (LIB.sitcom) LIB.sitcom.episodes.forEach(function (ep, n) {
+    ep.n = n + 1;
+    ep.items = ep.keys.map(function (k, i) { var id = "sc:" + ep.id + ":" + i;
+      var o = { id: id, kind: "chunk", en: k[0], zh: k[1], note: k[2] || "", src: "情景剧 · " + ep.title, sc: ep.id };
+      var key = o.en.replace(/[.?!…,]+$/, "").replace(/…/g, "").toLowerCase().trim().slice(0, 18);
+      ep.lines.forEach(function (l) { if (!o.ex && l[1].toLowerCase().indexOf(key) >= 0) { o.ex = l[1]; o.exZh = l[2]; } });
       REG[id] = o; return o; });
   });
 };
@@ -563,7 +573,7 @@ function lev(a, b) {
 function same(a, b) { if (a === b) return true; if (a.length >= 4 && b.length >= 4 && lev(a, b) <= 1) return true; if (a.length >= 7 && lev(a, b) <= 2) return true; return false; }
 // 离线识别模型词表里没有的澳洲词（这些词不计分，显示为灰色）
 Score.OOV = {};
-"abouts,beenleigh,cakeage,colorbond,ppsr,qbcc,regas,scamwatch,workcover,barramundi,cleaner,flybuys,lucy,lucys,afterpay,gutser,chooks,chippie,ekka,housefly,houseflies,eal,erhu,lamington,showbags,hillview,bogong,policelink,sunnybank,unpatrolled,ambo,ambos,amep,bikkie,blacktown,blowie,blowies,bonzer,brekkie,brekky,bsb,bunnings,bushwalk,centrelink,chatswood,choccy,chockers,cobber,cossie,dacks,daintree,defo,didja,dinkum,doona,dunny,eftpos,entr,esky,galah,garbos,gday,ielts,kookaburras,maccas,mfour,mozzie,mozzies,mygov,nbn,ninea,panadol,parkrun,payid,payslip,povo,pressie,rbt,rdo,redback,redbacks,rellie,rellies,relo,rockmelon,smoko,snorkelled,spag,straya,sunnies,tafe,tfn,toastie,trackie,trackies,trackwork,tradie,troppo,tuckshop,vinnies,wwcc,yakka".split(",").forEach(function (w) { Score.OOV[w] = 1; });
+"abouts,emoji,beenleigh,cakeage,colorbond,ppsr,qbcc,regas,scamwatch,workcover,barramundi,cleaner,flybuys,lucy,lucys,afterpay,gutser,chooks,chippie,ekka,housefly,houseflies,eal,erhu,lamington,showbags,hillview,bogong,policelink,sunnybank,unpatrolled,ambo,ambos,amep,bikkie,blacktown,blowie,blowies,bonzer,brekkie,brekky,bsb,bunnings,bushwalk,centrelink,chatswood,choccy,chockers,cobber,cossie,dacks,daintree,defo,didja,dinkum,doona,dunny,eftpos,entr,esky,galah,garbos,gday,ielts,kookaburras,maccas,mfour,mozzie,mozzies,mygov,nbn,ninea,panadol,parkrun,payid,payslip,povo,pressie,rbt,rdo,redback,redbacks,rellie,rellies,relo,rockmelon,smoko,snorkelled,spag,straya,sunnies,tafe,tfn,toastie,trackie,trackies,trackwork,tradie,troppo,tuckshop,vinnies,wwcc,yakka".split(",").forEach(function (w) { Score.OOV[w] = 1; });
 // 功能词（冠词、介词、助动词等）权重减半：外国人最容易被吞掉，也最不影响听懂
 var FUNC = {};
 "a,an,the,at,to,of,for,in,on,and,or,is,are,am,was,i,it,do,does,did,can,could,would,will,be,you,me,my,your,have,has,had,that,this,with,from,by,as,so,but,there,we,he,she,they,them,us,just,some,any,not".split(",").forEach(function (w) { FUNC[w] = 1; });

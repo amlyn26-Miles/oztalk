@@ -130,8 +130,8 @@ App.dialogHTML = function (u, opt) {
   opt = opt || {}; DP.unit = u; DP.zh = opt.zh !== false; DP.hide = !!opt.hide;
   var d = u.dialogue;
   return '<div class="dlg" id="dlg">' + d.lines.map(function (l, i) {
-    var who = l.r === "A" ? d.roles.A : d.roles.B;
-    return '<div class="dl ' + l.r + (DP.hide ? " blur" : "") + '" data-li="' + i + '"><div class="av">' + (l.r === "A" || d.roles.B !== "你" ? esc(who.charAt(0)) : "你") + '</div>' +
+    var who = l.who || (l.r === "A" ? d.roles.A : d.roles.B);
+    return '<div class="dl ' + l.r + (DP.hide ? " blur" : "") + (l.c != null ? " c" + l.c : "") + '" data-li="' + i + '"><div class="av">' + (l.r === "A" || d.roles.B !== "你" ? esc(who.charAt(0)) : "你") + '</div>' +
       '<div class="bub" data-a="dlLine" data-li="' + i + '"><div class="who">' + esc(who) + '</div><div class="en en-t">' + App.kw(l.en) + '</div>' +
       '<div class="zh' + (DP.zh ? "" : " hidden") + '">' + esc(l.zh) + '</div></div></div>';
   }).join("") + '</div>';
@@ -336,6 +336,7 @@ Pages.learn = function () {
 
 Pages.practice = function () {
   var mods = [
+    ["sitcom", "📺", "美剧情景剧《6B 合租屋》", "老友记风格的原创情景喜剧：看剧、填空、谁说的、排序、听写、跟读、角色扮演，每次题目都换，可反复刷"],
     ["tafe", "🎓", "TAFE 课堂笔记", "你的课堂笔记和讲义：俚语、语法、听力阅读，换题型反复练"],
     ["words", "📖", "单词", "单元词汇 + 扩展词库，配记忆技巧"],
     ["upgrade", "🔼", "词汇升级", "Don't say “very angry”, say “furious”"],

@@ -389,3 +389,13 @@ svg.i.fill { fill: currentColor; stroke: none; }
 .cal-legend { display: flex; gap: 14px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
 .cal-legend .lg { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
 .lg.on { background: var(--pri); } .lg.part { background: var(--gold-l); border: 1px solid var(--gold); } .lg.frz { background: var(--blue-l); border: 1px solid var(--blue); }
+
+/* v1.9 情景剧 */
+.av.c0, .dl.c0 .av { background: #8B5E3C; } .av.c1, .dl.c1 .av { background: #E5533D; } .av.c2, .dl.c2 .av { background: #2F8F83; }
+.av.c3, .dl.c3 .av { background: #4C6EF5; } .av.c4, .dl.c4 .av { background: #E8890C; } .av.c5, .dl.c5 .av { background: #3F7D20; } .av.c6, .dl.c6 .av { background: #8a8f98; }
+.dl.B .av { background: var(--pri) !important; }
+.sc-cast { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 8px; margin-top: 12px; }
+.sc-person { text-align: center; } .sc-person .av { margin: 0 auto 4px; width: 40px; height: 40px; font-size: 16px; }
+.sc-person .small { font-size: 11px; line-height: 1.35; }
+.sc-num { width: 34px; height: 34px; border-radius: 10px; background: var(--purple-l, #efeafe); color: #7C5CFC; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.sc-stars { white-space: nowrap; } .sc-star { color: var(--line); font-size: 16px; } .sc-star.on { color: #f5b301; }
