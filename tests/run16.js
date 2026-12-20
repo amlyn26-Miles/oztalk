@@ -53,7 +53,7 @@ function day(off) { const d = new Date(); d.setDate(d.getDate() + off); return d
     ok('me card ' + tag, await page.evaluate(() => !!document.querySelector('[data-a="openCheckin"]') && /打卡和奖章/.test(document.body.textContent)));
     await page.screenshot({ path: T.SHOTS + 'K_me_' + tag + '.png' });
     // 全勤周/月
-    const fw = await page.evaluate(() => { const c = Checkin.data(); c.days = {}; const d = new Date(2026, 10, 1); for (let i = 0; i < 30; i++) { const k = d.getFullYear() + '-' + U.pad(d.getMonth() + 1) + '-' + U.pad(d.getDate()); c.days[k] = 1; d.setDate(d.getDate() + 1); } const nb = Checkin.scan().map(b => b.id); return nb; });
+    const fw = await page.evaluate(() => { const c = Checkin.data(); c.days = {}; const d = new Date(2026, 10, 1); for (let i = 0; i < 30; i++) { const k = d.getFullYear() + '-' + U.pad(d.getMonth() + 1) + '-' + U.pad(d.getDate()); c.days[k] = 1; d.setDate(d.getDate() + 1); } Checkin.scan(); return Object.keys(c.earned); });
     ok('full week/month badges ' + tag, fw.includes('w1') && fw.includes('w4') && fw.includes('m1'), fw.join(','));
     ok('no page errors ' + tag, errs.length === 0, errs.join(' | '));
     await page.close();

@@ -303,10 +303,14 @@ function quickCard() {
 }
 Pages.learn = function () {
   var st = Prog.streak(), tx = Prog.todayXP(), due = Items.due().length, ds = daily();
-  var h = '<div class="topbar"><h1>学习</h1><span class="stat-pill ' + (st ? "fire" : "off") + '">' + I("flame", "fill") + st + '</span><span class="stat-pill xp">' + I("bolt", "fill") + S.xp + '</span><button class="stat-pill ds-pill" data-a="showDaily" aria-label="每日一句">' + I("book") + '每日一句</button></div><div class="wrap">';
-  h += '<div class="card daily">' + ring(tx, S.goal) + '<div class="grow"><div style="font-weight:800">今日目标 ' + tx + ' / ' + S.goal + ' XP</div><div class="small muted">' +
+  var hr = new Date().getHours(), hi = hr < 5 ? "夜深了" : hr < 11 ? "早上好" : hr < 13 ? "中午好" : hr < 18 ? "下午好" : "晚上好";
+  var lvName = S.placement ? S.placement.level : "";
+  var h = '<div class="ht-row ht-bar"><div class="ht-brand"><span class="ht-logo">Oz</span><span class="ht-name">OzTalk</span></div><span class="grow"></span>' +
+    '<span class="stat-pill glass ' + (st ? "fire" : "off") + '">' + I("flame", "fill") + st + '</span><span class="stat-pill glass xp">' + I("bolt", "fill") + S.xp + '</span><button class="stat-pill glass ds-pill" data-a="showDaily" aria-label="每日一句">' + I("book") + '每日一句</button></div><div class="hero-top">' +
+    '<div class="ht-hi">' + hi + ' 👋</div><div class="ht-sub">' + (lvName ? '当前水平 ' + esc(lvName) + ' · ' : '') + '每天几分钟，说一口地道澳洲英语</div>' +
+    '<div class="ht-goal">' + ring(tx, S.goal, "#FFD25E") + '<div class="grow"><div class="ht-gt">今日目标 ' + tx + ' / ' + S.goal + ' XP</div><div class="ht-gs">' +
     (tx >= S.goal ? "今天的目标完成啦！继续保持 🔥" : (st ? "已连续学习 " + st + " 天，别断了！" : "学一课就能开始连续打卡")) + '</div></div>' +
-    (due ? '<button class="btn sm gold" data-a="startReview">复习 ' + due + '</button>' : '') + '</div>';
+    (due ? '<button class="btn sm gold" data-a="startReview">复习 ' + due + '</button>' : '') + '</div></div><div class="wrap">';
   h += '<div class="card dsent">' + dsBody(ds) + '</div>';
   h += Checkin.card();
   h += quickCard();
@@ -335,23 +339,31 @@ Pages.learn = function () {
 };
 
 Pages.practice = function () {
-  var mods = [
-    ["sitcom", "📺", "美剧情景剧《6B 合租屋》", "老友记风格的原创情景喜剧：看剧、填空、谁说的、排序、听写、跟读、角色扮演，每次题目都换，可反复刷"],
-    ["tafe", "🎓", "TAFE 课堂笔记", "你的课堂笔记和讲义：俚语、语法、听力阅读，换题型反复练"],
-    ["words", "📖", "单词", "单元词汇 + 扩展词库，配记忆技巧"],
-    ["upgrade", "🔼", "词汇升级", "Don't say “very angry”, say “furious”"],
-    ["roots", "🌱", "词根记单词", "记一个词根，认识一串单词"],
-    ["idioms", "🎯", "地道习语", "常用习语 + 澳洲特色习语，带音标和例句"],
-    ["phrases", "💬", "常用短语", "句块、常用句、澳洲口语"],
-    ["scenarios", "🎭", "情景模拟", "48 个生活场景，每个分基础、进阶、高阶三关"],
-    ["dialogues", "🗣️", "英语对话", "听对话、逐句跟读、角色扮演"],
-    ["pron", "🦘", "澳音训练", "8 节课听懂澳洲口音"],
-    ["methods", "🧠", "记忆方法和技巧", "给上班、带家人的你：碎片时间也能记得牢"],
-    ["grammar", "🧩", "实用语法", "15 个最常用的口语语法点"]
-  ];
-  var h = '<div class="topbar"><h1>练习</h1></div><div class="wrap"><div class="list">';
-  mods.forEach(function (m) { h += '<button class="list-item" style="width:100%;text-align:left" data-a="go" data-v="' + m[0] + '"><span class="emoji">' + m[1] + '</span><div class="grow"><div style="font-weight:800">' + m[2] + '</div><div class="small muted">' + m[3] + '</div></div><span class="chev">' + I("chev") + '</span></button>'; });
-  return h + '</div></div>';
+  var mods = {
+    sitcom: ["📺", "美剧情景剧", "看剧、填空、谁说的、听写、角色扮演", "#7C5CFC"],
+    scenarios: ["🎭", "情景模拟", "48 个生活场景 × 三关", "#F97316"],
+    dialogues: ["🗣️", "英语对话", "听对话、跟读、角色扮演", "#2F80ED"],
+    tafe: ["🎓", "TAFE 课堂笔记", "俚语、语法、听力阅读", "#0EA5A4"],
+    words: ["📖", "单词", "单元词汇 + 扩展词库", "#12A16B"],
+    upgrade: ["🔼", "词汇升级", "Don't say “very angry”", "#E5484D"],
+    roots: ["🌱", "词根记单词", "记一个词根，认一串词", "#3F9D2F"],
+    idioms: ["🎯", "地道习语", "常用 + 澳洲特色习语", "#DB2777"],
+    phrases: ["💬", "常用短语", "句块、常用句、澳洲口语", "#0284C7"],
+    pron: ["🦘", "澳音训练", "8 节课听懂澳洲口音", "#D97706"],
+    grammar: ["🧩", "实用语法", "15 个口语语法点", "#6366F1"],
+    methods: ["🧠", "记忆方法", "碎片时间也能记得牢", "#C026D3"]
+  };
+  var groups = [["情景和对话", ["scenarios", "dialogues", "tafe"]], ["词汇", ["words", "upgrade", "roots", "idioms", "phrases"]], ["发音、语法和记忆", ["pron", "grammar", "methods"]]];
+  var sc = LIB.sitcom, seen = Object.keys(S.sitcom || {}).length;
+  var h = '<div class="topbar"><h1>练习</h1></div><div class="wrap">';
+  h += '<button class="feat" data-a="go" data-v="sitcom"><div class="feat-tag">情景剧 · 第一季</div><div class="feat-t">' + esc(sc.title) + '</div><div class="feat-en en">' + esc(sc.titleEn) + '</div>' +
+    '<div class="feat-d">老友记风格的原创情景喜剧，跟着 6 个室友学地道口语</div><div class="feat-go">' + (seen ? '继续看 · 已看 ' + seen + ' / ' + sc.episodes.length + ' 集' : '开始看第 1 集') + ' ' + I("chev") + '</div><div class="feat-emo">📺</div></button>';
+  groups.forEach(function (g) {
+    h += '<div class="sec-title">' + g[0] + '</div><div class="mod-grid">';
+    g[1].forEach(function (k) { var m = mods[k]; h += '<button class="mod" style="--c:' + m[3] + '" data-a="go" data-v="' + k + '"><span class="mod-ic">' + m[0] + '</span><b>' + m[1] + '</b><span class="mod-d">' + m[2] + '</span></button>'; });
+    h += '</div>';
+  });
+  return h + '</div>';
 };
 
 Pages.review = function () {
@@ -359,7 +371,7 @@ Pages.review = function () {
   var buckets = { n: 0, m: 0, s: 0 };
   Object.keys(S.cards).forEach(function (id) { if (!Items.get(id)) return; var c = S.cards[id]; if (c.s < 3) buckets.n++; else if (c.s < 21) buckets.m++; else buckets.s++; });
   var h = '<div class="topbar"><h1>复习</h1></div><div class="wrap">';
-  h += '<div class="card center"><div style="font-size:44px">' + (due.length ? "🧠" : "✅") + '</div>' +
+  h += '<div class="card center rv-hero' + (due.length ? ' due' : '') + '"><div class="rv-emo">' + (due.length ? "🧠" : "✅") + '</div>' +
     (due.length ? '<h3>' + due.length + ' 张卡片该复习了</h3><div class="small muted" style="margin-bottom:14px">在快忘的时候复习，记得最牢（FSRS 间隔重复）</div><button class="btn" data-a="startReview">开始复习</button>'
       : (learned ? '<h3>今天的复习都完成了</h3><div class="small muted" style="margin-bottom:14px">下一批会在合适的时间出现。想多练可以随机练习。</div><button class="btn ghost" data-a="randomPractice">随机练习 10 题</button>'
         : '<h3>还没有要复习的内容</h3><div class="small muted">学完课程后，单词和句块会自动加入复习计划。</div>')) + '</div>';
@@ -403,7 +415,10 @@ var BADGES = [
 
 Pages.me = function () {
   var st = Prog.streak(), acc = S.stats.answered ? Math.round(100 * S.stats.correct / S.stats.answered) : 0;
+  var lvl = Math.floor(Math.sqrt(S.xp / 50)) + 1, lo = 50 * (lvl - 1) * (lvl - 1), hiX = 50 * lvl * lvl;
   var h = '<div class="topbar"><h1>我的</h1></div><div class="wrap">';
+  h += '<div class="me-hero"><div class="me-av">🦘</div><div class="grow"><div class="me-name">' + (S.placement ? '英语水平 ' + esc(S.placement.level) : '澳洲英语学习者') + '</div><div class="me-lv">等级 Lv.' + lvl + ' · 再得 ' + (hiX - S.xp) + ' XP 升级</div>' +
+    '<div class="me-bar"><div style="width:' + Math.round(100 * (S.xp - lo) / (hiX - lo)) + '%"></div></div></div></div>';
   h += '<div class="grid2" style="margin-bottom:12px">' +
     '<div class="kpi"><span class="emoji">🔥</span><div><div class="v">' + st + '</div><div class="l">连续天数（最长 ' + S.best + '）</div></div></div>' +
     '<div class="kpi"><span class="emoji">⚡</span><div><div class="v">' + S.xp + '</div><div class="l">总经验</div></div></div>' +
