@@ -875,7 +875,7 @@ function kindPools() {
   Items.all().forEach(function (x) { var k = x.kind === "aussie" ? "chunk" : x.kind; (P[k] = P[k] || { en: [], zh: [] }); P[k].en.push(x.en); P[k].zh.push(x.zh); });
   return P;
 }
-function tafeGroup(it) { if (!it.tafe) return null; var g = null; (LIB.tafe || []).forEach(function (x) { if (x.id === it.tafe) g = x; }); return g; }
+function tafeGroup(it) { if (!it.tafe) return null; var g = null; (LIB.tafe || []).concat(LIB.qld || []).forEach(function (x) { if (x.id === it.tafe) g = x; }); return g; }
 function poolFor(it, P, f) {
   var k = it.kind === "aussie" ? "chunk" : it.kind, base = (P[k] || P.word)[f], g = tafeGroup(it), near = [];
   if (g) near = g.items.map(function (x) { return x[f]; });
@@ -955,7 +955,7 @@ B.tafeLesson = function (items, g) {
 // TAFE 听力 / 阅读：原创短文或对话 + 理解题 + 跟读
 B.story = function (st) {
   var listen = st.kind === "listen";
-  var unit = { id: "story", n: 0, title: st.title, titleEn: st.title, level: "TAFE", goal: st.scene, color: "#1cb0f6",
+  var unit = { id: "story", n: 0, title: st.title, titleEn: st.title, level: st.from || "TAFE", goal: st.scene, color: "#1cb0f6",
     dialogue: { title: st.title, scene: st.scene, roles: st.roles, lines: st.lines.map(function (l) { return { r: l[0], en: l[1], zh: l[2] }; }) } };
   var ex = [{ type: "tip", title: (listen ? "听力：" : "阅读：") + st.title, body: st.scene + (listen ? "\n先点“播放全部”完整听一遍，不看中文；听完再做题。" : "\n先通读一遍，遇到生词点一下看解释；读完再做题。") }];
   ex.push({ type: "dialog", unit: unit });
@@ -964,7 +964,7 @@ B.story = function (st) {
     var opts = sh.map(function (i) { return q[1][i]; });
     ex.push({ type: "mc", q: listen ? "根据听力内容回答" : "根据短文回答", prompt: q[0], promptLang: /[一-龥]/.test(q[0]) ? "" : "en", opts: opts, ans: sh.indexOf(q[2]), optLang: /[一-龥]/.test(opts.join("")) ? "" : "en", why: q[3] });
   });
-  (st.speak || []).forEach(function (s) { var zh = ""; st.lines.forEach(function (l) { if (l[1] === s) zh = l[2]; }); ex.push({ type: "speak", en: s, zh: zh }); });
+  (st.speak || []).forEach(function (s) { var zh = ""; if (typeof s !== "string") { ex.push({ type: "speak", en: s[0], zh: s[1] }); return; } st.lines.forEach(function (l) { if (l[1] === s) zh = l[2]; }); ex.push({ type: "speak", en: s, zh: zh }); });
   return ex;
 };
 // 情景进阶 / 高阶：同一场景更真实、更复杂的版本

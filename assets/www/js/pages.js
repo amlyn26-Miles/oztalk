@@ -341,9 +341,10 @@ Pages.learn = function () {
 Pages.practice = function () {
   var mods = {
     sitcom: ["📺", "美剧情景剧", "看剧、填空、谁说的、听写、角色扮演", "#7C5CFC"],
-    scenarios: ["🎭", "情景模拟", "48 个生活场景 × 三关", "#F97316"],
+    scenarios: ["🎭", "情景模拟", allScenes().length + " 个生活场景 × 三关", "#F97316"],
     dialogues: ["🗣️", "英语对话", "听对话、跟读、角色扮演", "#2F80ED"],
     tafe: ["🎓", "TAFE 课堂笔记", "俚语、语法、听力阅读", "#0EA5A4"],
+    qld: ["🍍", "昆士兰生活英语", "租房、暴雨、看病、上学、免费网站", "#B4235A"],
     words: ["📖", "单词", "单元词汇 + 扩展词库", "#12A16B"],
     upgrade: ["🔼", "词汇升级", "Don't say “very angry”", "#E5484D"],
     roots: ["🌱", "词根记单词", "记一个词根，认一串词", "#3F9D2F"],
@@ -353,7 +354,7 @@ Pages.practice = function () {
     grammar: ["🧩", "实用语法", "15 个口语语法点", "#6366F1"],
     methods: ["🧠", "记忆方法", "碎片时间也能记得牢", "#C026D3"]
   };
-  var groups = [["情景和对话", ["scenarios", "dialogues", "tafe"]], ["词汇", ["words", "upgrade", "roots", "idioms", "phrases"]], ["发音、语法和记忆", ["pron", "grammar", "methods"]]];
+  var groups = [["情景和对话", ["scenarios", "dialogues", "tafe", "qld"]], ["词汇", ["words", "upgrade", "roots", "idioms", "phrases"]], ["发音、语法和记忆", ["pron", "grammar", "methods"]]];
   var sc = LIB.sitcom, seen = Object.keys(S.sitcom || {}).length;
   var h = '<div class="topbar"><h1>练习</h1></div><div class="wrap">';
   h += '<button class="feat" data-a="go" data-v="sitcom"><div class="feat-tag">情景剧 · 第一季</div><div class="feat-t">' + esc(sc.title) + '</div><div class="feat-en en">' + esc(sc.titleEn) + '</div>' +
@@ -490,6 +491,7 @@ Pages.words = function () {
   });
   return h + '</div></div>';
 };
+function storyOf(k) { return LIB.tafeStories[k] || LIB.qldStories[k]; }
 function groupItems(arg) {
   var p = String(arg).split(":"), i = +p[1];
   if (p[0] === "u") { var u = UNITS[i]; return { title: u.title + " · 单词", items: u.words.map(function (w, k) { return Items.get("w:" + u.id + ":" + k); }) }; }
@@ -499,6 +501,7 @@ function groupItems(arg) {
   if (p[0] === "r") { var rg = LIB.roots[i]; return { title: "词根 " + rg.root + "（" + rg.mean + "）", items: rg.items, root: rg, lesson: function (its) { return Lesson.build.cardLesson(its, rg.items); }, desc: "同一个词根的单词放在一起学，选项也来自同一词族，逼你看清前缀" }; }
   if (p[0] === "i") { var ig = LIB.idioms[i]; return { title: ig.name, items: ig.items, lesson: function (its) { return Lesson.build.cardLesson(its); }, desc: "每个习语都有音标、中文、例句和用法，跟读例句自动打分" }; }
   if (p[0] === "f") { var fg = LIB.tafe[i]; return { title: fg.name, items: fg.items, tafe: fg, lesson: function (its) { return Lesson.build.tafeLesson(its, fg); }, desc: "每组先看课堂要点，再听、选、填空、拼句、开口说；复习时同一个点会换题型反复出现" }; }
+  if (p[0] === "q") { var qg = LIB.qld[i]; return { title: qg.name, items: qg.items, tafe: qg, lesson: function (its) { return Lesson.build.tafeLesson(its, qg); }, desc: "先看要点，再听、选、拼句、开口说；复习时会换题型反复出现" }; }
   if (p[0] === "s") return { title: "澳洲口语", items: LIB.slang };
   if (p[0] === "t") return { title: "常用句", items: LIB.sentences };
   return { title: "", items: [] };
@@ -510,7 +513,7 @@ Pages.wordGroup = function (arg) {
   h += '<div class="card"><div class="row"><div class="grow"><b>' + (g.items.length - unlearned.length) + ' / ' + g.items.length + ' 已学</b><div class="small muted">' + esc(g.desc || "每次学 8 个") + '；学完自动进入复习计划</div></div></div><div class="row" style="margin-top:12px">' +
     (unlearned.length ? '<button class="btn grow" data-a="learnGroup" data-arg="' + esc(arg) + '">学新的 ' + Math.min(8, unlearned.length) + ' 个</button>' : '') +
     (g.items.length - unlearned.length >= 4 ? '<button class="btn ghost grow" data-a="practiceGroup" data-arg="' + esc(arg) + '">练习已学</button>' : '') + '</div></div>';
-  if (g.tafe && g.tafe.story) { var st = LIB.tafeStories[g.tafe.story]; h += '<button class="list-item" style="width:100%;text-align:left" data-a="startStory" data-s="' + esc(g.tafe.story) + '"><span class="emoji">' + (st.kind === "listen" ? "🎧" : "📄") + '</span><div class="grow"><b>' + (st.kind === "listen" ? "听力练习：" : "阅读练习：") + esc(st.title) + '</b><div class="small muted">' + st.questions.length + ' 道理解题 + 跟读</div></div><span class="chev">' + I("chev") + '</span></button>'; }
+  if (g.tafe && g.tafe.story) { var st = storyOf(g.tafe.story); h += '<button class="list-item" style="width:100%;text-align:left" data-a="startStory" data-s="' + esc(g.tafe.story) + '"><span class="emoji">' + (st.kind === "listen" ? "🎧" : "📄") + '</span><div class="grow"><b>' + (st.kind === "listen" ? "听力练习：" : "阅读练习：") + esc(st.title) + '</b><div class="small muted">' + st.questions.length + ' 道理解题 + 跟读</div></div><span class="chev">' + I("chev") + '</span></button>'; }
   if (g.tafe && g.tafe.drill) h += '<button class="list-item" style="width:100%;text-align:left" data-a="tafeDrill" data-arg="' + esc(arg) + '"><span class="emoji">✏️</span><div class="grow"><b>语法小测</b><div class="small muted">' + g.tafe.drill.length + ' 道题，答错的会再出现</div></div><span class="chev">' + I("chev") + '</span></button>';
   if (g.tafe && g.tafe.tip) h += '<details class="card tafe-tip"><summary><b>💡 课堂要点</b></summary><div class="small" style="white-space:pre-line;line-height:1.7;margin-top:8px">' + esc(g.tafe.tip) + '</div></details>';
   h += '<div class="list">' + g.items.map(function (it) { return itemRow(it); }).join("") + '</div>';
@@ -772,7 +775,7 @@ var ACT = App.actions = {
     if (G.hasNative) G.native("setReminder", rm.h, rm.m);
     App.toast("提醒时间：每天 " + U.pad(rm.h) + ":" + U.pad(rm.m)); App.render();
   },
-  startStory: function (el) { var st = LIB.tafeStories[el.dataset.s]; dlgStop(); Lesson.start({ title: st.title, exercises: Lesson.build.story(st), kind: "learn", requeue: false, xp: 10 }); },
+  startStory: function (el) { var st = storyOf(el.dataset.s); dlgStop(); Lesson.start({ title: st.title, exercises: Lesson.build.story(st), kind: "learn", requeue: false, xp: 10 }); },
   tafeDrill: function (el) { var g = groupItems(el.dataset.arg); Lesson.start({ title: "语法小测", exercises: U.shuffle(g.tafe.drill.slice()).map(function (d) { return Lesson.drillEx(d); }), kind: "learn", requeue: true, xp: 8 }); },
   phSeg: function (el) { App.seg.ph = el.dataset.v; App.render(); },
   startScenario: function (el) {

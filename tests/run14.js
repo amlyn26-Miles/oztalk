@@ -15,11 +15,11 @@ function ok(n, c, i) { if (!c) fails++; console.log((c ? 'PASS ' : 'FAIL ') + n 
       lv.forEach(x => { if (!UNITS.find(u => u.id === x.u) && !LIB.scenes.find(c => c.id === x.u)) bad.push('unit ' + x.u); if (lv.filter(y => y.id === x.id).length > 1) bad.push('dup ' + x.id); x.quiz.forEach((q, i) => { if (q[2].length !== 3 || q[3] < 0 || q[3] > 2) bad.push(x.id + ' q' + i); }); if (x.lines.some(l => !['A', 'B'].includes(l[0]) || !l[1] || !l[2])) bad.push(x.id + ' line'); if (x.keys.length !== 5) bad.push(x.id + ' keys'); });
       return { n: lv.length, units: units.size, items: items.length, bad, tips: LIB.memTips.length, ex: items.filter(x => x.ex).length };
     });
-    ok('levels registered ' + tag, reg.n === 112 && reg.units === 48 && reg.items === 560 && !reg.bad.length && reg.tips === 12, JSON.stringify(reg));
+    ok('levels registered ' + tag, reg.n === 139 && reg.units === 57 && reg.items === 695 && !reg.bad.length && reg.tips === 12, JSON.stringify(reg));
     // scenarios page shows tier rows
     await page.evaluate(() => { App.tab = 'practice'; App.render(); });
     await T.click(page, '[data-v="scenarios"]'); await T.sleep(300);
-    ok('scenarios page tiers', await page.evaluate(() => document.querySelectorAll('[data-a="startLevel"]').length === 112 && document.querySelectorAll('.tier-btn.t1').length === 48 && document.querySelectorAll('.scene-card').length === 48));
+    ok('scenarios page tiers', await page.evaluate(() => document.querySelectorAll('[data-a="startLevel"]').length === 139 && document.querySelectorAll('.tier-btn.t1').length === 57 && document.querySelectorAll('.scene-card').length === 57));
     await page.screenshot({ path: T.SHOTS + 'G_scen_' + tag + '.png' });
     await T.click(page, '[data-a="scCat"][data-v="安全和紧急"]'); await T.sleep(200);
     ok('category filter', await page.evaluate(() => document.querySelectorAll('.scene-card').length === 4), await page.evaluate(() => document.querySelectorAll('.scene-card').length));
