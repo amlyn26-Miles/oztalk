@@ -527,3 +527,4 @@ body { letter-spacing: .1px; }
 .sheet { border-radius: 28px 28px 0 0; }
 .sheet::before { content: ""; display: block; width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: -8px auto 14px; }
 .toast { border-radius: 14px; box-shadow: 0 10px 24px -8px rgba(0,0,0,.35); }
+.mic.off { opacity: .35; box-shadow: none; animation: none; }

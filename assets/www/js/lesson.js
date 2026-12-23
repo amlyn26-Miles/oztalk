@@ -69,7 +69,7 @@ function render() {
   if (!L) return;
   if (L.idx >= L.items.length) { finish(); return; }
   var ex = cur();
-  ex._s = { sel: null, done: false };
+  ex._s = { sel: null, done: false }; ex._t0 = Date.now();
   var pct = Math.round(100 * L.idx / Math.max(1, L.items.length));
   var html = '<div class="lesson-wrap"><div class="lesson">' +
     '<div class="lesson-top"><button class="icon-btn" data-a="lessonClose" aria-label="退出">' + I("x") + '</button>' +
@@ -96,6 +96,8 @@ function feedback(ok, html, opts) {
   opts = opts || {};
   var ex = cur(); ex._s.done = true; stopTimer();
   if (opts.graded !== false) grade(ex, ok);
+  var mb = U.$("#micBtn"); if (mb) { mb.classList.remove("on"); mb.classList.add("off"); mb.disabled = true; mb.innerHTML = I("mic"); }
+  var db = U.$("#doneBtn"); if (db) db.classList.add("hidden");
   var fb = U.$("#fb");
   var title = ok ? (opts.title || praise()) : (opts.title || "正确答案：");
   fb.className = "feedback " + (ok ? "ok" : "no");
@@ -121,11 +123,38 @@ function grade(ex, ok) {
     }
   }
   if (ex.cardId && ex.type !== "recall") {
-    S.cards[ex.cardId] = FSRS.review(S.cards[ex.cardId], ok ? 3 : 1);
-    if (L.kind === "review") S.stats.reviews++;
+    L.seen = L.seen || {};
+    if (!L.seen[ex.cardId]) {   // 每张卡每次只按第一次作答排期；答错后的再练不再改排期
+      L.seen[ex.cardId] = 1;
+      S.cards[ex.cardId] = FSRS.review(S.cards[ex.cardId], autoGrade(ex, ok));
+      if (L.kind === "review") S.stats.reviews++;
+    }
+    // 连续再学习：答错的卡在本轮换一种题型再出现，直到答对（最多再出 2 次）
+    if (!ok && L.relearn !== false && Lesson.variedEx && (L.kind === "review" || L.kind === "quick" || L.kind === "leech")) {
+      L.rl = L.rl || {}; var it = Items.get(ex.cardId);
+      if (it && (L.rl[ex.cardId] || 0) < 2) {
+        L.rl[ex.cardId] = (L.rl[ex.cardId] || 0) + 1;
+        var nx = Lesson.variedEx(it, ex.cardId, L.rl[ex.cardId] * 3 + 1, Lesson.kindPools()); nx.retry = true;
+        L.items.splice(Math.min(L.items.length, L.idx + 3), 0, nx);
+      }
+    }
   }
 }
 
+// 不问“记不记得”：由答题结果自动定复习间隔。答错=重来；答对但很慢/得分一般=困难；正常答对=良好；又快又准=简单
+function autoGrade(ex, ok) {
+  if (!ok) return 1;
+  if (ex.retry) return 2;
+  var dt = (Date.now() - (ex._t0 || Date.now())) / 1000;
+  var slow = ex.type === "build" ? 30 : ex.type === "speak" || ex.type === "roleplay" ? 40 : ex.type === "match" || ex.type === "order" ? 45 : 12;
+  var fast = ex.type === "build" ? 10 : ex.type === "speak" || ex.type === "roleplay" ? 15 : 5;
+  if (ex._score != null && ex._score < 80) return 2;
+  if (dt > slow) return 2;
+  var c = S.cards[ex.cardId];
+  if (dt < fast && c && c.reps >= 1 && (ex._score == null || ex._score >= 90)) return 4;
+  return 3;
+}
+Lesson.autoGrade = autoGrade;
 function next() {
   TTS.stop();
   if (!L) return;
@@ -293,6 +322,11 @@ T.scenario = {
 // build sentence from tiles
 T.build = {
   body: function (ex) {
+    if (!ex._tiles && ex.spell) {
+      var ch = spellChunks(ex.target), ex2 = [];
+      sentencePool().slice(0, 60).forEach(function (s0) { toks(s0).forEach(function (w) { if (w.length > 3) spellChunks(w.toLowerCase()).forEach(function (c) { if (ch.indexOf(c) < 0) ex2.push(c); }); }); });
+      ex._tiles = U.shuffle(ch.concat(U.pick(ex2, 3)));
+    }
     if (!ex._tiles) {
       var words = toks(ex.target);
       var extra = [];
@@ -302,7 +336,7 @@ T.build = {
       ex._tiles = U.shuffle(words.concat(extra));
     }
     ex._s.picked = [];
-    var h = '<div class="q-title">' + (ex.listen ? "听写：点词组成你听到的句子" : "用英语怎么说？") + '</div><div class="small faint" style="margin:-6px 0 8px">点词放进句子；按住词可以拖到任意位置，拖出去就是取消</div>';
+    var h = '<div class="q-title">' + (ex.spell ? "拼一拼：用英语怎么写？" : ex.listen ? "听写：点词组成你听到的句子" : "用英语怎么说？") + '</div><div class="small faint" style="margin:-6px 0 8px">点词放进句子；按住词可以拖到任意位置，拖出去就是取消</div>';
     if (ex.listen) h += '<div class="prompt-box">' + audioBtns(ex.target) + '</div>';
     else h += '<div class="prompt-box"><div class="bubble grow" style="font-size:18px;font-weight:700">' + esc(ex.zh) + '</div></div>';
     h += '<div class="answer-line en" id="ansLine"></div><div class="tiles en" id="tiles">';
@@ -311,13 +345,19 @@ T.build = {
   },
   mount: function (ex) { if (ex.listen) autoSay(ex.target); tileDrag(ex); },
   check: function (ex) {
-    var ans = ex._s.picked.map(function (i) { return ex._tiles[i]; }).join(" ");
-    var ok = normEq(ans, ex.target);
+    var ans = ex._s.picked.map(function (i) { return ex._tiles[i]; }).join(ex.spell ? "" : " ");
+    var ok = ex.spell ? ans.toLowerCase() === ex.target.toLowerCase() : normEq(ans, ex.target);
     U.$$(".tile").forEach(function (b) { b.disabled = true; });
     TTS.speak(ex.target);
     feedback(ok, ok ? '<div class="en">' + esc(ex.target) + '</div>' + (ex.zh && ex.listen ? '<div class="small">' + esc(ex.zh) + '</div>' : '') : '<div class="en">' + esc(ex.target) + '</div>' + (ex.zh ? '<div class="small">' + esc(ex.zh) + '</div>' : ''));
   }
 };
+// 拼写题：把单词切成 2–3 个字母一块（先拼音节，再拼整词）
+function spellChunks(w) {
+  var out = [], i = 0, n = w.length, size = n <= 5 ? 2 : 3;
+  while (i < n) { var k = Math.min(size, n - i); if (n - i - k === 1) k++; out.push(w.substr(i, k)); i += k; }
+  return out;
+}
 // 拖动排词：已选的词可以拖到句子里任意位置；词库里的词可以直接拖进句子的某个位置；把句子里的词拖出去就是取消。点按仍然可用。
 var dragJust = 0;
 document.addEventListener("click", function (e) { if (Date.now() - dragJust < 400 && e.target.closest && e.target.closest(".tile")) { e.stopPropagation(); e.preventDefault(); } }, true);
@@ -563,7 +603,7 @@ Speak.area = function (ex) {
   if (mode === "asr") {
     return '<div class="mic-area"><button class="mic" id="micBtn" data-a="micTap" aria-label="说话">' + I("mic") + '</button>' +
       '<div class="small muted" id="micTip">点击麦克风开始，整句说完再点“说完了，评分”</div><div class="heard en" id="heard"></div>' +
-      '<button class="btn hidden" id="doneBtn" data-a="micDone" style="width:100%;margin-top:10px">' + I("check") + '说完了，评分</button></div>';
+      '<button class="btn hidden" id="doneBtn" data-a="micDone" style="width:100%;margin-top:10px">' + I("check") + '说完了，评分</button>' + whHint() + '</div>';
   }
   if (mode === "fix") {
     return '<div class="mic-area">' + ASR.fixBox() + '<button class="btn ghost" data-a="skipSpeak" style="width:100%;margin-top:8px">这题先跳过（不计分）</button></div>';
@@ -580,6 +620,7 @@ Speak.area = function (ex) {
   return '<div class="mic-area">' + why + '<button class="btn ghost" data-a="skipSpeak" style="width:100%">跳过此题（不计分）</button></div>';
 };
 
+function whHint() { var w = ASR.whisper(); if (!w || w.state === "ready" || w.state === "idle") return ""; return '<div style="width:100%;margin-top:12px">' + ASR.whisperBox(true) + '</div>'; }
 Speak.refresh = function () {
   if (!L) { G.App.render(); return; }
   var ex = cur(); if (!ex) return;
@@ -588,13 +629,14 @@ Speak.refresh = function () {
 };
 Speak.micTap = function (ex) {
   var btn = U.$("#micBtn");
+  if (!btn || ex._s.done || btn.disabled) return;
   if (btn.classList.contains("on")) { ASR.stop(); return; }
   G.App.ensureMic(function (ok) {
     if (!ok) return;
     TTS.stop();
     btn.classList.add("on"); btn.innerHTML = I("stop"); U.$("#micTip").textContent = "正在录音… 把整句说完，再点下面的“说完了，评分”"; U.$("#heard").textContent = "";
     var done = U.$("#doneBtn"); if (done) done.classList.remove("hidden");
-    ASR.listen(function (partial) { var h = U.$("#heard"); if (h) h.textContent = partial[0] || ""; }, ex.en).then(function (r) {
+    ASR.listen(function (p, st) { if (st === "scoring") { var tp = U.$("#micTip"); if (tp) tp.textContent = "正在评分…"; return; } var h = U.$("#heard"); if (h) h.textContent = (p || [])[0] || ""; }, ex.en).then(function (r) {
       if (!L || cur() !== ex) return;
       btn.classList.remove("on"); btn.innerHTML = I("mic");
       var d2 = U.$("#doneBtn"); if (d2) d2.classList.add("hidden");
@@ -622,8 +664,8 @@ Speak.micTap = function (ex) {
         return;
       }
       S.stats.speak++;
-      var res = Score.compare(ex.en, r.texts, { words: r.words, gwords: r.gwords });
-      ex._s.tries++;
+      var res = Score.judge(ex.en, r);
+      ex._s.tries++; ex._score = res.score;
       var words = res.words.map(function (w) { return '<span class="w-' + (w.st || (w.ok ? "ok" : "no")) + '">' + esc(w.w) + '</span>'; }).join(" ");
       var probs = res.problems && res.problems.length ? '<div class="probs"><span class="small muted">重点练：</span>' + res.problems.slice(0, 5).map(function (p) { return '<button class="chip-btn" data-a="saySlow" data-t="' + esc(p) + '">' + I("vol") + esc(p) + '</button>'; }).join("") + '</div>' : "";
       var mine = r.engine === "offline" ? '<button class="btn sm ghost" data-a="playMine" style="margin-top:8px">' + I("play") + '听我的录音</button>' : "";
@@ -699,6 +741,7 @@ var A = Lesson.actions = {
   micDone: function () { var t = U.$("#micTip"); if (t) t.textContent = "正在评分…"; ASR.stop(); },
   recTap: function () { Speak.recTap(cur()); },
   playMine: function () { TTS.stop(); Rec.play(); },
+  whDownload: function () { ASR.whDownload(); },
   asrRetry: function () { ASR.retry(); Speak.refresh(); var n = 0; var t = setInterval(function () { var o = ASR.offline() || {}; if (o.state !== "loading" || ++n > 60) { clearInterval(t); Speak.refresh(); } }, 1000); },
   skipSpeak: function () { var ex = cur(); if (ex._s.done) return; if (Rec.state === "rec") Rec.stop(); next(); },
   speakSkip: function () {
@@ -719,7 +762,6 @@ var A = Lesson.actions = {
     S.stats.reviews++;
     ex._graded = true; L.graded++; S.stats.answered++;
     if (g >= 3) { L.correct++; S.stats.correct++; L.combo++; } else { L.wrong++; L.combo = 0; }
-    if (g === 1 && !L.retried[L.idx]) { L.retried[L.idx] = true; L.items.push({ type: "recall", item: ex.item, cardId: ex.cardId, dir: ex.dir }); }
     Store.saveSoon(); next();
   }
 };
@@ -921,12 +963,18 @@ function variedEx(it, id, t, P) {
     else if (ty === "shadow") { if (it.ex && it.ex !== it.en) e = { type: "speak", en: it.ex, zh: it.exZh || it.zh, cardId: id }; }
     else if (ty === "fast") { if (c.reps >= 2 && toks(it.en).length <= 10) { e = mcZh2En(it, poolFor(it, P, "en"), id); e.timer = toks(it.en).length > 5 ? 12 : 8; e.q = "限时 " + e.timer + " 秒：选出正确的英文"; } }
     else if (ty === "drill") e = drillEx(g.drill[Math.floor(Math.random() * g.drill.length)], id);
-    else e = { type: "recall", item: it, cardId: id, dir: (c.reps + t) % 2 ? "zh" : "en" };
+    else {   // 主动回忆，但一定要作答：单词拼写；短语看中文开口说（自动打分）；都不行就听音选义
+      var nt = toks(it.en).length;
+      if (nt === 1 && /^[a-z]{4,12}$/i.test(it.en) && (c.reps + t) % 2) e = { type: "build", spell: true, target: it.en.toLowerCase(), zh: it.zh, cardId: id };
+      else if (nt <= 12 && (c.reps + t) % 2 === 0) e = { type: "speak", en: it.en, zh: it.zh, recall: true, cardId: id };
+      else if (nt >= 3 && nt <= 9) e = { type: "build", target: it.en, zh: it.zh, cardId: id };
+    }
     if (e) { e.vt = ty; return e; }
   }
-  return { type: "recall", item: it, cardId: id, dir: "en" };
+  return mcEn2Zh(it, poolFor(it, P, "zh"), { listen: true, cardId: id });
 }
 Lesson.variedEx = variedEx;
+Lesson.kindPools = kindPools;
 // review session from due cards
 B.review = function (ids) {
   var ex = [], P = kindPools();

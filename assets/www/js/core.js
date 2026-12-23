@@ -437,6 +437,24 @@ ASR.modelBox = function () {
     '<div class="small muted" id="dlTxt">' + (dl ? "下载中… " + (o.progress || 0) + "%" : (o.state === "dlerror" ? "上次下载失败：网络连不上下载源。可以换个网络（或开代理）后重试。" : "")) + '</div>' +
     '<button class="btn' + (dl ? " hidden" : "") + '" id="dlBtn" data-a="dlModel" style="margin-top:8px">' + (o.state === "dlerror" ? "重试下载" : "下载评分模型（约 40MB）") + '</button></div>';
 };
+// ---------- 高级评分引擎（Whisper base.en，经 sherpa-onnx 离线运行）
+ASR.whisper = function () { if (!G.hasNative) return null; var i = G.nativeJSON("whisperInfo"); return i && i.state ? i : null; };
+ASR.whisperBox = function (compact) {
+  var w = ASR.whisper(); if (!w || w.state === "ready") return "";
+  var dl = w.state === "downloading" || w.state === "loading";
+  return '<div class="box tip wh-box" style="width:100%;text-align:left"><div class="lbl">' + U.icon("bolt") + '升级高级评分引擎（推荐）</div>' +
+    (compact ? '' : '<div class="small">用 OpenAI Whisper 识别模型，单词、短句和中式口音都认得更准，读对了不会再被误判。约 ' + (w.mb || 160) + 'MB，只下载一次，之后完全离线。建议连 Wi‑Fi。</div>') +
+    '<div class="dl-bar' + (dl ? "" : " hidden") + '"><div id="whFill" style="width:' + (w.progress || 0) + '%"></div></div>' +
+    '<div class="small muted" id="whTxt">' + (w.state === "downloading" ? "下载中… " + (w.progress || 0) + "%" : w.state === "loading" ? "正在启动…" : w.state === "dlerror" ? "下载失败，换个网络再试（会接着上次的进度下载）" : w.state === "error" ? "启动失败：" + U.esc(String(w.error || "").slice(0, 160)) : "") + '</div>' +
+    '<button class="btn sm' + (dl ? " hidden" : "") + '" id="whBtn" data-a="whDownload" style="margin-top:8px;width:100%">' + (w.state === "dlerror" || w.state === "error" ? "重试" : "下载高级评分引擎（约 " + (w.mb || 160) + "MB）") + '</button></div>';
+};
+ASR.whDownload = function () { if (G.hasNative) G.native("whisperDownload"); var b = U.$("#whBtn"); if (b) b.classList.add("hidden"); var f = U.$("#whFill"); if (f) f.parentNode.classList.remove("hidden"); var t = U.$("#whTxt"); if (t) t.textContent = "开始下载…"; };
+G.onNative("whisper", function (d) {
+  var f = U.$("#whFill"), t = U.$("#whTxt");
+  if (d.type === "progress") { if (f) { f.style.width = d.p + "%"; f.parentNode.classList.remove("hidden"); } if (t) t.textContent = d.p >= 100 ? "下载完成，正在启动…" : "下载中… " + d.p + "%"; }
+  else if (d.type === "ready") { U.$$(".wh-box").forEach(function (b) { b.innerHTML = '<div class="lbl">' + U.icon("check") + '高级评分引擎已启用</div>'; }); }
+  else if (d.type === "dlerror" || d.type === "error") { if (t) t.textContent = d.type === "dlerror" ? "下载失败，换个网络再试（会接着上次的进度下载）" : "启动失败"; var b = U.$("#whBtn"); if (b) { b.classList.remove("hidden"); b.textContent = "重试"; } }
+});
 G.onNative("offline", function (d) {
   var fill = U.$("#dlFill"), txt = U.$("#dlTxt"), btn = U.$("#dlBtn");
   if (d.type === "progress") {
@@ -478,7 +496,8 @@ ASR.listen = function (onPartial, target) {
     if (G.hasNative) {
       asrActive = function (d) {
         if (d.type === "partial" && onPartial) onPartial(d.texts || []);
-        else if (d.type === "result") finish({ ok: true, texts: d.texts || [], words: d.words || null, gwords: d.gwords || null, engine: d.engine || "system" });
+        else if (d.type === "result") finish({ ok: true, texts: d.texts || [], words: d.words || null, gwords: d.gwords || null, wtext: d.wtext || null, engine: d.engine || "system" });
+        else if (d.type === "scoring" && onPartial) onPartial(null, "scoring");
         else if (d.type === "error") finish({ ok: false, code: d.code, detail: d.detail });
       };
       var o0 = ASR.offline();
@@ -570,6 +589,22 @@ function lev(a, b) {
   for (var i = 1; i <= m; i++) { curr = [i]; for (var k = 1; k <= n; k++) curr[k] = Math.min(prev[k] + 1, curr[k - 1] + 1, prev[k - 1] + (a[i - 1] === b[k - 1] ? 0 : 1)); prev = curr; }
   return prev[n];
 }
+// 读音键：把拼写折成“辅音骨架”，用来判断两个词是不是听起来一样（by/bye、tai/thai、two/to）。
+// 识别引擎常把读对的词写成同音词，按读音比就不会冤枉学习者。
+var PK = {};
+function pkey(w) {
+  if (PK[w] != null) return PK[w];
+  var s = w.toLowerCase().replace(/[^a-z]/g, "");
+  s = s.replace(/^kn|^gn|^pn/, "n").replace(/^wr/, "r").replace(/^wh/, "w").replace(/^x/, "s").replace(/mb$/, "m");
+  s = s.replace(/ph/g, "f").replace(/gh(?=[^aeiou]|$)/g, "").replace(/ck/g, "k").replace(/sch/g, "sk").replace(/tch/g, "ch").replace(/dg(?=[eiy])/g, "j");
+  s = s.replace(/c(?=[eiy])/g, "s").replace(/c/g, "k").replace(/q/g, "k").replace(/x/g, "ks").replace(/z/g, "s").replace(/th/g, "t").replace(/sh/g, "S").replace(/ch/g, "C");
+  s = s.replace(/d/g, "t").replace(/v/g, "f").replace(/w(?![aeiou])/g, "").replace(/h(?![aeiou])/g, "");
+  s = s.replace(/(.)\1+/g, "$1");
+  var head = /^[aeiouy]/.test(s) ? "A" : "";
+  s = head + s.replace(/[aeiouy]+/g, "");
+  PK[w] = s; return s;
+}
+Score.pkey = pkey;
 function same(a, b) { if (a === b) return true; if (a.length >= 4 && b.length >= 4 && lev(a, b) <= 1) return true; if (a.length >= 7 && lev(a, b) <= 2) return true; return false; }
 // 离线识别模型词表里没有的澳洲词（这些词不计分，显示为灰色）
 Score.OOV = {};
@@ -595,6 +630,67 @@ function toks(text, words) {
   return out;
 }
 // target: 目标句；texts: 识别文本候选；opt: { words: 自由识别的逐词置信度, gwords: 对照识别结果 }
+// 综合打分：Vosk（逐词置信度 + 目标词对照）和 Whisper（更强的识别）各打一次分。
+// 在 speechocean762（5000 条中国人读英语录音，带老师评分）上：句子取平均，和老师评分最接近；
+// 三个词以内的短句和单词取较高的一个，读对了不容易被误判。
+Score.judge = function (target, r) {
+  var v = Score.compare(target, r.texts || [], { words: r.words, gwords: r.gwords });
+  if (!r.wtext) return v;
+  var w = Score.compare(target, [r.wtext], {});
+  var vEmpty = !(r.texts || []).some(function (x) { return String(x || "").trim(); });
+  var n = Score.norm(target).length;
+  var score = vEmpty || n <= 3 ? Math.max(w.score, v.score) : Math.round((w.score + v.score) / 2);
+  var best = w.score >= v.score ? w : v;
+  return { score: score, words: best.words, heard: r.wtext || v.heard, heard2: v.heard, problems: score >= 90 ? [] : best.problems, engine: "whisper" };
+};
+// ---------- 按音素比对（CMU 发音词典）：识别引擎写成同音词、或只差一个音时，按读音给分，而不是按拼写判错
+var PH = null;
+function phones(w) {
+  if (!PH) { PH = {}; String(G.PHDICT || "").split(";").forEach(function (e) { var i = e.indexOf("="); if (i > 0) PH[e.slice(0, i)] = e.slice(i + 1).split(","); }); }
+  return PH[w] || null;
+}
+Score.phones = phones;
+// 容易混的近音（中式口音常见）：算半对。IH/IY、AE/EH、B/P、D/T、TH/S、V/W、L/R、N/NG 等（编码见 phdict.js）
+var NEAR = {};
+["qr", "bk", "ad", "ca", "cd", "gA", "iE", "ot", "ji", "jL", "FC", "FE", "IJ", "In", "CL", "DC", "wx", "uB", "GH", "mk", "yd", "hD", "sM", "vw", "lc"].forEach(function (p) { NEAR[p] = NEAR[p.charAt(1) + p.charAt(0)] = 1; });
+function phAlign(T, H) {
+  // T: [{p, wi}] 目标音素；H: 识别音素串。返回每个目标音素得分 0 / 0.5 / 1
+  var m = T.length, n = H.length, D = [], B = [], i, j;
+  for (i = 0; i <= m; i++) { D[i] = []; B[i] = []; for (j = 0; j <= n; j++) { D[i][j] = 0; B[i][j] = 0; } }
+  for (i = 1; i <= m; i++) { D[i][0] = i; B[i][0] = 1; }
+  for (j = 1; j <= n; j++) { D[0][j] = j * 0.5; B[0][j] = 2; }
+  for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) {
+    var a = T[i - 1].p, b = H[j - 1], sub = a === b ? 0 : NEAR[a + b] ? 0.5 : 1;
+    var c0 = D[i - 1][j - 1] + sub, c1 = D[i - 1][j] + 1, c2 = D[i][j - 1] + (i === m ? 0.5 : 0.8);
+    if (c0 <= c1 && c0 <= c2) { D[i][j] = c0; B[i][j] = 0; } else if (c1 <= c2) { D[i][j] = c1; B[i][j] = 1; } else { D[i][j] = c2; B[i][j] = 2; }
+  }
+  var sc = []; for (i = 0; i < m; i++) sc[i] = 0;
+  i = m; j = n;
+  while (i > 0 || j > 0) {
+    var bt = i > 0 && j > 0 ? B[i][j] : (i > 0 ? 1 : 2);
+    if (bt === 0) { var a2 = T[i - 1].p, b2 = H[j - 1]; sc[i - 1] = a2 === b2 ? 1 : NEAR[a2 + b2] ? 0.5 : 0; i--; j--; }
+    else if (bt === 1) i--; else j--;
+  }
+  return sc;
+}
+// 每个目标词的读音吻合度（0–1）；没有发音词典的词返回 null
+Score.phoneMatch = function (t, hypWords) {
+  var T = [], has = [];
+  for (var k = 0; k < t.length; k++) { var pv = phones(t[k]); has[k] = !!pv; if (pv) pv[0].split("").forEach(function (p) { T.push({ p: p, wi: k }); }); }
+  var H = "";
+  hypWords.forEach(function (w) { var pv = phones(w); H += pv ? pv[0] : ""; });
+  var sc = T.length ? phAlign(T, H.split("")) : [], sum = [], cnt = [];
+  T.forEach(function (x, i) { sum[x.wi] = (sum[x.wi] || 0) + sc[i]; cnt[x.wi] = (cnt[x.wi] || 0) + 1; });
+  var out = [];
+  for (k = 0; k < t.length; k++) {
+    if (!has[k]) { out.push(null); continue; }
+    var r = sum[k] / cnt[k];
+    // 同音词（by/bye）：识别里有任何一个词和目标的某个读音完全一样，就算全对
+    var pv2 = phones(t[k]); if (r < 1 && hypWords.some(function (w) { var q = phones(w); return q && q.some(function (x) { return pv2.indexOf(x) >= 0; }); })) r = 1;
+    out.push(r);
+  }
+  return out;
+};
 Score.compare = function (target, texts, opt) {
   opt = opt || {};
   var t = Score.norm(target);
@@ -610,6 +706,7 @@ Score.compare = function (target, texts, opt) {
     var cw = 0, ch = 0;
     for (var j = 0; j < t.length; j++) { if (Score.OOV[t[j]]) continue; var w0 = FUNC[t[j]] ? 0.5 : 1; cw += w0; if (a.m[j]) ch += w0; }
     var cov = cw ? ch / cw : 1;
+    var pm = Score.phoneMatch(t, hyp.map(function (x) { return x.w; }));
     for (var i = 0; i < t.length; i++) {
       var s;
       if (Score.OOV[t[i]]) s = "skip";
@@ -619,6 +716,8 @@ Score.compare = function (target, texts, opt) {
         else if (gc >= 0.8) s = cov >= 0.45 ? "ok" : cov >= 0.25 ? "weak" : "no";
         else if (fc >= 0 || gc >= 0.5) s = cov >= 0.25 ? "weak" : "no";
         else s = "no";
+        // 拼写没对上，但读音几乎一样（同音词、只差一个近音）：按读音给分
+        if (s !== "ok" && pm[i] != null) { if (pm[i] >= 0.85) s = "ok"; else if (pm[i] >= 0.6 && s === "no") s = "weak"; }
       }
       st.push(s);
       if (s === "skip") continue;
@@ -627,7 +726,8 @@ Score.compare = function (target, texts, opt) {
     }
     var score = wsum ? Math.round(100 * got / wsum) : 100;
     // 说了很多目标句以外的内容（系统识别没有置信度时）适当扣分
-    var extra = Math.max(0, hyp.length - a.matched);
+    var okN = st.filter(function (x) { return x === "ok"; }).length;
+    var extra = Math.max(0, hyp.length - Math.max(a.matched, okN));
     if (!opt.gwords) score -= Math.min(15, extra * 4);
     score = U.clamp(score, 0, 100);
     if (!best || score > best.score) best = { score: score, st: st, heard: h };

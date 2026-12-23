@@ -30,6 +30,11 @@
       else if (cfg.offline === 'loading') setTimeout(function(){ cfg.offline = 'ready'; }, 200); },
     offlineDiag: function(){ return JSON.stringify({state: cfg.offline, error: cfg.offline === 'error' ? 'UnsatisfiedLinkError: test' : '', abi: 'arm64-v8a', sdk: 36, libs: '[libvosk.so, libjnidispatch.so]', model: 'installed', free: 9000}); },
     offlineStop: function(){}, offlineCancel: function(){},
+    whisperInfo: cfg.whisper ? function(){ return JSON.stringify({state: cfg.whisper, progress: 0, error: '', mb: 155}); } : undefined,
+    whisperPrepare: function(){},
+    whisperDownload: function(){ window.__calls.push(['whDl']); cfg.whisper = 'downloading'; var p = 0;
+      var t = setInterval(function(){ p += 25; if (p >= 100) { clearInterval(t); cfg.whisper = 'ready'; window.__native('whisper', {type:'progress', p:100}); setTimeout(function(){ window.__native('whisper', {type:'ready'}); }, 50); return; }
+        window.__native('whisper', {type:'progress', p:p}); }, 100); },
     setReminder: function(h, m){ (window.__calls = window.__calls || []).push(['setReminder', h, m]); }, cancelReminder: function(){ (window.__calls = window.__calls || []).push(['cancelReminder']); },
     offlineDownload: function(){ window.__calls.push(['offDl']); cfg.offline = 'downloading'; var p = 0;
       var t = setInterval(function(){ p += 25;
@@ -50,7 +55,9 @@
         else if (cfg.offMode === 'nomatch') { return window.__native('speech', {type:'error', code:'nomatch'}); }
         else { words = ws.map(function(w){ return {word:w, conf:1}; }); gwords = words; }
         window.__native('speech', {type:'partial', texts:[words[0].word]});
-        setTimeout(function(){ window.__native('speech', {type:'result', engine:'offline', texts:[words.map(function(x){return x.word;}).join(' ')], words: words, gwords: gwords}); }, 60);
+        var wt = cfg.whisper === 'ready' ? (cfg.wMode === 'bad' ? 'Banana split.' : cfg.wMode === 'homophone' ? (ex.en || '').replace(/\bbye\b/i, 'by') : (ex && ex.en) || '') : undefined;
+        if (cfg.whisper === 'ready') window.__native('speech', {type:'scoring'});
+        setTimeout(function(){ window.__native('speech', {type:'result', engine:'offline', texts:[words.map(function(x){return x.word;}).join(' ')], words: words, gwords: gwords, wtext: wt}); }, 60);
       }, 80);
     },
     startRec: function(){ emit('rec', cfg.mic ? {type:'started'} : {type:'error', code:'permission'}); },

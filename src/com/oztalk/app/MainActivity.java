@@ -61,6 +61,7 @@ public class MainActivity extends Activity {
     // Speech recognition
     private SpeechRecognizer recognizer;
     private OfflineAsr offline;
+    private WhisperEngine whisper;
     private boolean listening = false;
 
     // Recording
@@ -100,6 +101,9 @@ public class MainActivity extends Activity {
         setContentView(web);
         offline = new OfflineAsr(this, new OfflineAsr.Sink() { @Override public void emit(String t, String j) { MainActivity.this.emit(t, j); } });
         offline.prepare();
+        whisper = new WhisperEngine(this, new OfflineAsr.Sink() { @Override public void emit(String t, String j) { MainActivity.this.emit(t, j); } });
+        offline.whisper = whisper;
+        whisper.prepare();
         web.loadUrl("file:///android_asset/www/index.html");
         initTts();
     }
@@ -484,6 +488,9 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface public String offlineInfo() { return offline == null ? "{\"state\":\"loading\"}" : offline.info(); }
         @JavascriptInterface public String offlineDiag() { return offline == null ? "{}" : offline.diag(); }
+        @JavascriptInterface public String whisperInfo() { return whisper == null ? "{\"state\":\"idle\"}" : whisper.info(); }
+        @JavascriptInterface public void whisperDownload() { if (whisper != null) whisper.download(); }
+        @JavascriptInterface public void whisperPrepare() { if (whisper != null) whisper.prepare(); }
         @JavascriptInterface public void offlinePrepare() { if (offline != null) offline.prepare(); }
         @JavascriptInterface public void offlineDownload() { if (offline != null) offline.download(); }
         @JavascriptInterface public void offlineStart(final String grammar) {

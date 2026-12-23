@@ -372,7 +372,7 @@ Pages.review = function () {
   Object.keys(S.cards).forEach(function (id) { if (!Items.get(id)) return; var c = S.cards[id]; if (c.s < 3) buckets.n++; else if (c.s < 21) buckets.m++; else buckets.s++; });
   var h = '<div class="topbar"><h1>复习</h1></div><div class="wrap">';
   h += '<div class="card center rv-hero' + (due.length ? ' due' : '') + '"><div class="rv-emo">' + (due.length ? "🧠" : "✅") + '</div>' +
-    (due.length ? '<h3>' + due.length + ' 张卡片该复习了</h3><div class="small muted" style="margin-bottom:14px">在快忘的时候复习，记得最牢（FSRS 间隔重复）</div><button class="btn" data-a="startReview">开始复习</button>'
+    (due.length ? '<h3>' + due.length + ' 张卡片该复习了</h3><div class="small muted" style="margin-bottom:14px">每张都要答题，答对答错自动决定下次什么时候再见（FSRS 间隔重复）</div><button class="btn" data-a="startReview">开始复习</button>'
       : (learned ? '<h3>今天的复习都完成了</h3><div class="small muted" style="margin-bottom:14px">下一批会在合适的时间出现。想多练可以随机练习。</div><button class="btn ghost" data-a="randomPractice">随机练习 10 题</button>'
         : '<h3>还没有要复习的内容</h3><div class="small muted">学完课程后，单词和句块会自动加入复习计划。</div>')) + '</div>';
   if (learned) {
@@ -447,7 +447,7 @@ Pages.me = function () {
     '<div class="list-item"><span class="emoji">🔊</span><div class="grow"><b>朗读引擎</b><div class="small muted">' + esc(acc2) + (TTS.info.engine ? ' · ' + esc(TTS.info.engine) : '') + '</div></div><button class="btn sm ghost" data-a="say" data-t="G\'day mate! How ya going?">试听</button></div>' +
     '<div class="list-item"><span class="emoji">⚙️</span><div class="grow"><b>系统语音设置</b><div class="small muted">选择引擎、下载澳洲口音</div></div><button class="btn sm ghost" data-a="openTts">打开</button></div>' +
     '<div class="list-item"><span class="emoji">🎙️</span><div class="grow"><b>口语评测</b><div class="small muted">' + (mode === "asr" ? (ASR.engine() === "offline" ? "App 自动打分（内置离线英语识别，不需要网络和谷歌服务）" : "系统语音识别打分（en-AU）") : mode === "fix" ? ((ASR.offline() || {}).state === "loading" ? "评分引擎正在启动…" : "评分引擎启动失败，请点“重新启动”") : "评分引擎不可用（可跳过口语题）") + (asr ? "" : " · 本机无语音识别服务") + '</div></div>' +
-    (Mic.granted() ? '<span class="chip pri">麦克风已允许</span>' : '<button class="btn sm" data-a="askMic">允许麦克风</button>') + '</div>' + (ASR.needModel() ? '<div style="padding:0 4px 8px">' + ASR.modelBox() + '</div>' : (mode === "fix" ? '<div style="padding:0 4px 8px">' + ASR.fixBox() + '</div>' : '')) + asrLogHTML() + '</div>';
+    (Mic.granted() ? '<span class="chip pri">麦克风已允许</span>' : '<button class="btn sm" data-a="askMic">允许麦克风</button>') + '</div>' + (ASR.needModel() ? '<div style="padding:0 4px 8px">' + ASR.modelBox() + '</div>' : (mode === "fix" ? '<div style="padding:0 4px 8px">' + ASR.fixBox() + '</div>' : '')) + whStatusHTML() + asrLogHTML() + '</div>';
   // settings
   var rm = S.remind || { on: false, h: 20, m: 0 };
   h += '<div class="sec-title">每日提醒</div><div class="card"><div class="row"><div class="grow"><b>每天提醒我学 5 分钟</b><div class="small muted">' + (rm.on ? "每天 " + U.pad(rm.h) + ":" + U.pad(rm.m) + " 通知提醒" : "关闭") + (G.hasNative ? "" : " · 仅手机 App 可用") + '</div></div><button class="switch ' + (rm.on ? "on" : "") + '" data-a="remindToggle" aria-label="每日提醒"></button></div>' +
@@ -465,6 +465,11 @@ Pages.me = function () {
     '<button class="list-item" style="width:100%;text-align:left" data-a="resetAsk"><span class="emoji">🗑️</span><div class="grow"><b style="color:var(--red)">重置学习进度</b><div class="small muted">清除所有进度和复习记录</div></div></button></div>';
   return h + '<div style="height:20px"></div></div>';
 };
+function whStatusHTML() {
+  var w = ASR.whisper(); if (!w) return "";
+  if (w.state === "ready") return '<div class="list-item"><span class="emoji">⚡</span><div class="grow"><b>高级评分引擎</b><div class="small muted">Whisper base.en + Vosk 双引擎打分，单词和短句更准（离线）</div></div><span class="chip pri">已启用</span></div>';
+  return '<div style="padding:4px 4px 8px">' + ASR.whisperBox(false) + '</div>';
+}
 function asrLogHTML() {
   var a = S.asrLog || [], o = ASR.offline() || {};
   return '<div class="list-item" style="display:block"><div class="row"><b class="grow">评分引擎状态</b><span class="chip ' + (o.state === "ready" ? "pri" : "") + '">' + esc({ ready: "正常", loading: "启动中", error: "启动失败", missing: "未下载", downloading: "下载中", dlerror: "下载失败" }[o.state] || (o.state || "无")) + '</span></div>' +
@@ -618,6 +623,8 @@ Pages.pronDetail = function (i) {
 Pages.methods = function () {
   var h = sub("记忆方法和技巧") + '<div class="wrap"><div class="box note" style="margin-bottom:12px"><div class="lbl">' + I("info") + '写给忙碌的你</div>上班、照顾家人，很难有整块时间。好消息是：记忆靠的不是时间长，而是“快忘时再见一次”和“换着法子用”。下面这些技巧都能用碎片时间做到。</div>';
   h += '<button class="card quick-card" style="width:100%;text-align:left" data-a="startQuick"><span class="emoji">⏱️</span><div class="grow"><b>现在就来 5 分钟快练</b><div class="small muted">待复习 + 易错的，换题型练一遍</div></div><span class="chev">' + I("chev") + '</span></button>';
+  h += '<div class="sec-title">有研究支持的记忆方法（App 已内置）</div>';
+  (LIB.memScience || []).forEach(function (m) { h += '<div class="card mem-tip"><span class="ic">' + m.icon + '</span><div><b>' + esc(m.t) + '</b><div class="small" style="line-height:1.7;margin-top:4px">' + esc(m.d) + '</div><div class="box tip small" style="margin-top:8px"><div class="lbl">App 里怎么用</div>' + esc(m.app) + '</div><div class="tiny faint" style="margin-top:6px">出处：' + esc(m.src) + '</div></div></div>'; });
   h += '<div class="sec-title">12 个记忆技巧</div>';
   (LIB.memTips || []).forEach(function (m) { h += '<div class="card mem-tip"><span class="ic">' + m.icon + '</span><div><b>' + esc(m.t) + '</b><div class="small" style="line-height:1.7;margin-top:4px">' + esc(m.d) + '</div></div></div>'; });
   h += '<div class="sec-title">学习方法原理</div>';
@@ -726,6 +733,7 @@ var ACT = App.actions = {
   kw: function (el) { App.kwInfo(el.dataset.id); },
   hidePT: function () { S.hidePT = true; Store.save(); App.render(); },
   asrRetry: function () { ASR.retry(); App.render(); var n = 0; var t = setInterval(function () { var o = ASR.offline() || {}; if (o.state !== "loading" || ++n > 60) { clearInterval(t); App.render(); } }, 1000); },
+  whDownload: function () { ASR.whDownload(); },
   dlModel: function () { G.native("offlineDownload"); var b = U.$("#dlBtn"); if (b) b.classList.add("hidden"); var t = U.$("#dlTxt"); if (t) t.textContent = "正在连接下载源…"; },
   showDaily: function () { App.sheet('<div class="dsent ds-sheet">' + App.dailyBody() + '</div><button class="btn ghost" data-a="sheetClose" style="margin-top:12px">关闭</button>'); },
   addCardKeep: function (el) { Items.learn([el.dataset.id]); App.toast("已加入复习计划"); var y = U.$("#view").scrollTop; App.render(); U.$("#view").scrollTop = y;
@@ -760,7 +768,7 @@ var ACT = App.actions = {
     var ids = Items.leeches().slice(0, 10);
     if (!ids.length) { App.toast("易错本是空的：还没有忘过 2 次以上的内容"); return; }
     var ex = [{ type: "tip", title: "易错本", body: "这些是你忘过 2 次以上的内容。\n先别急着答：每一条看完答案后，大声说一遍，再想一个自己生活里会用到它的场景。\n联系到自己的经历，最容易记住。" }];
-    Lesson.start({ title: "易错本", exercises: ex.concat(Lesson.build.review(ids)), kind: "review", requeue: true, xp: 8 });
+    Lesson.start({ title: "易错本", exercises: ex.concat(Lesson.build.review(ids)), kind: "review", requeue: false, xp: 8 });
   },
   remindToggle: function () {
     var rm = S.remind = S.remind || { on: false, h: 20, m: 0 }; rm.on = !rm.on; Store.save();

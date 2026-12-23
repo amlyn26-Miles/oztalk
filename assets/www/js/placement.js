@@ -195,7 +195,7 @@ function micTap() {
   if (btn.classList.contains("on")) { ASR.stop(); return; }
   var it = T.cur;
   TTS.stop(); btn.classList.add("on"); U.$("#micTip").textContent = "正在录音… 整句读完后再点一下麦克风提交";
-  ASR.listen(function (p) { var h = U.$("#heard"); if (h) h.textContent = p[0] || ""; }, it.en).then(function (r) {
+  ASR.listen(function (p, st) { if (st === "scoring") { var tp = U.$("#micTip"); if (tp) tp.textContent = "正在评分…"; return; } var h = U.$("#heard"); if (h) h.textContent = (p || [])[0] || ""; }, it.en).then(function (r) {
     if (!T || T.cur !== it) return;
     btn.classList.remove("on");
     if (!r.ok) {
@@ -203,7 +203,7 @@ function micTap() {
       if (r.code === "nomatch" || r.code === "timeout") { U.$("#micTip").textContent = "没听清，再读一次（离手机近一点）"; return; }
       U.$("#micTip").textContent = "评分暂不可用，这题跳过"; setTimeout(function () { if (T && T.cur === it) { T.speakOk = false; T.n--; next(); } }, 900); return;
     }
-    var res = Score.compare(it.en, r.texts, { words: r.words, gwords: r.gwords });
+    var res = Score.judge(it.en, r);
     S.stats.speak++;
     U.$("#micTip").innerHTML = '<span class="score">' + res.score + '</span> 分';
     U.$("#heard").innerHTML = res.words.map(function (w) { return '<span class="w-' + (w.st || (w.ok ? "ok" : "no")) + '">' + esc(w.w) + '</span>'; }).join(" ");

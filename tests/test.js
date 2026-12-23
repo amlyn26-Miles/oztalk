@@ -40,7 +40,7 @@ async function solveLesson(page, mode, log) {
       if (!L) return { done: true };
       const ex = L.items[L.idx];
       if (!ex) return { done: true };
-      return { type: ex.type, timer: ex.timer || 0, nlines: ex.lines ? ex.lines.length : 0, ans: ex.ans, a: ex.a, order: ex.order, target: ex.target, tiles: ex._tiles, en: ex.en, opts: ex._opts, useChoice: ex._useChoice, mode: ex._mode, pairs: ex.pairs ? ex.pairs.length : 0, nopts: ex.opts ? ex.opts.length : 0, idx: L.idx, n: L.items.length };
+      return { type: ex.type, timer: ex.timer || 0, nlines: ex.lines ? ex.lines.length : 0, ans: ex.ans, a: ex.a, order: ex.order, target: ex.target, spell: !!ex.spell, tiles: ex._tiles, en: ex.en, opts: ex._opts, useChoice: ex._useChoice, mode: ex._mode, pairs: ex.pairs ? ex.pairs.length : 0, nopts: ex.opts ? ex.opts.length : 0, idx: L.idx, n: L.items.length };
     });
     if (st.done) return;
     log && log.push(st.type);
@@ -59,7 +59,8 @@ async function solveLesson(page, mode, log) {
         if (wrong) wrongDone++;
         await click(page, '#checkBtn'); break;
       case 'build': {
-        const words = st.target.replace(/[.,!?;:]+(\s|$)/g, ' ').trim().split(/\s+/);
+        let words = st.target.replace(/[.,!?;:]+(\s|$)/g, ' ').trim().split(/\s+/);
+        if (st.spell) { words = []; let rest = st.target; const u2 = []; while (rest.length) { let bi = -1; st.tiles.forEach((t, k) => { if (!u2.includes(k) && rest.startsWith(t) && (bi < 0 || t.length > st.tiles[bi].length)) bi = k; }); if (bi < 0) break; u2.push(bi); words.push(st.tiles[bi]); rest = rest.slice(st.tiles[bi].length); } }
         const used = [];
         const seq = wrong ? [0] : words;
         if (wrong) { wrongDone++; await click(page, '#tiles .tile[data-i="' + st.tiles.findIndex(t => !words.includes(t)) + '"]'); }

@@ -31,8 +31,10 @@ public class OfflineAsr {
     private volatile String error = "";
     private long model = 0;
     private volatile boolean running = false;
-    private volatile boolean stopRequested = false;
-    private volatile boolean cancelRequested = false;
+    /** 每次录音一个会话：取消旧会话不会把新会话的标志位清掉（以前共用标志位，旧线程可能停不下来）。 */
+    private static final class Sess { volatile boolean stop, cancel; }
+    private volatile Sess cur = null;
+    public WhisperEngine whisper;
     private Thread worker;
     public File wavFile;
 
@@ -89,7 +91,7 @@ public class OfflineAsr {
         libsLoaded = true;
     }
 
-    private static String describe(Throwable t) {
+    static String describe(Throwable t) {
         // 先写最深层的根本原因（带调用栈），再写外层
         java.util.ArrayList<Throwable> chain = new java.util.ArrayList<Throwable>();
         for (Throwable x = t; x != null && chain.size() < 10; x = x.getCause()) { chain.add(x); if (x.getCause() == x) break; }
@@ -274,16 +276,20 @@ public class OfflineAsr {
     public void start(String grammarJson) {
         grammar = grammarJson == null || grammarJson.length() < 3 ? null : grammarJson;
         if (!"ready".equals(state) || model == 0) { sink.emit("speech", "{\"type\":\"error\",\"code\":\"loading\"}"); prepare(); return; }
-        if (running) cancel();
-        stopRequested = false; cancelRequested = false; running = true;
-        worker = new Thread(new Runnable() { @Override public void run() { loop(); } }, "vosk-rec");
+        Sess old = cur;
+        if (old != null) { old.cancel = true; old.stop = true; }
+        Thread w = worker;
+        if (w != null && w.isAlive()) { try { w.join(1500); } catch (InterruptedException ignored) {} }
+        final Sess s = new Sess();
+        cur = s; running = true;
+        worker = new Thread(new Runnable() { @Override public void run() { loop(s); } }, "vosk-rec");
         worker.start();
     }
 
-    public void stop() { stopRequested = true; }
-    public void cancel() { cancelRequested = true; stopRequested = true; }
+    public void stop() { Sess s = cur; if (s != null) s.stop = true; }
+    public void cancel() { Sess s = cur; if (s != null) { s.cancel = true; s.stop = true; } }
 
-    private void loop() {
+    private void loop(final Sess ss) {
         AudioRecord rec = null;
         long r = 0, g = 0;
         RandomAccessFile wav = null;
@@ -303,6 +309,7 @@ public class OfflineAsr {
             wav.setLength(0);
             wav.write(new byte[44]);
             byte[] buf = new byte[bufSize];
+            java.io.ByteArrayOutputStream pcm = new java.io.ByteArrayOutputStream(RATE * 2 * 12);
             rec.startRecording();
             sink.emit("speech", "{\"type\":\"ready\"}");
             long t0 = System.currentTimeMillis();
@@ -315,10 +322,12 @@ public class OfflineAsr {
             long minMs = 1500 + 450L * words;        // 至少录这么久才允许自动结束
             long silenceMs = 3000;                     // 说过话之后连续安静 3 秒才自动结束
             int floor = Integer.MAX_VALUE;             // 环境噪声估计（自适应音量门限）
-            while (!stopRequested) {
+            boolean manual = false;
+            while (true) {
+                if (ss.stop) { manual = true; break; }
                 int n = rec.read(buf, 0, buf.length);
                 if (n <= 0) continue;
-                wav.write(buf, 0, n); dataLen += n;
+                wav.write(buf, 0, n); dataLen += n; pcm.write(buf, 0, n);
                 long sum = 0; int cnt = n / 2;
                 for (int i = 0; i + 1 < n; i += 2) { int s = (short) ((buf[i] & 0xff) | (buf[i + 1] << 8)); sum += Math.abs(s); }
                 int level = cnt > 0 ? (int) (sum / cnt) : 0;
@@ -338,15 +347,33 @@ public class OfflineAsr {
                 if (!heard && now - t0 > 12000) break;                               // 一直没开口
                 if (now - t0 > 40000) break;                                         // 最长 40 秒
             }
+            // 点“说完了”时，最后一个音往往还在录音缓冲里：再收 0.35 秒，别把词尾（street 的 -reet）切掉
+            if (manual && !ss.cancel) {
+                long tEnd = System.currentTimeMillis() + 350;
+                while (System.currentTimeMillis() < tEnd) {
+                    int n = rec.read(buf, 0, buf.length); if (n <= 0) break;
+                    wav.write(buf, 0, n); dataLen += n; pcm.write(buf, 0, n);
+                    VoskNative.recAccept(r, buf, n); if (g != 0) VoskNative.recAccept(g, buf, n);
+                }
+            }
             try { rec.stop(); } catch (Exception ignored) {}
             finishWav(wav, dataLen); wav = null;
-            if (cancelRequested) { sink.emit("speech", "{\"type\":\"error\",\"code\":\"cancel\"}"); return; }
+            if (ss.cancel) { sink.emit("speech", "{\"type\":\"error\",\"code\":\"cancel\"}"); return; }
             sink.emit("speech", "{\"type\":\"end\"}");
+            // 末尾补 0.3 秒静音，让识别器把最后一个词说完整
+            byte[] sil = new byte[RATE / 10 * 2 * 3];
+            VoskNative.recAccept(r, sil, sil.length); if (g != 0) VoskNative.recAccept(g, sil, sil.length);
             JSONObject res = new JSONObject(VoskNative.recFinal(r));
             String text = res.optString("text", "").trim();
             if (text.length() == 0 && lastPartial.length() > 0) text = lastPartial;
-            if (text.length() == 0) { sink.emit("speech", "{\"type\":\"error\",\"code\":\"nomatch\"}"); return; }
+            String wtext = null;
+            WhisperEngine we = whisper;
+            if (we != null && we.ready() && pcm.size() > RATE / 5) {
+                try { sink.emit("speech", "{\"type\":\"scoring\"}"); wtext = we.transcribe(pcm.toByteArray(), pcm.size()); } catch (Throwable t) { wtext = null; }
+            }
+            if (text.length() == 0 && (wtext == null || wtext.length() == 0)) { sink.emit("speech", "{\"type\":\"error\",\"code\":\"nomatch\"}"); return; }
             JSONObject out = new JSONObject();
+            if (wtext != null) out.put("wtext", wtext);
             out.put("type", "result");
             out.put("engine", "offline");
             out.put("texts", new org.json.JSONArray().put(text));
@@ -360,7 +387,7 @@ public class OfflineAsr {
             String code = t instanceof IllegalStateException ? "audio" : "offline";
             sink.emit("speech", "{\"type\":\"error\",\"code\":\"" + code + "\",\"detail\":" + JSONObject.quote(describe(t)) + "}");
         } finally {
-            running = false;
+            if (cur == ss) running = false;
             try { if (rec != null) rec.release(); } catch (Exception ignored) {}
             try { if (r != 0) VoskNative.recFree(r); } catch (Throwable ignored) {}
             try { if (g != 0) VoskNative.recFree(g); } catch (Throwable ignored) {}
