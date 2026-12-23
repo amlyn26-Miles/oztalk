@@ -528,3 +528,7 @@ body { letter-spacing: .1px; }
 .sheet::before { content: ""; display: block; width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: -8px auto 14px; }
 .toast { border-radius: 14px; box-shadow: 0 10px 24px -8px rgba(0,0,0,.35); }
 .mic.off { opacity: .35; box-shadow: none; animation: none; }
+
+/* 昆士兰专区：网站卡片按钮 */
+.qld-links { flex-wrap: wrap; gap: 8px; }
+.qld-links a.btn { width: auto; text-decoration: none; }

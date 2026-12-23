@@ -1,11 +1,11 @@
-// 逐一完成全部 112 个分级情景关卡
+// 逐一完成全部分级情景关卡。可分片并行：node run15.js <第几片> <共几片>
 const T = require('./test.js');
 (async () => {
   const browser = await T.chromium.launch();
   const page = await T.newPage(browser, { cfg: { mic: true, offline: 'ready', offMode: 'echo' } });
   const errs = []; page.on('pageerror', e => errs.push(e.message));
   await T.onboard(page);
-  const ids = await page.evaluate(() => LIB.levels.map(l => l.id));
+  const ids = await page.evaluate(() => LIB.levels.map(l => l.id)).then(a => a.filter((x, i) => i % (+process.argv[3] || 1) === (+process.argv[2] || 0)));
   let fails = 0;
   for (const id of ids) {
     try {
