@@ -22,7 +22,7 @@ function ok(n, c, i) { if (!c) fails++; console.log((c ? 'PASS ' : 'FAIL ') + n 
     ok('scenarios page tiers', await page.evaluate(() => document.querySelectorAll('[data-a="startLevel"]').length === 139 && document.querySelectorAll('.tier-btn.t1').length === 57 && document.querySelectorAll('.scene-card').length === 57));
     await page.screenshot({ path: T.SHOTS + 'G_scen_' + tag + '.png' });
     await T.click(page, '[data-a="scCat"][data-v="安全和紧急"]'); await T.sleep(200);
-    ok('category filter', await page.evaluate(() => document.querySelectorAll('.scene-card').length === 4), await page.evaluate(() => document.querySelectorAll('.scene-card').length));
+    ok('category filter', await page.evaluate(() => document.querySelectorAll('.scene-card').length === 6), await page.evaluate(() => document.querySelectorAll('.scene-card').length));
     await page.screenshot({ path: T.SHOTS + 'G_cat_' + tag + '.png' });
     await T.click(page, '[data-a="scCat"][data-v="全部"]'); await T.sleep(200);
     // play every level? two per viewport + spot check
