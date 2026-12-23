@@ -81,7 +81,7 @@ function ok(n, c, i) { if (!c) fails++; console.log((c ? 'PASS ' : 'FAIL ') + n 
     ok('fast in rotation', vt.includes('fast'), vt.join(','));
     // methods page
     await page.evaluate(() => { App.mode = 'main'; App.stack = []; App.go('methods'); }); await T.sleep(200);
-    ok('memory tips page', await page.evaluate(() => document.querySelectorAll('.mem-tip').length === 12 && !!document.querySelector('[data-a="startQuick"]')));
+    ok('memory tips page', await page.evaluate(() => document.querySelectorAll('.mem-tip').length === 22 && !!document.querySelector('[data-a="startQuick"]')));
     await page.screenshot({ path: T.SHOTS + 'G_methods_' + tag + '.png' });
     // reminder
     await page.evaluate(() => { App.mode = 'main'; App.stack = []; App.tab = 'me'; App.render(); });
