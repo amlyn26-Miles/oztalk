@@ -219,7 +219,7 @@ LIB.qld = [
       "Is this group free to join?||这个小组可以免费参加吗？|Hello, is this group free to join?|你好，这个小组可以免费参加吗？|",
       "Can I bring a friend?||我可以带朋友来吗？|I'd like to come next week. Can I bring a friend?|我下周想来，可以带朋友吗？|"
     ]},
-  { id: "q-plan", kind: "chunk", name: "说出你的学习计划", icon: "🎯", sub: "My goal is to… / I'm going to…", lv: "初级", story: "meiplan", tip: "TAFE 的英语课会先让每个人做学习计划。你的讲义里就有：目标 → 现状 → 困难 → 办法。\n用英语说出计划，既练口语，也更容易坚持。\n三个句型：\n① 目标：My goal is to + 动词原形\n② 打算：I'm going to + 动词原形\n③ 遇到困难：If I…, I'll…", drill: [
+  { id: "q-plan", kind: "chunk", name: "说出你的学习计划", icon: "🎯", sub: "My goal is to… / I'm going to…", lv: "初级", story: "meiplan", tip: "TAFE 的英语课会先让每个人做学习计划。TAFE 讲义里就有：目标 → 现状 → 困难 → 办法。\n用英语说出计划，既练口语，也更容易坚持。\n三个句型：\n① 目标：My goal is to + 动词原形\n② 打算：I'm going to + 动词原形\n③ 遇到困难：If I…, I'll…", drill: [
       ["My goal is ___ a job in aged care.", ["to get", "getting to", "get"], 0, "My goal is to + 动词原形。"],
       ["I'm going to ___ ten minutes every day.", ["practise", "practising", "practised"], 0, "going to + 动词原形。"],
       ["If I miss a day, I ___ up on Sunday.", ["'ll catch", "catched", "am caught"], 0, "If + 一般现在时，主句用 will。"],
@@ -399,10 +399,10 @@ LIB.qldMethods = [
   { icon: "🪧", t: "把街上的英文当课本", d: "警示牌、学校通讯、涨租信、车站通知，都是真实又免费的教材。看到不懂的拍下来，回家查，第二天再看一遍。", todo: "读一篇“车站通知”，练从通知里找时间和地点。", go: ["story", "fares"], from: "AMEP 用真实生活材料教学的思路" },
   { icon: "📇", t: "把句子放在要用的地方", d: "五句电话用语贴在电话旁边，买药的句子放在钱包里。在用的地方看到它，比在书桌前背十遍有效。", todo: "挑 5 句“听不懂怎么办”，抄在卡片上带出门。", go: ["wordGroup", "q-help"], from: "本 App 整理的建议" },
   { icon: "🎧", t: "边听边读，再跟着说", d: "TAFE 讲义的课外学习建议里就有这一条：听有声书，同时用眼睛跟着读。图书馆的有声书可以免费借。", todo: "情景里先听整段对话，再逐句跟读。", go: ["page", "dialogues"], from: "TAFE 课堂讲义 Outside class learning tips" },
-  { icon: "✍️", t: "每周写五句，每句用一个新词", d: "同样来自你的讲义：每周写几句话给老师看，每句用一个新词。自己造的句子和自己的生活有关，更容易记住。", todo: "从“我的词库”挑 5 个词，写 5 句关于自己的话。", go: ["tab", "review"], from: "TAFE 课堂讲义 Outside class learning tips" }
+  { icon: "✍️", t: "每周写五句，每句用一个新词", d: "同样来自TAFE 讲义：每周写几句话给老师看，每句用一个新词。自己造的句子和自己的生活有关，更容易记住。", todo: "从“我的词库”挑 5 个词，写 5 句关于自己的话。", go: ["tab", "review"], from: "TAFE 课堂讲义 Outside class learning tips" }
 ];
 
-// 免费学习网站。type: 上课 / 自学 / 图书馆 / 帮助。photo = 用户 TAFE 讲义上出现过
+// 免费学习网站。type: 上课 / 自学 / 图书馆 / 帮助。photo = TAFE 讲义上出现过
 LIB.qldSites = [
   { cat: "免费上课", items: [
     { n: "TAFE Queensland · AMEP", u: "https://tafeqld.edu.au/courses/course-types/tells/amep", d: "政府资助的成人移民英语课，符合条件免费，上课时学龄前孩子可安排免费托管。18 岁以上永居、部分临居和部分公民可以问。", tel: "1300 308 233", who: "新移民", photo: 1 },
@@ -413,8 +413,8 @@ LIB.qldSites = [
   { cat: "在家自学", items: [
     { n: "AMEPOnline", u: "https://immi.homeaffairs.gov.au/settling-in-australia/amep/resources", d: "内政部的免费英语学习网站和手机 App，分五个级别，还有入籍主题课，关键词有多种语言翻译。", who: "所有水平", photo: 1 },
     { n: "SBS Learn English", u: "https://www.sbs.com.au/learnenglish", d: "澳洲公共广播的免费播客和视频，标明难易程度，多数带文字稿，有中文节目。", who: "练听力" },
-    { n: "British Council LearnEnglish", u: "https://learnenglish.britishcouncil.org/", d: "你讲义里“偶遇老朋友”“什么在激励我们”两篇听力就来自这里。按 A1 到 C1 分级，注意是英式口音。", who: "所有水平", photo: 1 },
-    { n: "Games4esl", u: "https://games4esl.com/", d: "你讲义里的向日葵短文、过去式和物主代词练习来自这里，可免费用于个人和课堂学习。", who: "语法练习", photo: 1 },
+    { n: "British Council LearnEnglish", u: "https://learnenglish.britishcouncil.org/", d: "TAFE 讲义里“偶遇老朋友”“什么在激励我们”两篇听力就来自这里。按 A1 到 C1 分级，注意是英式口音。", who: "所有水平", photo: 1 },
+    { n: "Games4esl", u: "https://games4esl.com/", d: "TAFE 讲义里的向日葵短文、过去式和物主代词练习来自这里，可免费用于个人和课堂学习。", who: "语法练习", photo: 1 },
     { n: "入籍考试官方练习题", u: "https://immi.homeaffairs.gov.au/citizenship/test-and-interview/prepare-for-test/practice-test-new", d: "内政部的免费练习题，配合免费手册 Our Common Bond 使用。", who: "准备入籍" }
   ]},
   { cat: "图书馆", items: [
@@ -427,7 +427,7 @@ LIB.qldSites = [
   ]},
   { cat: "生活办事（也是真实的阅读材料）", items: [
     { n: "TIS National 电话口译", u: "https://www.tisnational.gov.au/", d: "24 小时接听的口译服务。", tel: "131 450", who: "所有人" },
-    { n: "昆州警察 QPS", u: "https://www.police.qld.gov.au/", d: "你讲义里“怎么描述人和车”的传单来自这里。非紧急报警用 Policelink。", tel: "131 444", who: "所有人", photo: 1 },
+    { n: "昆州警察 QPS", u: "https://www.police.qld.gov.au/", d: "TAFE 讲义里“怎么描述人和车”的传单来自这里。非紧急报警用 Policelink。", tel: "131 444", who: "所有人", photo: 1 },
     { n: "13 HEALTH 护士热线", u: "https://www.qld.gov.au/health/contacts/emergencies/13-health-health-advice-over-the-phone", d: "注册护士 24 小时接听，告诉你该去哪里看病。", tel: "13 43 25 84", who: "所有人" },
     { n: "Get Ready Queensland", u: "https://www.getready.qld.gov.au/resources", d: "风暴、洪水、气旋准备手册，用词实用，适合练阅读。", who: "所有人" },
     { n: "RTA 租房", u: "https://www.rta.qld.gov.au/", d: "昆州租房规则、表格和免费口译。", tel: "1300 366 311", who: "租客" },
