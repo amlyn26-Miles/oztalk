@@ -15,8 +15,9 @@ if command -v clang >/dev/null; then JI=$(dirname $(dirname $(readlink -f $(whic
   clang --target=aarch64-linux-android26 -shared -nostdlib -fPIC -O2 -fno-stack-protector -ffreestanding -Ijni/fakeinc -Ijni -I$JI -I$JI/linux -o native/arm64-v8a/libsherpajni.so jni/sherpa_jni.c -Lnative/arm64-v8a -lsherpa-onnx-c-api -fuse-ld=lld -Wl,-soname,libsherpajni.so -Wl,-z,max-page-size=16384 -Wl,-z,noexecstack; fi
 rm -rf $B/gen $B/classes $B/apk; mkdir -p $B/gen $B/classes $B/apk
 aapt package -f -m -J $B/gen -M AndroidManifest.xml -S res -I $J --min-sdk-version 26 --target-sdk-version 34 2>&1 | grep -v "^$" || true
-javac -nowarn -Xlint:-options -source 8 -target 8 -encoding UTF-8 -bootclasspath $J -d $B/classes $(find src $B/gen -name '*.java') 2>&1 | grep -v "Picked up" || true
-test -f $B/classes/com/oztalk/app/MainActivity.class
+# 编译失败必须让打包停下：以前 "|| true" 吞掉了错误，打出了缺类的安装包（v2.2.2/2.2.3 一打开就闪退）
+if ! javac -nowarn -Xlint:-options -source 8 -target 8 -encoding UTF-8 -bootclasspath $J -d $B/classes $(find src $B/gen -name '*.java') > $B/javac.log 2>&1; then grep -v "Picked up" $B/javac.log; echo "JAVAC FAILED"; exit 1; fi
+for c in MainActivity OfflineAsr OfflineAsr\$Sess VoskNative SherpaNative WhisperEngine Reminder R; do test -f "$B/classes/com/oztalk/app/$c.class" || { echo "MISSING CLASS $c"; exit 1; }; done
 dalvik-exchange --dex --min-sdk-version=26 --output=$B/apk/classes.dex $B/classes 2>&1 | grep -v "Picked up" || true
 # 默认打精简版（评分模型在 App 内下载）；FULL=1 ./build.sh 打包含模型的完整版
 ASSETS=assets

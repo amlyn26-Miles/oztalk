@@ -26,7 +26,19 @@ public class WhisperEngine {
     private long rec = 0;
     private static boolean libsOk = false;
 
-    public WhisperEngine(Context ctx, OfflineAsr.Sink sink) { this.ctx = ctx; this.sink = sink; }
+    /** 闪退保护：进入原生代码（加载模型、识别）前记下阶段，正常返回后清掉。
+     *  如果 App 在原生代码里崩了，下次启动会看到残留的阶段，就自动停用高级引擎，保证 App 能正常打开。 */
+    private final String crashedIn;
+    private android.content.SharedPreferences guard() { return ctx.getSharedPreferences("whguard", Context.MODE_PRIVATE); }
+    private void mark(String phase) { try { guard().edit().putString("phase", phase).commit(); } catch (Throwable ignored) {} }
+
+    public WhisperEngine(Context ctx, OfflineAsr.Sink sink) {
+        this.ctx = ctx; this.sink = sink;
+        String p = "";
+        try { p = guard().getString("phase", ""); if (p.length() > 0) guard().edit().putString("phase", "").putInt("crashes", guard().getInt("crashes", 0) + 1).commit(); } catch (Throwable ignored) {}
+        crashedIn = p;
+    }
+    public String crashedIn() { return crashedIn; }
 
     private File dir() { return new File(ctx.getFilesDir(), "whisper"); }
     private boolean installed() {
@@ -58,9 +70,16 @@ public class WhisperEngine {
     /** 已下载就加载；没下载就标记 missing，等用户点“下载”。 */
     public String state() { return state; }
 
-    public synchronized void prepare() {
+    public synchronized void prepare() { prepare(false); }
+    /** force=true：用户在页面上点了“重试”，即使上次闪退过也再试一次。 */
+    public synchronized void prepare(boolean force) {
         if ("ready".equals(state) || "loading".equals(state) || "downloading".equals(state)) return;
         if (!installed()) { state = "missing"; return; }
+        if (!force && crashedIn.length() > 0) {
+            state = "error";
+            error = "上次" + ("decode".equals(crashedIn) ? "用高级引擎评分" : "启动高级引擎") + "时 App 闪退了，已自动停用，现在只用基础引擎打分。可以点“重试”再试一次。";
+            return;
+        }
         state = "loading"; error = "";
         new Thread(null, new Runnable() { @Override public void run() { load(); } }, "whisper-load", 32L << 20).start();
     }
@@ -70,13 +89,16 @@ public class WhisperEngine {
             loadLibs(ctx);
             File d = dir();
             int threads = Math.max(2, Math.min(4, Runtime.getRuntime().availableProcessors() / 2));
+            mark("load");
             long r = SherpaNative.whisperNew(new File(d, FILES[1]).getAbsolutePath(), new File(d, FILES[2]).getAbsolutePath(), new File(d, FILES[0]).getAbsolutePath(), threads);
             if (r == 0) throw new java.io.IOException("whisper create failed");
             // 预热一次（第一次推理较慢）
             SherpaNative.decode(r, new float[16000], 16000);
+            mark("");
             rec = r; state = "ready";
             emit("ready", null);
         } catch (Throwable t) {
+            mark("");
             state = "error"; error = OfflineAsr.describe(t);
             emit("error", "\"code\":" + JSONObject.quote(error));
         }
@@ -145,11 +167,11 @@ public class WhisperEngine {
     /** 识别整段录音（16kHz 单声道 16 位 PCM）。去掉 Whisper 在杂音上编出来的 [..]、(..)。 */
     public String transcribe(byte[] pcm, int len) {
         if (!ready()) return null;
-        int n = len / 2;
+        int n = Math.min(len / 2, 16000 * 28); // Whisper 一次最多 30 秒，超出的部分不送进去
         float[] f = new float[n + 4800];
         for (int i = 0; i < n; i++) f[i] = (short) ((pcm[2 * i] & 0xff) | (pcm[2 * i + 1] << 8)) / 32768f;
         String t;
-        synchronized (this) { t = SherpaNative.decode(rec, f, f.length); }
+        synchronized (this) { mark("decode"); try { t = SherpaNative.decode(rec, f, f.length); } finally { mark(""); } }
         if (t == null) return null;
         return t.replaceAll("\\[[^\\]]*\\]|\\([^)]*\\)|\\*[^*]*\\*", " ").replaceAll("\\s+", " ").trim();
     }

@@ -474,6 +474,8 @@ ASR.askDownload = function () {
     '<button class="btn" style="width:100%" data-a="dlMetered">现在用流量下载</button><button class="btn ghost" style="width:100%;margin-top:8px" data-a="dlLater">等连上 Wi‑Fi 自动下载</button>');
 };
 ASR.whDownload = function () { if (G.hasNative) G.native("whisperDownload"); var b = U.$("#whBtn"); if (b) b.classList.add("hidden"); var f = U.$("#whFill"); if (f) f.parentNode.classList.remove("hidden"); var t = U.$("#whTxt"); if (t) t.textContent = "开始下载…"; };
+// 上次如果闪退了，把系统给的原因记进出错记录（“我的”页可以看到）
+setTimeout(function () { try { if (G.hasNative && G.S && G.NativeBridge && G.NativeBridge.lastExit) { var m = G.native("lastExit"); if (m) ASR.log("exit", m); } } catch (e) {} }, 1500);
 G.onNative("whisper", function (d) {
   var f = U.$("#whFill"), t = U.$("#whTxt");
   if (d.type === "progress") { if (f) { f.style.width = d.p + "%"; f.parentNode.classList.remove("hidden"); } if (t) t.textContent = d.p >= 100 ? "下载完成，正在启动…" : "下载中… " + d.p + "%"; }

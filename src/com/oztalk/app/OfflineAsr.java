@@ -284,7 +284,7 @@ public class OfflineAsr {
         if (w != null && w.isAlive()) { try { w.join(1500); } catch (InterruptedException ignored) {} }
         final Sess s = new Sess();
         cur = s; running = true;
-        worker = new Thread(new Runnable() { @Override public void run() { loop(s); } }, "vosk-rec");
+        worker = new Thread(null, new Runnable() { @Override public void run() { loop(s); } }, "vosk-rec", 32L << 20);
         worker.start();
     }
 
@@ -376,10 +376,10 @@ public class OfflineAsr {
             else if (!we.ready()) wnote = "state:" + we.state();
             else if (pcm.size() <= RATE / 5) wnote = "short:" + pcm.size();
             else {
-                long t0 = System.currentTimeMillis();
+                long wt0 = System.currentTimeMillis();
                 try { sink.emit("speech", "{\"type\":\"scoring\"}"); wtext = we.transcribe(pcm.toByteArray(), pcm.size()); wnote = wtext == null ? "null" : wtext.length() == 0 ? "empty" : "ok"; }
                 catch (Throwable t) { wtext = null; wnote = "err:" + describe(t); }
-                wms = System.currentTimeMillis() - t0;
+                wms = System.currentTimeMillis() - wt0;
             }
             if (text.length() == 0 && (wtext == null || wtext.length() == 0)) { sink.emit("speech", "{\"type\":\"error\",\"code\":\"nomatch\"}"); return; }
             JSONObject out = new JSONObject();

@@ -106,7 +106,20 @@ public class MainActivity extends Activity {
         offline.prepare();
         whisper = new WhisperEngine(this, new OfflineAsr.Sink() { @Override public void emit(String t, String j) { MainActivity.this.emit(t, j); } });
         offline.whisper = whisper;
-        whisper.prepare();
+        // 高级引擎晚几秒再加载：先让基础引擎和页面起来，不和它们同时抢资源
+        ui.postDelayed(new Runnable() { int tries = 0; @Override public void run() {
+            if (offline != null && "loading".equals(offline.state()) && tries++ < 20) { ui.postDelayed(this, 1000); return; }
+            if (whisper != null) whisper.prepare();
+        } }, 4000);
+        recordLastExit();
+        // Java 层没接住的异常：先记下来（下次打开显示在出错记录里），再交给系统
+        final Thread.UncaughtExceptionHandler prev = Thread.getDefaultUncaughtExceptionHandler();
+        Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+            @Override public void uncaughtException(Thread t, Throwable e) {
+                try { getSharedPreferences("exit", MODE_PRIVATE).edit().putString("java", t.getName() + ": " + OfflineAsr.describe(e)).commit(); } catch (Throwable ignored) {}
+                if (prev != null) prev.uncaughtException(t, e);
+            }
+        });
         web.loadUrl("file:///android_asset/www/index.html");
         watchNetwork();
         ui.postDelayed(new Runnable() { @Override public void run() { autoFetch(); } }, 2500);
@@ -440,6 +453,26 @@ public class MainActivity extends Activity {
         try { Network n = cm().getActiveNetwork(); NetworkCapabilities c = n == null ? null : cm().getNetworkCapabilities(n);
             return c != null && c.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) && c.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED); } catch (Throwable t) { return false; }
     }
+    /** 系统记录的上次退出原因（闪退、无响应等），存下来给页面显示在“出错记录”里。 */
+    private void recordLastExit() {
+        if (Build.VERSION.SDK_INT < 30) return;
+        try {
+            android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
+            java.util.List<android.app.ApplicationExitInfo> l = am.getHistoricalProcessExitReasons(getPackageName(), 0, 1);
+            if (l == null || l.isEmpty()) return;
+            android.app.ApplicationExitInfo x = l.get(0);
+            android.content.SharedPreferences sp = getSharedPreferences("exit", MODE_PRIVATE);
+            if (x.getTimestamp() <= sp.getLong("seen", 0)) return;
+            int r = x.getReason();
+            String msg = "";
+            if (r == android.app.ApplicationExitInfo.REASON_CRASH || r == android.app.ApplicationExitInfo.REASON_CRASH_NATIVE || r == android.app.ApplicationExitInfo.REASON_ANR || r == android.app.ApplicationExitInfo.REASON_LOW_MEMORY || r == android.app.ApplicationExitInfo.REASON_INITIALIZATION_FAILURE) {
+                String w = whisper != null ? whisper.crashedIn() : "";
+                msg = "上次退出：" + (r == 4 ? "原生代码闪退" : r == 2 ? "Java 闪退" : r == 6 ? "无响应" : r == 3 ? "内存不足" : "原因 " + r) + (w.length() > 0 ? "（当时在高级引擎 " + w + "）" : "") + " · " + String.valueOf(x.getDescription()) + " · pss " + (x.getPss() / 1024) + "MB";
+            }
+            sp.edit().putLong("seen", x.getTimestamp()).putString("msg", msg).apply();
+        } catch (Throwable ignored) {}
+    }
+
     private boolean meteredOk() { return getSharedPreferences("dl", MODE_PRIVATE).getBoolean("metered", false); }
     private static boolean needs(String s) { return "missing".equals(s) || "dlerror".equals(s); }
     private void autoFetch() {
@@ -527,7 +560,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String offlineDiag() { return offline == null ? "{}" : offline.diag(); }
         @JavascriptInterface public String whisperInfo() { return whisper == null ? "{\"state\":\"idle\"}" : whisper.info(); }
         @JavascriptInterface public void whisperDownload() { if (whisper != null) whisper.download(); }
-        @JavascriptInterface public void whisperPrepare() { if (whisper != null) whisper.prepare(); }
+        @JavascriptInterface public void whisperPrepare() { if (whisper != null) whisper.prepare(true); }
+        @JavascriptInterface public String lastExit() { android.content.SharedPreferences sp = getSharedPreferences("exit", MODE_PRIVATE); String s = sp.getString("msg", ""), j = sp.getString("java", ""); sp.edit().putString("msg", "").putString("java", "").apply(); return s + (j.length() > 0 ? (s.length() > 0 ? " | " : "") + "Java: " + j : ""); }
         @JavascriptInterface public String netInfo() { return "{\"online\":" + online() + ",\"wifi\":" + unmetered() + ",\"metered\":" + meteredOk() + "}"; }
         @JavascriptInterface public void allowMetered() { getSharedPreferences("dl", MODE_PRIVATE).edit().putBoolean("metered", true).apply(); ui.post(new Runnable() { @Override public void run() { autoFetch(); } }); }
         @JavascriptInterface public void offlinePrepare() { if (offline != null) offline.prepare(); }
