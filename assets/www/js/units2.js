@@ -419,7 +419,7 @@ UNITS.push(
     { en: "resume", ipa: "ˈrezjəmeɪ", zh: "简历", ex: "I've attached my resume.", exZh: "我附上了简历。", tip: "也叫 CV。澳洲简历不放照片、年龄、婚姻状况。" },
     { en: "cover letter", ipa: "ˈkʌvə ˌletə", zh: "求职信", ex: "Write a short cover letter.", exZh: "写一封简短的求职信。", tip: "cover(封面)+letter：放在简历前面的信。" },
     { en: "role", ipa: "rəʊl", zh: "职位；角色", ex: "I'm applying for the sales role.", exZh: "我申请销售职位。", tip: "招聘广告里 role = job。" },
-    { en: "experience", ipa: "ɪkˈspɪəriəns", zh: "经验", ex: "Do you have any local experience?", exZh: "你有本地经验吗？", tip: "local experience 很重要，可以从志愿者做起。" },
+    { en: "experience", ipa: "ɪkˈspɪəriəns", zh: "经验", ex: "Do you have any local experience?", exZh: "你有本地经验吗？", tip: "ex(出去)+peri(尝试) → 出去试过才有的东西 → 经验。找工作常被问 local experience（本地经验），可以从志愿者做起。" },
     { en: "reference", ipa: "ˈrefərəns", zh: "推荐人", ex: "Can you provide two references?", exZh: "能提供两位推荐人吗？", tip: "通常是前上司，雇主会打电话核实。" },
     { en: "shortlist", ipa: "ˈʃɔːtlɪst", zh: "入围名单", ex: "You've been shortlisted for an interview.", exZh: "你入围面试了。", tip: "short(短)+list(名单)。" },
     { en: "probation", ipa: "prəˈbeɪʃən", zh: "试用期", ex: "There's a three-month probation period.", exZh: "试用期三个月。", tip: "probe(试探) → probation。" },

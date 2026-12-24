@@ -534,3 +534,10 @@ body { letter-spacing: .1px; }
 .qld-links a.btn { width: auto; text-decoration: none; }
 .sc-tag.plain { background: #64748B; }
 .list-item > .grow { min-width: 0; overflow-wrap: anywhere; }
+/* v2.2.3 学习页：继续学习卡 + 收起的每日一句 */
+.node-wrap.has-tip { margin-top: 40px; }
+.cont-card { border: 2px solid var(--pri); }
+.cont-ic { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; flex: none; }
+.cont-t { display: block; font-size: 17px; margin-top: 2px; }
+.ds-more { margin-top: 8px; }
+.ds-more > summary { color: var(--gold-d); font-weight: 700; cursor: pointer; padding: 4px 0; }

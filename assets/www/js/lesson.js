@@ -246,7 +246,7 @@ T.intro = {
     if (it.parts) h += '<div class="box root-box"><div class="lbl">' + I("bulb") + '词根拆解</div>' + esc(it.parts) + '</div>';
     if (it.ex) h += '<div class="box"><div class="lbl">例句</div><div class="ex-line">' + miniSay(it.ex) + '<div><div class="en">' + esc(it.ex) + '</div>' + (it.exZh ? '<div class="small muted">' + esc(it.exZh) + '</div>' : '') + '</div></div></div>';
     if (it.note) h += '<div class="box note"><div class="lbl">' + I("info") + '用法</div>' + esc(it.note) + '</div>';
-    if (it.tip && !it.parts) h += '<div class="box tip"><div class="lbl">' + I("bulb") + '记忆技巧</div>' + esc(it.tip) + '</div>';
+    if (it.tip && !it.parts) h += '<div class="box tip"><div class="lbl">' + I("bulb") + G.tipLabel(it.tip) + '</div>' + esc(it.tip) + '</div>';
     return h + '</div>';
   },
   mount: function (ex) { autoSay(ex.item.en); }

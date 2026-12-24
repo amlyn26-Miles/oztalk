@@ -1,7 +1,7 @@
 /* OzTalk pages & app shell */
 (function () {
 "use strict";
-var G = window, esc = U.esc, I = U.icon;
+var G = window, esc = U.esc, I = U.icon, tipLabel = function (t) { return G.tipLabel(t); };
 
 var App = G.App = { tab: "learn", stack: [], mode: "main", seg: {} };
 var EMOJI = { wave: "👋", cart: "🛒", coffee: "☕", health: "🩺", phone: "📞", school: "🏫", bus: "🚌", home: "🏠", work: "💼", bbq: "🍖", food: "🥑", money: "💳", sun: "☀️",
@@ -170,9 +170,19 @@ App.kwList = function (text) {
   while ((m = KW.re.exec(text || ""))) { var id = KW.map[m[1].toLowerCase()]; if (id && ids.indexOf(id) < 0 && Items.get(id) && Items.get(id).tip) ids.push(id); }
   return ids;
 };
-function dsBody(ds) {
-  return '<div class="row"><span class="chip gold">每日一句</span><div class="grow"></div>' + Lesson.miniSay(ds.en) + '</div><div class="en">' + App.kw(ds.en) + '</div><div class="small muted">' + esc(ds.zh) + '</div>' +
-    (ds.note ? '<div class="small faint" style="margin-top:4px">' + esc(ds.note) + '</div>' : '') + dsWords(ds.en);
+function dsBody(ds, compact) {
+  var head = '<div class="row"><span class="chip gold">每日一句</span><div class="grow"></div>' + Lesson.miniSay(ds.en) + '</div><div class="en">' + App.kw(ds.en) + '</div><div class="small muted">' + esc(ds.zh) + '</div>';
+  var more = (ds.note ? '<div class="small faint" style="margin-top:4px">' + esc(ds.note) + '</div>' : '') + dsWords(ds.en);
+  if (!compact) return head + more;
+  // 学习页上默认收起：只占两三行，“继续学习”和每日一句一屏都能看到；点开再看重点词、音标和记忆技巧
+  var n = App.kwList(ds.en).length;
+  return head + (more ? '<details class="ds-more"><summary class="small">' + (n ? '重点词 ' + n + ' 个：音标、中文和记法' : '用法说明') + '</summary>' + more + '</details>' : '');
+}
+function contCard() {
+  var c = Prog.current(); if (c.u >= UNITS.length) return "";
+  var u = UNITS[c.u], p = Prog.unit(u.id), n = p.done.filter(Boolean).length, names = Lesson.build.dayNames;
+  return '<div class="card cont-card"><div class="row" style="gap:12px"><span class="cont-ic" style="background:' + u.color + '">' + App.unitEmoji(u) + '</span><div class="grow"><div class="small muted">继续学习 · 第 ' + u.n + ' 单元 · ' + n + '/5</div><b class="cont-t">' + esc(u.title) + ' · ' + esc(names[c.d]) + '</b></div></div>' +
+    '<div class="row" style="gap:8px;margin-top:10px"><button class="btn grow" data-a="node" data-u="' + c.u + '" data-d="' + c.d + '">' + I("play") + '继续：' + esc(names[c.d]) + '</button><button class="btn ghost sm" data-a="toCur">在路线上看</button></div></div>';
 }
 App.dailyBody = function () { return dsBody(daily()); };
 function dsWords(text) {
@@ -180,7 +190,7 @@ function dsWords(text) {
     var it = Items.get(id);
     return '<div class="ds-word"><div class="row" style="gap:8px">' + Lesson.miniSay(it.en) + '<b class="en">' + esc(it.en) + '</b><span class="kw-ipa small">/' + esc(it.ipa) + '/</span><div class="grow"></div>' +
       (S.cards[id] ? '<span class="chip">已加入复习</span>' : '<button class="chip-btn" data-a="addCardKeep" data-id="' + esc(id) + '">+ 复习</button>') + '</div>' +
-      '<div class="ds-zh">' + esc(it.zh) + '</div><div class="ds-tip"><span class="lbl">记忆方法</span>' + esc(it.tip) + '</div></div>';
+      '<div class="ds-zh">' + esc(it.zh) + '</div><div class="ds-tip"><span class="lbl">' + tipLabel(it.tip) + '</span>' + esc(it.tip) + '</div></div>';
   }).join("");
 }
 function ptCard() {
@@ -212,7 +222,7 @@ App.itemInfo = function (id) {
     '<div style="font-size:18px;font-weight:700;margin-bottom:8px">' + esc(it.zh) + '</div>' +
     (it.ex ? '<div class="box"><div class="lbl">例句</div><div class="ex-line">' + Lesson.miniSay(it.ex) + '<div><div class="en">' + App.kw(it.ex, id) + '</div><div class="small muted">' + esc(it.exZh || "") + '</div></div></div></div>' : '') +
     (it.note ? '<div class="box note"><div class="lbl">用法</div>' + esc(it.note) + '</div>' : '') +
-    (it.tip ? '<div class="box tip"><div class="lbl">记忆技巧</div>' + esc(it.tip) + '</div>' : '') +
+    (it.tip ? '<div class="box tip"><div class="lbl">' + tipLabel(it.tip) + '</div>' + esc(it.tip) + '</div>' : '') +
     '<div class="small faint" style="margin:12px 0">' + esc(Items.kindName[it.kind]) + ' · ' + esc(it.src) + (c ? ' · 下次复习：' + dueText(c) : ' · 还没学') + '</div>' +
     (c ? '' : '<button class="btn" data-a="addCard" data-id="' + esc(id) + '">加入复习计划</button>') +
     '<button class="btn ghost" data-a="sheetClose">关闭</button>');
@@ -225,7 +235,7 @@ App.kwInfo = function (id) {
     '<div class="kw-ipa">/' + esc(it.ipa || "") + '/ <span class="chip">澳式</span></div></div></div>' +
     '<div class="kw-zh">' + esc(it.zh) + '</div>' +
     (it.ex ? '<div class="box"><div class="lbl">例句</div><div class="ex-line">' + Lesson.miniSay(it.ex) + '<div><div class="en">' + esc(it.ex) + '</div><div class="small muted">' + esc(it.exZh || "") + '</div></div></div></div>' : '') +
-    (it.tip ? '<div class="box tip"><div class="lbl">记忆技巧</div>' + esc(it.tip) + '</div>' : '') +
+    (it.tip ? '<div class="box tip"><div class="lbl">' + tipLabel(it.tip) + '</div>' + esc(it.tip) + '</div>' : '') +
     '<div class="small faint" style="margin:10px 0">' + esc(it.src) + (c ? ' · 已在复习计划，下次：' + dueText(c) : '') + '</div>' +
     (c ? '' : '<button class="btn" data-a="addCard" data-id="' + esc(id) + '">加入复习计划</button>') +
     '<button class="btn ghost" data-a="sheetClose">关闭</button></div>');
@@ -312,7 +322,8 @@ Pages.learn = function () {
     '<div class="ht-goal">' + ring(tx, S.goal, "#FFD25E") + '<div class="grow"><div class="ht-gt">今日目标 ' + tx + ' / ' + S.goal + ' XP</div><div class="ht-gs">' +
     (tx >= S.goal ? "今天的目标完成啦！继续保持 🔥" : (st ? "已连续学习 " + st + " 天，别断了！" : "学一课就能开始连续打卡")) + '</div></div>' +
     (due ? '<button class="btn sm gold" data-a="startReview">复习 ' + due + '</button>' : '') + '</div></div><div class="wrap">';
-  h += '<div class="card dsent">' + dsBody(ds) + '</div>';
+  h += contCard();
+  h += '<div class="card dsent">' + dsBody(ds, true) + '</div>';
   h += Checkin.card();
   h += quickCard();
   h += ptCard();
@@ -327,7 +338,7 @@ Pages.learn = function () {
       var done = p.done[d], isCur = c.u === ui && c.d === d, unl = Prog.isUnlocked(ui, d);
       var cls = done ? "done" : (isCur ? "cur" : (unl ? "cur" : "locked"));
       var off = [0, -60, -80, -60, 0][d] * (ui % 2 ? -1 : 1);
-      h += '<div class="node-wrap" style="transform:translateX(' + off + 'px)">' + (isCur ? '<div class="start-tip">开始</div>' : '') +
+      h += '<div class="node-wrap' + (isCur ? ' has-tip' : '') + '" style="transform:translateX(' + off + 'px)">' + (isCur ? '<div class="start-tip">开始</div>' : '') +
         '<button class="node ' + cls + '" data-a="node" data-u="' + ui + '" data-d="' + d + '" aria-label="' + Lesson.build.dayNames[d] + '">' +
         (done ? I("check") : (unl ? I(Lesson.build.dayIcons[d]) : I("lock"))) + '</button>' +
         '<div class="node-label ' + (isCur ? "cur" : "") + '">' + Lesson.build.dayNames[d] + '</div></div>';
@@ -754,6 +765,7 @@ var ACT = App.actions = {
   clearAsrLog: function () { S.asrLog = []; Store.save(); App.render(); },
   dlLater: function () { S.dlAsk = Date.now(); Store.save(); App.closeSheet(); App.toast("好的，连上 Wi‑Fi 会自动下载"); },
   dlModel: function () { G.native("offlineDownload"); var b = U.$("#dlBtn"); if (b) b.classList.add("hidden"); var t = U.$("#dlTxt"); if (t) t.textContent = "正在连接下载源…"; },
+  toCur: function () { var t = U.$(".start-tip"); if (t) t.parentNode.scrollIntoView({ block: "center" }); },
   showDaily: function () { App.sheet('<div class="dsent ds-sheet">' + App.dailyBody() + '</div><button class="btn ghost" data-a="sheetClose" style="margin-top:12px">关闭</button>'); },
   addCardKeep: function (el) { Items.learn([el.dataset.id]); App.toast("已加入复习计划"); var y = U.$("#view").scrollTop; App.render(); U.$("#view").scrollTop = y;
     var ds = U.$("#overlay .ds-sheet"); if (ds) ds.innerHTML = App.dailyBody(); },
