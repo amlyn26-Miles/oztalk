@@ -111,6 +111,19 @@
       "very sure|dead set|ˌded ˈset|千真万确|Dead set, that's the best pie I've ever had.|说真的，这是我吃过最好吃的派。|也可作疑问：Dead set? 真的假的？",
       "very easy|easy as|ˈiːzi æz|小菜一碟|Setting it up is easy as.|装起来简单得很。|澳洲口语，和 sweet as 同一种句式。",
       "very crowded|chockers|ˈtʃɒkəz|挤满了|The beach was chockers on Australia Day.|国庆日海滩人山人海。|来自 chock-a-block。"
+    ]},
+    { id: "talk", name: "日常表达换个说法", icon: "🗣️", sub: "左边没错，右边更贴切", soft: true, items: [
+      "I forgot about it.|It slipped my mind.|ɪt ˌslɪpt maɪ ˈmaɪnd|我一时忘了|Sorry, your birthday completely slipped my mind.|对不起，我把你的生日忘得一干二净。|I forgot 也完全正确。slipped my mind 听起来是“不小心忘了”，道歉时更委婉。",
+      "I don't remember.|It's completely slipped my mind.|ɪts kəmˌpliːtli ˌslɪpt maɪ ˈmaɪnd|我完全想不起来了|Her name has completely slipped my mind.|她叫什么我完全想不起来了。|I don't remember 是“不记得”（可能从来没记住）；slipped my mind 是“本来知道，一时忘了”。",
+      "I don't know.|I have no idea.|aɪ ˌhæv nəʊ aɪˈdɪə|我完全不知道|“When's the next bus?” “I have no idea, sorry.”|“下一班车几点？”“我真不知道，抱歉。”|语气比 I don't know 更强，意思是“一点头绪都没有”。对客户、上司说 I'm not sure 更礼貌。",
+      "Don't worry.|No need to worry.|ˌnəʊ niːd tə ˈwʌri|不用担心|No need to worry, the tickets are refundable.|不用担心，票可以退。|两句都常用。No need to worry 听起来更客气、更安抚人；澳洲人最常说的是 No worries。",
+      "Be careful.|Watch your step.|ˌwɒtʃ jə ˈstep|小心脚下|Watch your step, the floor's wet.|小心脚下，地是湿的。|Watch your step 主要指走路小心（台阶、湿地）。泛泛提醒“小心点”还是用 Be careful 或 Take care。",
+      "That's not my problem.|That's not my responsibility.|ˌðæts nɒt maɪ rɪˌspɒnsəˈbɪləti|这不归我负责|Repairs aren't my responsibility. The landlord handles them.|维修不归我管，是房东负责。|That's not my problem 听起来冷淡甚至不耐烦；not my responsibility 是讲清分工，工作和租房场合更得体。",
+      "That's not important.|That's beside the point.|ˌðæts bɪˌsaɪd ðə ˈpɔɪnt|这跟正题无关|Whether it was Tuesday or Wednesday is beside the point.|是周二还是周三不是重点。|意思不完全一样：beside the point 是“跑题了、和要讨论的事无关”，not important 只是“不重要”。",
+      "That's very difficult.|It's quite a challenge.|ɪts ˌkwaɪt ə ˈtʃælɪndʒ|这挺有挑战的|Learning English at sixty is quite a challenge, but I'm enjoying it.|六十岁学英语挺有挑战的，不过我学得很开心。|very difficult 没错。quite a challenge 更积极，带着“难但愿意做”的意思。",
+      "Tell me.|Let me know.|ˌlet mi ˈnəʊ|告诉我一声|Let me know if you need a lift.|需要搭车的话跟我说一声。|Tell me 听起来像命令，Let me know 是“有消息告诉我”，更客气，发消息、写邮件常用。",
+      "Look at this.|Take a look at this.|ˌteɪk ə ˈlʊk ət ðɪs|你看一下这个|Can you take a look at this letter for me?|你能帮我看一下这封信吗？|两句都对。Take a look 语气更轻松，也常用来请人帮忙看看、检查一下。澳洲人也说 Have a look。",
+      "Listen to me.|Hear me out.|ˌhɪə mi ˈaʊt|听我把话说完|I know you're busy, but hear me out.|我知道你忙，但请听我说完。|Listen to me 有点强硬；Hear me out 是请对方别打断、先听完，讨论或有分歧时用。"
     ]}
   ];
 
@@ -141,14 +154,18 @@
       "a 朝向 + spect 看 → 看的角度|aspect|ˈæspekt|方面|Cost is an important aspect of the plan.|成本是计划的重要方面。",
       "spect 看 + ator 人 → 看的人|spectator|spekˈteɪtə|观众|Thousands of spectators watched the footy final.|数千名观众观看了橄榄球决赛。"
     ]},
-    { root: "port", mean: "拿、运", from: "拉丁语 portare（携带）", items: [
+    { root: "port", mean: "拿、运（另有一个同形的 port 是“港口”）", from: "拉丁语 portare（携带）；airport、seaport、passport 里的 port 来自另一个词 portus（港口）", items: [
       "trans 转移 + port 运 → 从一处运到另一处|transport|ˈtrænspɔːt|交通，运输|Public transport in Melbourne is pretty good.|墨尔本的公共交通挺好的。",
       "im 进 + port 运 → 运进来|import|ɪmˈpɔːt|进口|Australia imports most of its cars.|澳洲的汽车大多是进口的。",
       "ex 出 + port 运 → 运出去|export|ɪkˈspɔːt|出口|Wine is a major export for South Australia.|葡萄酒是南澳的主要出口产品。",
       "sup 下面 + port 运 → 在下面托着|support|səˈpɔːt|支持|Thanks for all your support.|谢谢你一直以来的支持。",
       "re 回 + port 运 → 把消息带回来|report|rɪˈpɔːt|报告，举报|Please report any damage to reception.|任何损坏请向前台报告。",
       "port 拿 + able 能 → 能拿着走的|portable|ˈpɔːtəbəl|便携的|Bring a portable charger on the trip.|旅行带个充电宝。",
-      "pass 通过 + port 港口 → 过关的凭证|passport|ˈpɑːspɔːt|护照|Don't forget your passport!|别忘了带护照！"
+      "pass 通过 + port 港口 → 过关的凭证|passport|ˈpɑːspɔːt|护照|Don't forget your passport!|别忘了带护照！",
+      "de 离开 + port 运 → 把人运走、送出境|deport|dɪˈpɔːt|驱逐出境|Visitors who overstay their visa may be deported.|签证逾期滞留的人可能被驱逐出境。",
+      "port 港口（拉丁语 portus，和“运”不同源）|port|pɔːt|港口|The ship stayed in port for two days.|船在港口停了两天。",
+      "sea 海 + port 港口 → 海边的港口|seaport|ˈsiːpɔːt|海港|Fremantle is a busy seaport near Perth.|弗里曼特尔是珀斯附近一个繁忙的海港。",
+      "air 空中 + port 港口 → 飞机的港口|airport|ˈeəpɔːt|机场|How long does it take to get to the airport?|去机场要多久？"
     ]},
     { root: "dict", mean: "说", from: "拉丁语 dicere（说）", items: [
       "pre 预先 + dict 说 → 提前说出|predict|prɪˈdɪkt|预测|They predict a hot summer this year.|他们预测今年夏天会很热。",

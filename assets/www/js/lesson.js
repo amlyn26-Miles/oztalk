@@ -885,12 +885,14 @@ B.itemsLesson = function (items) {
   return ex;
 };
 Lesson.sayCard = function (it) {
+  if (it.soft) return '<div class="say-card"><div class="sc-col"><span class="sc-tag plain">常说</span><div class="sc-w en">' + esc(it.plain) + '</div></div>' +
+    '<div class="sc-arrow">→</div><div class="sc-col"><span class="sc-tag yes">换个说法</span><div class="sc-w en yes">' + esc(it.en) + '</div></div></div>';
   return '<div class="say-card"><div class="sc-col"><span class="sc-tag no">Don\'t say</span><div class="sc-w en">' + esc(it.plain) + '</div></div>' +
     '<div class="sc-arrow">→</div><div class="sc-col"><span class="sc-tag yes">Say</span><div class="sc-w en yes">' + esc(it.en) + '</div></div></div>';
 };
 function mcUpgrade(it, pool, cardId) {
   var d = U.pick(pool.filter(function (e) { return e !== it.en; }), 3), all = U.shuffle([it.en].concat(d));
-  return { type: "mc", q: "别再说 “" + it.plain + "”，换成更地道的说法：", prompt: it.zh, opts: all, ans: all.indexOf(it.en), optLang: "en", cardId: cardId, why: it.note };
+  return { type: "mc", q: it.soft ? "“" + it.plain + "” 没有错。按中文意思，换一个更贴切的说法：" : "别再说 “" + it.plain + "”，换成更地道的说法：", prompt: it.zh, opts: all, ans: all.indexOf(it.en), optLang: "en", cardId: cardId, why: it.note };
 }
 function upgradePool() { var p = []; (LIB.upgrades || []).forEach(function (g) { g.items.forEach(function (x) { p.push(x.en); }); }); return p; }
 function idiomPool(f) { var p = []; (LIB.idioms || []).forEach(function (g) { g.items.forEach(function (x) { p.push(x[f]); }); }); return p; }
@@ -917,7 +919,7 @@ function kindPools() {
   Items.all().forEach(function (x) { var k = x.kind === "aussie" ? "chunk" : x.kind; (P[k] = P[k] || { en: [], zh: [] }); P[k].en.push(x.en); P[k].zh.push(x.zh); });
   return P;
 }
-function tafeGroup(it) { if (!it.tafe) return null; var g = null; (LIB.tafe || []).concat(LIB.qld || []).forEach(function (x) { if (x.id === it.tafe) g = x; }); return g; }
+function tafeGroup(it) { if (!it.tafe) return null; var g = null; (LIB.tafe || []).concat(LIB.qld || [], LIB.cards || []).forEach(function (x) { if (x.id === it.tafe) g = x; }); return g; }
 function poolFor(it, P, f) {
   var k = it.kind === "aussie" ? "chunk" : it.kind, base = (P[k] || P.word)[f], g = tafeGroup(it), near = [];
   if (g) near = g.items.map(function (x) { return x[f]; });

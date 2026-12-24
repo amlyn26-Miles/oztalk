@@ -345,6 +345,7 @@ Pages.practice = function () {
     dialogues: ["🗣️", "英语对话", "听对话、跟读、角色扮演", "#2F80ED"],
     tafe: ["🎓", "TAFE 课堂笔记", "俚语、语法、听力阅读", "#0EA5A4"],
     qld: ["🍍", "昆士兰生活英语", "租房、暴雨、看病、上学、免费网站", "#B4235A"],
+    cards: ["📸", "生活小知识卡", "电器说法、口头禅、报号码…", "#0891B2"],
     words: ["📖", "单词", "单元词汇 + 扩展词库", "#12A16B"],
     upgrade: ["🔼", "词汇升级", "Don't say “very angry”", "#E5484D"],
     roots: ["🌱", "词根记单词", "记一个词根，认一串词", "#3F9D2F"],
@@ -354,7 +355,7 @@ Pages.practice = function () {
     grammar: ["🧩", "实用语法", "15 个口语语法点", "#6366F1"],
     methods: ["🧠", "记忆方法", "碎片时间也能记得牢", "#C026D3"]
   };
-  var groups = [["情景和对话", ["scenarios", "dialogues", "tafe", "qld"]], ["词汇", ["words", "upgrade", "roots", "idioms", "phrases"]], ["发音、语法和记忆", ["pron", "grammar", "methods"]]];
+  var groups = [["情景和对话", ["scenarios", "dialogues", "tafe", "qld"]], ["词汇", ["cards", "words", "upgrade", "roots", "idioms", "phrases"]], ["发音、语法和记忆", ["pron", "grammar", "methods"]]];
   var sc = LIB.sitcom, seen = Object.keys(S.sitcom || {}).length;
   var h = '<div class="topbar"><h1>练习</h1></div><div class="wrap">';
   h += '<button class="feat" data-a="go" data-v="sitcom"><div class="feat-tag">情景剧 · 第一季</div><div class="feat-t">' + esc(sc.title) + '</div><div class="feat-en en">' + esc(sc.titleEn) + '</div>' +
@@ -507,6 +508,7 @@ function groupItems(arg) {
   if (p[0] === "i") { var ig = LIB.idioms[i]; return { title: ig.name, items: ig.items, lesson: function (its) { return Lesson.build.cardLesson(its); }, desc: "每个习语都有音标、中文、例句和用法，跟读例句自动打分" }; }
   if (p[0] === "f") { var fg = LIB.tafe[i]; return { title: fg.name, items: fg.items, tafe: fg, lesson: function (its) { return Lesson.build.tafeLesson(its, fg); }, desc: "每组先看课堂要点，再听、选、填空、拼句、开口说；复习时同一个点会换题型反复出现" }; }
   if (p[0] === "q") { var qg = LIB.qld[i]; return { title: qg.name, items: qg.items, tafe: qg, lesson: function (its) { return Lesson.build.tafeLesson(its, qg); }, desc: "先看要点，再听、选、拼句、开口说；复习时会换题型反复出现" }; }
+  if (p[0] === "k") { var kg = LIB.cards[i]; return { title: kg.name, items: kg.items, tafe: kg, lesson: function (its) { return Lesson.build.tafeLesson(its, kg); }, desc: "先看要点，再听、选、拼句、开口说；复习时会换题型反复出现" }; }
   if (p[0] === "s") return { title: "澳洲口语", items: LIB.slang };
   if (p[0] === "t") return { title: "常用句", items: LIB.sentences };
   return { title: "", items: [] };
@@ -529,6 +531,11 @@ Pages.tafe = function () {
   h += '<div class="sec-title">听力和阅读</div><div class="list">' + Object.keys(LIB.tafeStories).map(function (k) { var st = LIB.tafeStories[k]; return '<button class="list-item" style="width:100%;text-align:left" data-a="startStory" data-s="' + k + '"><span class="emoji">' + (st.kind === "listen" ? "🎧" : "📄") + '</span><div class="grow"><b>' + esc(st.title) + '</b><div class="small muted">' + (st.kind === "listen" ? "听力" : "阅读") + ' · ' + st.questions.length + ' 题</div></div><span class="chev">' + I("chev") + '</span></button>'; }).join("") + '</div>';
   h += '<div class="sec-title">发音规则</div><div class="list">' + LIB.tafePron.map(function (p) { var i = LIB.pron.indexOf(p); return '<button class="list-item" style="width:100%;text-align:left" data-a="go" data-v="pronDetail" data-arg="' + i + '"><span class="emoji">🔤</span><div class="grow"><b>' + esc(p.title) + '</b><div class="small muted">' + esc(p.sub) + '</div></div><span class="chev">' + I("chev") + '</span></button>'; }).join("") + '</div>';
   h += '<div class="sec-title">笔记分组</div>' + libList(LIB.tafe, "f");
+  return h + '</div>';
+};
+Pages.cards = function () {
+  var h = sub("生活小知识卡") + '<div class="wrap"><div class="box tip" style="margin-bottom:12px"><div class="lbl">' + I("bulb") + '怎么学</div>你在短视频里看到的实用知识点，按澳洲的说法重新整理成练习。每组先看要点，再听、选、拼、说；学过的会进复习，换题型反复出现。</div>';
+  h += '<div class="sec-title">知识卡</div>' + libList(LIB.cards, "k");
   return h + '</div>';
 };
 Pages.phrases = function () {

@@ -532,3 +532,4 @@ body { letter-spacing: .1px; }
 /* 昆士兰专区：网站卡片按钮 */
 .qld-links { flex-wrap: wrap; gap: 8px; }
 .qld-links a.btn { width: auto; text-decoration: none; }
+.sc-tag.plain { background: #64748B; }

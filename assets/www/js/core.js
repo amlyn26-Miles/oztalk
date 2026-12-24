@@ -211,7 +211,7 @@ Items.build = function () {
   LIB.sentences = LIB.sentences.map(function (s, i) { if (typeof s !== "string") return s; var p = s.split("|"); var o = { id: "t:" + i, kind: "chunk", en: p[0], zh: p[1], note: p[2] || "", src: "常用句" }; REG[o.id] = o; return o; });
   (LIB.upgrades || []).forEach(function (g) {
     g.items = g.items.map(function (s, i) { if (typeof s !== "string") return s; var p = s.split("|");
-      var o = { id: "v:" + g.id + ":" + i, kind: "upgrade", plain: p[0], en: p[1], ipa: p[2], zh: p[3], ex: p[4], exZh: p[5], note: p[6] || "", src: "词汇升级 · " + g.name }; REG[o.id] = o; return o; });
+      var o = { id: "v:" + g.id + ":" + i, kind: "upgrade", plain: p[0], en: p[1], ipa: p[2], zh: p[3], ex: p[4], exZh: p[5], note: p[6] || "", soft: !!g.soft, src: "词汇升级 · " + g.name }; REG[o.id] = o; return o; });
   });
   (LIB.roots || []).forEach(function (r, ri) {
     var rid = r.root.split(" ")[0];
@@ -227,6 +227,12 @@ Items.build = function () {
       if (g.kind === "upgrade") o = { id: id, kind: "upgrade", plain: p[0], en: p[1], ipa: p[2], zh: p[3], ex: p[4], exZh: p[5], note: p[6] || "", src: src, tafe: g.id };
       else o = { id: id, kind: g.kind, en: p[0], ipa: p[1] || "", zh: p[2], ex: p[3] || "", exZh: p[4] || "", note: p[5] || "", src: src, tafe: g.id };
       REG[id] = o; return o; });
+  });
+  // 生活小知识卡（短视频知识点整理）：字段同 LIB.tafe
+  (LIB.cards || []).forEach(function (g) {
+    g.items = g.items.map(function (s, i) { if (typeof s !== "string") return s; var p = s.split("|");
+      var o = { id: "k:" + g.id + ":" + i, kind: g.kind, en: p[0], ipa: p[1] || "", zh: p[2], ex: p[3] || "", exZh: p[4] || "", note: p[5] || "", src: "小知识卡 · " + g.name, tafe: g.id };
+      REG[o.id] = o; return o; });
   });
   // 昆士兰生活英语：字段同 LIB.tafe，复习时按组出题（tafe 字段存组 id）
   (LIB.qld || []).forEach(function (g) {
