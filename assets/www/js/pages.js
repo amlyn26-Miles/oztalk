@@ -447,7 +447,7 @@ Pages.me = function () {
   if (!TTS.info.ready) h += '<div class="warn">' + I("alert") + '<div><b>没有可用的英语朗读引擎</b>' + ttsHelp() + '</div></div>';
   else if (acc2 !== "澳洲口音") h += '<div class="warn">' + I("info") + '<div>当前朗读是<b>' + esc(acc2) + '</b>。想听澳洲口音：在语音设置里选 Google 文字转语音引擎，并安装 English (Australia) 语音数据。</div></div>';
   h += '<div class="list">' +
-    '<div class="list-item"><span class="emoji">🔊</span><div class="grow"><b>朗读引擎</b><div class="small muted">' + esc(acc2) + (TTS.info.engine ? ' · ' + esc(TTS.info.engine) : '') + '</div></div><button class="btn sm ghost" data-a="say" data-t="G\'day mate! How ya going?">试听</button></div>' +
+    '<div class="list-item"><span class="emoji">🔊</span><div class="grow"><b>朗读引擎</b><div class="small muted">' + esc(acc2) + (TTS.info.engine ? ' · ' + esc(ttsName(TTS.info.engine)) : '') + '</div></div><button class="btn sm ghost" data-a="say" data-t="G\'day mate! How ya going?">试听</button></div>' +
     '<div class="list-item"><span class="emoji">⚙️</span><div class="grow"><b>系统语音设置</b><div class="small muted">选择引擎、下载澳洲口音</div></div><button class="btn sm ghost" data-a="openTts">打开</button></div>' +
     '<div class="list-item"><span class="emoji">🎙️</span><div class="grow"><b>口语评测</b><div class="small muted">' + (mode === "asr" ? (ASR.engine() === "offline" ? "App 自动打分（内置离线英语识别，不需要网络和谷歌服务）" : "系统语音识别打分（en-AU）") : mode === "fix" ? ((ASR.offline() || {}).state === "loading" ? "评分引擎正在启动…" : "评分引擎启动失败，请点“重新启动”") : "评分引擎不可用（可跳过口语题）") + (asr ? "" : " · 本机无语音识别服务") + '</div></div>' +
     (Mic.granted() ? '<span class="chip pri">麦克风已允许</span>' : '<button class="btn sm" data-a="askMic">允许麦克风</button>') + '</div>' + (ASR.needModel() ? '<div style="padding:0 4px 8px">' + ASR.modelBox() + '</div>' : (mode === "fix" ? '<div style="padding:0 4px 8px">' + ASR.fixBox() + '</div>' : '')) + whStatusHTML() + asrLogHTML() + '</div>';
@@ -468,15 +468,20 @@ Pages.me = function () {
     '<button class="list-item" style="width:100%;text-align:left" data-a="resetAsk"><span class="emoji">🗑️</span><div class="grow"><b style="color:var(--red)">重置学习进度</b><div class="small muted">清除所有进度和复习记录</div></div></button></div>';
   return h + '<div style="height:20px"></div></div>';
 };
+function ttsName(p) { p = String(p); return /google/.test(p) ? "Google 语音" : /oplus|coloros|oppo|heytap/.test(p) ? "手机自带语音（OPPO/一加）" : /samsung/.test(p) ? "三星语音" : /xiaomi|miui/.test(p) ? "小米语音" : /huawei|hihonor/.test(p) ? "华为/荣耀语音" : p; }
 function whStatusHTML() {
   var w = ASR.whisper(); if (!w) return "";
   if (w.state === "ready") return '<div class="list-item"><span class="emoji">⚡</span><div class="grow"><b>高级评分引擎</b><div class="small muted">Whisper base.en + Vosk 双引擎打分，单词和短句更准（离线）</div></div><span class="chip pri">已启用</span></div>';
   return '<div style="padding:4px 4px 8px">' + ASR.whisperBox(false) + '</div>';
 }
 function asrLogHTML() {
-  var a = S.asrLog || [], o = ASR.offline() || {};
+  var a = S.asrLog || [], o = ASR.offline() || {}, w = ASR.whisper();
   return '<div class="list-item" style="display:block"><div class="row"><b class="grow">评分引擎状态</b><span class="chip ' + (o.state === "ready" ? "pri" : "") + '">' + esc({ ready: "正常", loading: "启动中", error: "启动失败", missing: "未下载", downloading: "下载中", dlerror: "下载失败" }[o.state] || (o.state || "无")) + '</span></div>' +
-    (a.length ? '<div class="small faint en" style="margin-top:6px;word-break:break-all">' + a.slice(-5).reverse().map(function (x) { return esc(x.t + "  " + x.m + (x.n > 1 ? " ×" + x.n : "")); }).join("<br>") + '</div>' : '<div class="small muted" style="margin-top:4px">没有出错记录</div>') + '</div>';
+    (w && w.state === "ready" ? '<div class="small muted" style="margin-top:4px">高级引擎（Whisper）：已启用，每次评分下面会显示两个引擎各自听到了什么</div>' : '') +
+    (!a.length ? '<div class="small muted" style="margin-top:4px">没有出错记录</div>' :
+      (o.state === "ready" ? '<details style="margin-top:6px"><summary class="small muted">以前的出错记录（' + a.length + ' 条，已经不影响使用）</summary>' : '<div>') +
+      '<div class="small faint en" style="margin-top:6px;word-break:break-all">' + a.slice(-5).reverse().map(function (x) { return esc(x.t + "  " + x.m + (x.n > 1 ? " ×" + x.n : "")); }).join("<br>") + '</div>' +
+      (o.state === "ready" ? '<button class="btn sm ghost" data-a="clearAsrLog" style="margin-top:8px">清空记录</button></details>' : '</div>')) + '</div>';
 }
 function setSeg(label, key, opts, val) {
   return '<div style="margin-bottom:14px"><div class="small muted" style="margin-bottom:6px;font-weight:700">' + label + '</div><div class="seg">' +
@@ -746,6 +751,7 @@ var ACT = App.actions = {
   asrRetry: function () { ASR.retry(); App.render(); var n = 0; var t = setInterval(function () { var o = ASR.offline() || {}; if (o.state !== "loading" || ++n > 60) { clearInterval(t); App.render(); } }, 1000); },
   whDownload: function () { ASR.whDownload(); },
   dlMetered: function () { App.closeSheet(); if (G.hasNative) G.native("allowMetered"); App.toast("开始下载，可以先学习，下载在后台进行"); },
+  clearAsrLog: function () { S.asrLog = []; Store.save(); App.render(); },
   dlLater: function () { S.dlAsk = Date.now(); Store.save(); App.closeSheet(); App.toast("好的，连上 Wi‑Fi 会自动下载"); },
   dlModel: function () { G.native("offlineDownload"); var b = U.$("#dlBtn"); if (b) b.classList.add("hidden"); var t = U.$("#dlTxt"); if (t) t.textContent = "正在连接下载源…"; },
   showDaily: function () { App.sheet('<div class="dsent ds-sheet">' + App.dailyBody() + '</div><button class="btn ghost" data-a="sheetClose" style="margin-top:12px">关闭</button>'); },

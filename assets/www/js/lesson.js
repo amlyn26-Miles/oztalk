@@ -672,7 +672,7 @@ Speak.micTap = function (ex) {
       var pass = res.score >= 70;
       var col = pass ? "var(--pri)" : (res.score >= 40 ? "var(--gold-d)" : "var(--red)");
       U.$("#micTip").innerHTML = '<span class="score" style="color:' + col + '">' + res.score + '</span> 分';
-      U.$("#heard").innerHTML = words + '<div class="small faint" style="margin-top:4px">识别为：' + esc(res.heard) + '</div>' + probs + mine +
+      U.$("#heard").innerHTML = words + '<div class="small faint" style="margin-top:4px;white-space:pre-line;overflow-wrap:anywhere">' + (r.engine === "offline" ? esc(Score.diag(r)) : "识别为：" + esc(res.heard)) + '</div>' + probs + mine +
         '<div class="legend small faint"><span class="w-ok">绿</span>=准确 <span class="w-weak">黄</span>=不够清晰 <span class="w-no">红</span>=没读出来/读错 <span class="w-skip">灰</span>=澳洲特有词不计分</div>';
       if (ex.type === "roleplay" && !ex._s.reveal) { ex._s.reveal = true; }
       if (pass) {

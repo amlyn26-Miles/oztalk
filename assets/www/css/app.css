@@ -533,3 +533,4 @@ body { letter-spacing: .1px; }
 .qld-links { flex-wrap: wrap; gap: 8px; }
 .qld-links a.btn { width: auto; text-decoration: none; }
 .sc-tag.plain { background: #64748B; }
+.list-item > .grow { min-width: 0; overflow-wrap: anywhere; }

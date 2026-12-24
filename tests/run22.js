@@ -31,6 +31,25 @@ const T = require('./test.js'); let fails = 0; const ok = (n, c, d) => { console
  await T.onboard(page); await page.evaluate(() => { App.tab = 'learn'; App.render(); }); await T.sleep(200);
  ok('ready: no prompt', !(await sheet(page)));
  await page.close();
+ // 每次评分显示两个引擎各听到什么；引擎正常时旧报错折叠起来
+ for (const wh of ['ready', 'missing']) {
+  page = await T.newPage(browser, { cfg: { mic: true, offline: 'ready', whisper: wh, net: 'wifi', offMode: 'echo' } }); page.on('pageerror', e => errs.push(String(e)));
+  await T.onboard(page);
+  await page.evaluate(() => Lesson.start({ title: 't', exercises: [{ type: 'speak', en: 'street', zh: '街道', recall: true }, { type: 'tip', title: 'x', body: 'y' }], kind: 'learn' }));
+  await T.sleep(300); await T.click(page, '#micBtn'); await T.sleep(800);
+  const h = await page.evaluate(() => document.querySelector('#heard').textContent);
+  ok('diag line ' + wh, wh === 'ready' ? /Whisper）听到：“street”/.test(h) && /Vosk）听到/.test(h) : /没参与：还没下载/.test(h), h);
+  if (wh === 'ready') await page.screenshot({ path: T.SHOTS + 'D_diag.png' });
+  await page.close();
+ }
+ page = await T.newPage(browser, { cfg: { mic: true, offline: 'ready', whisper: 'ready', net: 'wifi', offMode: 'echo' }, vp: { width: 412, height: 915 } }); page.on('pageerror', e => errs.push(String(e)));
+ await T.onboard(page);
+ await page.evaluate(() => { S.asrLog = [{ t: '12/19 13:06', m: 'load: NoClassDefFoundError: org.vosk.LibVosk', n: 2 }]; TTS.info.engine = 'com.oplus.ttsaccessibilityengine'; App.tab = 'me'; App.render(); });
+ const me = await page.evaluate(() => { const d = [...document.querySelectorAll('details')].find(x => /以前的出错记录/.test(x.textContent)); const it = [...document.querySelectorAll('.list-item')].find(x => /朗读引擎/.test(x.textContent)); const g = it.querySelector('.grow').getBoundingClientRect(), b = it.querySelector('button').getBoundingClientRect();
+  return { folded: !!d && !d.open, txt: it.textContent, overlap: g.right > b.left + 1 }; });
+ ok('old errors folded, tts row no overlap', me.folded && /手机自带语音/.test(me.txt) && !me.overlap, JSON.stringify(me));
+ await page.evaluate(() => [...document.querySelectorAll('.list-item')].find(x => /朗读引擎/.test(x.textContent)).scrollIntoView()); await page.screenshot({ path: T.SHOTS + 'D_me.png' });
+ await page.close();
  ok('no page errors', !errs.length, errs.slice(0, 3).join(' | '));
  await browser.close(); console.log(fails ? 'FAILS ' + fails : 'ALL PASS'); process.exit(fails ? 1 : 0);
 })();

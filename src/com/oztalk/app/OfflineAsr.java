@@ -368,14 +368,23 @@ public class OfflineAsr {
             JSONObject res = new JSONObject(VoskNative.recFinal(r));
             String text = res.optString("text", "").trim();
             if (text.length() == 0 && lastPartial.length() > 0) text = lastPartial;
-            String wtext = null;
+            String wtext = null, wnote;
+            long wms = 0;
             WhisperEngine we = whisper;
-            if (we != null && we.ready() && pcm.size() > RATE / 5) {
-                try { sink.emit("speech", "{\"type\":\"scoring\"}"); wtext = we.transcribe(pcm.toByteArray(), pcm.size()); } catch (Throwable t) { wtext = null; }
+            // wnote：这次高级引擎有没有参与、为什么没参与，显示在评分结果下面，方便真机排查
+            if (we == null) wnote = "none";
+            else if (!we.ready()) wnote = "state:" + we.state();
+            else if (pcm.size() <= RATE / 5) wnote = "short:" + pcm.size();
+            else {
+                long t0 = System.currentTimeMillis();
+                try { sink.emit("speech", "{\"type\":\"scoring\"}"); wtext = we.transcribe(pcm.toByteArray(), pcm.size()); wnote = wtext == null ? "null" : wtext.length() == 0 ? "empty" : "ok"; }
+                catch (Throwable t) { wtext = null; wnote = "err:" + describe(t); }
+                wms = System.currentTimeMillis() - t0;
             }
             if (text.length() == 0 && (wtext == null || wtext.length() == 0)) { sink.emit("speech", "{\"type\":\"error\",\"code\":\"nomatch\"}"); return; }
             JSONObject out = new JSONObject();
             if (wtext != null) out.put("wtext", wtext);
+            out.put("wnote", wnote); out.put("wms", wms); out.put("pcm", pcm.size() / 2 / (RATE / 1000));
             out.put("type", "result");
             out.put("engine", "offline");
             out.put("texts", new org.json.JSONArray().put(text));

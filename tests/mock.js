@@ -59,7 +59,7 @@
         window.__native('speech', {type:'partial', texts:[words[0].word]});
         var wt = cfg.whisper === 'ready' ? (cfg.wMode === 'bad' ? 'Banana split.' : cfg.wMode === 'homophone' ? (ex.en || '').replace(/\bbye\b/i, 'by') : (ex && ex.en) || '') : undefined;
         if (cfg.whisper === 'ready') window.__native('speech', {type:'scoring'});
-        setTimeout(function(){ window.__native('speech', {type:'result', engine:'offline', texts:[words.map(function(x){return x.word;}).join(' ')], words: words, gwords: gwords, wtext: wt}); }, 60);
+        setTimeout(function(){ window.__native('speech', {type:'result', engine:'offline', texts:[words.map(function(x){return x.word;}).join(' ')], words: words, gwords: gwords, wtext: wt, wnote: cfg.whisper === 'ready' ? 'ok' : cfg.whisper ? 'state:' + cfg.whisper : 'none', wms: cfg.whisper === 'ready' ? 820 : 0}); }, 60);
       }, 80);
     },
     startRec: function(){ emit('rec', cfg.mic ? {type:'started'} : {type:'error', code:'permission'}); },

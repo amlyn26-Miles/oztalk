@@ -521,7 +521,7 @@ ASR.listen = function (onPartial, target) {
     if (G.hasNative) {
       asrActive = function (d) {
         if (d.type === "partial" && onPartial) onPartial(d.texts || []);
-        else if (d.type === "result") finish({ ok: true, texts: d.texts || [], words: d.words || null, gwords: d.gwords || null, wtext: d.wtext || null, engine: d.engine || "system" });
+        else if (d.type === "result") finish({ ok: true, texts: d.texts || [], words: d.words || null, gwords: d.gwords || null, wtext: d.wtext || null, wnote: d.wnote || "", wms: d.wms || 0, engine: d.engine || "system" });
         else if (d.type === "scoring" && onPartial) onPartial(null, "scoring");
         else if (d.type === "error") finish({ ok: false, code: d.code, detail: d.detail });
       };
@@ -658,7 +658,16 @@ function toks(text, words) {
 // 综合打分：Vosk（逐词置信度 + 目标词对照）和 Whisper（更强的识别）各打一次分。
 // 在 speechocean762（5000 条中国人读英语录音，带老师评分）上：句子取平均，和老师评分最接近；
 // 三个词以内的短句和单词取较高的一个，读对了不容易被误判。
+// 这次评分用了哪些引擎、各自听到了什么（显示在分数下面，方便真机排查）
+Score.diag = function (r) {
+  var v = (r.texts || [])[0] || "", w = r.wtext, n = String(r.wnote || "");
+  var why = { none: "", "state:missing": "还没下载", "state:downloading": "还在下载", "state:loading": "还在启动", "state:error": "启动失败", "state:dlerror": "下载失败", empty: "没听出内容", "null": "没有返回结果" }[n];
+  if (why == null) why = /^short/.test(n) ? "录音太短" : /^err/.test(n) ? "出错：" + n.slice(4, 120) : n.indexOf("state:") === 0 ? n.slice(6) : "";
+  if (w) return "高级引擎（Whisper）听到：“" + w + "”" + (r.wms ? "，用时 " + (r.wms / 1000).toFixed(1) + " 秒" : "") + "\n基础引擎（Vosk）听到：“" + v + "”";
+  return "基础引擎（Vosk）听到：“" + v + "”" + (why ? "\n高级引擎这次没参与：" + why : "");
+};
 Score.judge = function (target, r) {
+  if (r.wnote && /^(err|state:error|null)/.test(r.wnote) && ASR.log) ASR.log("whisper", r.wnote);
   var v = Score.compare(target, r.texts || [], { words: r.words, gwords: r.gwords });
   if (!r.wtext) return v;
   var w = Score.compare(target, [r.wtext], {});
