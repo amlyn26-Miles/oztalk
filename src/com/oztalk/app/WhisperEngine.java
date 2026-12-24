@@ -56,6 +56,8 @@ public class WhisperEngine {
     }
 
     /** 已下载就加载；没下载就标记 missing，等用户点“下载”。 */
+    public String state() { return state; }
+
     public synchronized void prepare() {
         if ("ready".equals(state) || "loading".equals(state) || "downloading".equals(state)) return;
         if (!installed()) { state = "missing"; return; }

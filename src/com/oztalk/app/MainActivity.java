@@ -11,6 +11,9 @@ import android.graphics.Color;
 import android.media.AudioAttributes;
 import android.media.MediaPlayer;
 import android.media.MediaRecorder;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -105,6 +108,8 @@ public class MainActivity extends Activity {
         offline.whisper = whisper;
         whisper.prepare();
         web.loadUrl("file:///android_asset/www/index.html");
+        watchNetwork();
+        ui.postDelayed(new Runnable() { @Override public void run() { autoFetch(); } }, 2500);
         initTts();
     }
 
@@ -420,6 +425,38 @@ public class MainActivity extends Activity {
         emit("resume", "{\"mic\":" + micGranted() + "}");
         // User may have installed a TTS voice in settings meanwhile
         if (tts != null && !ttsReady) configureTts();
+        autoFetch();
+    }
+
+    // ---------------------------------------------------------------- 评分模型自动下载
+    // 连着 Wi‑Fi（不计流量的网络）时自动下载评分模型和高级评分引擎；用流量时要用户同意过才下载。
+    // 断了会续传；网络一恢复就接着下。
+    private ConnectivityManager cm() { return (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE); }
+    private boolean online() {
+        try { Network n = cm().getActiveNetwork(); NetworkCapabilities c = n == null ? null : cm().getNetworkCapabilities(n);
+            return c != null && c.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET); } catch (Throwable t) { return false; }
+    }
+    private boolean unmetered() {
+        try { Network n = cm().getActiveNetwork(); NetworkCapabilities c = n == null ? null : cm().getNetworkCapabilities(n);
+            return c != null && c.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) && c.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED); } catch (Throwable t) { return false; }
+    }
+    private boolean meteredOk() { return getSharedPreferences("dl", MODE_PRIVATE).getBoolean("metered", false); }
+    private static boolean needs(String s) { return "missing".equals(s) || "dlerror".equals(s); }
+    private void autoFetch() {
+        try {
+            if (!online() || !(unmetered() || meteredOk())) return;
+            if (offline != null && needs(offline.state())) offline.download();
+            if (whisper != null && needs(whisper.state())) whisper.download();
+        } catch (Throwable ignored) {}
+    }
+    private void watchNetwork() {
+        try {
+            cm().registerDefaultNetworkCallback(new ConnectivityManager.NetworkCallback() {
+                @Override public void onCapabilitiesChanged(Network n, NetworkCapabilities c) {
+                    ui.postDelayed(new Runnable() { @Override public void run() { autoFetch(); } }, 1500);
+                }
+            });
+        } catch (Throwable ignored) {}
     }
 
     @Override
@@ -491,6 +528,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String whisperInfo() { return whisper == null ? "{\"state\":\"idle\"}" : whisper.info(); }
         @JavascriptInterface public void whisperDownload() { if (whisper != null) whisper.download(); }
         @JavascriptInterface public void whisperPrepare() { if (whisper != null) whisper.prepare(); }
+        @JavascriptInterface public String netInfo() { return "{\"online\":" + online() + ",\"wifi\":" + unmetered() + ",\"metered\":" + meteredOk() + "}"; }
+        @JavascriptInterface public void allowMetered() { getSharedPreferences("dl", MODE_PRIVATE).edit().putBoolean("metered", true).apply(); ui.post(new Runnable() { @Override public void run() { autoFetch(); } }); }
         @JavascriptInterface public void offlinePrepare() { if (offline != null) offline.prepare(); }
         @JavascriptInterface public void offlineDownload() { if (offline != null) offline.download(); }
         @JavascriptInterface public void offlineStart(final String grammar) {

@@ -48,6 +48,7 @@ App.render = function () {
   v.innerHTML = html;
   if (!top && App.tab === "learn" && App.scrollToCur) { App.scrollToCur = false; var tip = U.$(".start-tip"); if (tip && (Prog.current().u > 0 || Prog.current().d > 1)) tip.parentNode.scrollIntoView({ block: "center" }); }
   if (App.after) { var f = App.after; App.after = null; f(); }
+  if (!top && App.tab === "learn") ASR.askDownload();
 };
 function renderTabs(show) {
   var tb = U.$("#tabbar");
@@ -744,6 +745,8 @@ var ACT = App.actions = {
   hidePT: function () { S.hidePT = true; Store.save(); App.render(); },
   asrRetry: function () { ASR.retry(); App.render(); var n = 0; var t = setInterval(function () { var o = ASR.offline() || {}; if (o.state !== "loading" || ++n > 60) { clearInterval(t); App.render(); } }, 1000); },
   whDownload: function () { ASR.whDownload(); },
+  dlMetered: function () { App.closeSheet(); if (G.hasNative) G.native("allowMetered"); App.toast("开始下载，可以先学习，下载在后台进行"); },
+  dlLater: function () { S.dlAsk = Date.now(); Store.save(); App.closeSheet(); App.toast("好的，连上 Wi‑Fi 会自动下载"); },
   dlModel: function () { G.native("offlineDownload"); var b = U.$("#dlBtn"); if (b) b.classList.add("hidden"); var t = U.$("#dlTxt"); if (t) t.textContent = "正在连接下载源…"; },
   showDaily: function () { App.sheet('<div class="dsent ds-sheet">' + App.dailyBody() + '</div><button class="btn ghost" data-a="sheetClose" style="margin-top:12px">关闭</button>'); },
   addCardKeep: function (el) { Items.learn([el.dataset.id]); App.toast("已加入复习计划"); var y = U.$("#view").scrollTop; App.render(); U.$("#view").scrollTop = y;

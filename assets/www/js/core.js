@@ -444,7 +444,7 @@ ASR.modelBox = function () {
   var o = ASR.offline() || {};
   var dl = o.state === "downloading";
   return '<div class="box note model-box" style="width:100%"><div class="lbl">' + U.icon("bulb") + '先下载发音评分模型</div>' +
-    '<div class="small">App 要用它给你的发音自动打分。约 40MB，只需下载一次，之后完全离线使用。建议连着 Wi‑Fi。</div>' +
+    '<div class="small">App 要用它给你的发音自动打分。约 40MB，只需下载一次，之后完全离线使用。连着 Wi‑Fi 时会自动下载。</div>' +
     '<div class="dl-bar' + (dl ? "" : " hidden") + '"><div id="dlFill" style="width:' + (o.progress || 0) + '%"></div></div>' +
     '<div class="small muted" id="dlTxt">' + (dl ? "下载中… " + (o.progress || 0) + "%" : (o.state === "dlerror" ? "上次下载失败：网络连不上下载源。可以换个网络（或开代理）后重试。" : "")) + '</div>' +
     '<button class="btn' + (dl ? " hidden" : "") + '" id="dlBtn" data-a="dlModel" style="margin-top:8px">' + (o.state === "dlerror" ? "重试下载" : "下载评分模型（约 40MB）") + '</button></div>';
@@ -455,10 +455,23 @@ ASR.whisperBox = function (compact) {
   var w = ASR.whisper(); if (!w || w.state === "ready") return "";
   var dl = w.state === "downloading" || w.state === "loading";
   return '<div class="box tip wh-box" style="width:100%;text-align:left"><div class="lbl">' + U.icon("bolt") + '升级高级评分引擎（推荐）</div>' +
-    (compact ? '' : '<div class="small">用 OpenAI Whisper 识别模型，单词、短句和中式口音都认得更准，读对了不会再被误判。约 ' + (w.mb || 160) + 'MB，只下载一次，之后完全离线。建议连 Wi‑Fi。</div>') +
+    (compact ? '' : '<div class="small">用 OpenAI Whisper 识别模型，单词、短句和中式口音都认得更准，读对了不会再被误判。约 ' + (w.mb || 160) + 'MB，只下载一次，之后完全离线。连着 Wi‑Fi 时 App 会自动下载，也可以点下面的按钮马上下载。</div>') +
     '<div class="dl-bar' + (dl ? "" : " hidden") + '"><div id="whFill" style="width:' + (w.progress || 0) + '%"></div></div>' +
     '<div class="small muted" id="whTxt">' + (w.state === "downloading" ? "下载中… " + (w.progress || 0) + "%" : w.state === "loading" ? "正在启动…" : w.state === "dlerror" ? "下载失败，换个网络再试（会接着上次的进度下载）" : w.state === "error" ? "启动失败：" + U.esc(String(w.error || "").slice(0, 160)) : "") + '</div>' +
     '<button class="btn sm' + (dl ? " hidden" : "") + '" id="whBtn" data-a="whDownload" style="margin-top:8px;width:100%">' + (w.state === "dlerror" || w.state === "error" ? "重试" : "下载高级评分引擎（约 " + (w.mb || 160) + "MB）") + '</button></div>';
+};
+// 自动下载：连着 Wi‑Fi 时 App 自己在后台下载（原生端负责，断了续传）；用手机流量时问一次
+ASR.net = function () { return G.hasNative ? G.nativeJSON("netInfo") || {} : {}; };
+ASR.needAny = function () { var w = ASR.whisper(), o = ASR.offline(); return !!((w && (w.state === "missing" || w.state === "dlerror")) || (o && (o.state === "missing" || o.state === "dlerror"))); };
+ASR.askDownload = function () {
+  if (ASR._asked || !ASR.needAny()) return;
+  var n = ASR.net(); if (!n.online || n.wifi || n.metered) return;
+  if (S.dlAsk && Date.now() - S.dlAsk < 3 * 86400000) return;
+  ASR._asked = true;
+  var w = ASR.whisper() || {}, o = ASR.offline() || {}, mb = (w.state === "missing" || w.state === "dlerror" ? (w.mb || 160) : 0) + (o.state === "missing" || o.state === "dlerror" ? 40 : 0);
+  App.sheet('<div class="center" style="font-size:44px">⚡</div><h3 class="center">下载发音评分引擎</h3><p>App 要用它给你的发音自动打分，约 ' + mb + 'MB，只下载一次，之后离线也能用。</p>' +
+    '<p class="small muted">连上 Wi‑Fi 时 App 会自动在后台下载，不用你操作。你现在用的是手机流量。</p>' +
+    '<button class="btn" style="width:100%" data-a="dlMetered">现在用流量下载</button><button class="btn ghost" style="width:100%;margin-top:8px" data-a="dlLater">等连上 Wi‑Fi 自动下载</button>');
 };
 ASR.whDownload = function () { if (G.hasNative) G.native("whisperDownload"); var b = U.$("#whBtn"); if (b) b.classList.add("hidden"); var f = U.$("#whFill"); if (f) f.parentNode.classList.remove("hidden"); var t = U.$("#whTxt"); if (t) t.textContent = "开始下载…"; };
 G.onNative("whisper", function (d) {

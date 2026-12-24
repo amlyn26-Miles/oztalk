@@ -71,6 +71,8 @@ public class OfflineAsr {
     }
 
     /** 加载模型：安装包里带了就复制出来；精简版需要先下载（state=missing）。 */
+    public String state() { return state; }
+
     public synchronized void prepare() {
         if ("ready".equals(state) || "loading".equals(state) || "downloading".equals(state)) return;
         if (!installed() && !bundled()) { state = "missing"; return; }

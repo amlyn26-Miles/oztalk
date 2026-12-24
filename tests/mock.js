@@ -32,6 +32,8 @@
     offlineStop: function(){}, offlineCancel: function(){},
     whisperInfo: cfg.whisper ? function(){ return JSON.stringify({state: cfg.whisper, progress: 0, error: '', mb: 155}); } : undefined,
     whisperPrepare: function(){},
+    netInfo: function(){ return JSON.stringify({online: !!cfg.net, wifi: cfg.net === 'wifi', metered: !!cfg.metered}); },
+    allowMetered: function(){ window.__calls.push(['allowMetered']); cfg.metered = true; if (cfg.whisper === 'missing') window.NativeBridge.whisperDownload(); },
     whisperDownload: function(){ window.__calls.push(['whDl']); cfg.whisper = 'downloading'; var p = 0;
       var t = setInterval(function(){ p += 25; if (p >= 100) { clearInterval(t); cfg.whisper = 'ready'; window.__native('whisper', {type:'progress', p:100}); setTimeout(function(){ window.__native('whisper', {type:'ready'}); }, 50); return; }
         window.__native('whisper', {type:'progress', p:p}); }, 100); },
