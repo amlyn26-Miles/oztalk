@@ -234,6 +234,13 @@ Items.build = function () {
       var o = { id: "k:" + g.id + ":" + i, kind: g.kind, en: p[0], ipa: p[1] || "", zh: p[2], ex: p[3] || "", exZh: p[4] || "", note: p[5] || "", src: "小知识卡 · " + g.name, tafe: g.id };
       REG[o.id] = o; return o; });
   });
+  // 口语必背 1000 句：按顺序编号，每天安排新句，复习间隔比普通内容短（见 Must.tighten）
+  var mno = 0;
+  (LIB.must || []).forEach(function (g) {
+    g.items = g.items.map(function (s, i) { if (typeof s !== "string") return s; var p = s.split("|");
+      var o = { id: "m:" + g.id + ":" + i, kind: "chunk", en: p[0], ipa: "", zh: p[1], ex: "", exZh: "", note: p[2] || "", src: "必背 1000 句 · " + g.name, tafe: g.id, must: true, no: ++mno };
+      REG[o.id] = o; return o; });
+  });
   // 昆士兰生活英语：字段同 LIB.tafe，复习时按组出题（tafe 字段存组 id）
   (LIB.qld || []).forEach(function (g) {
     g.items = g.items.map(function (s, i) { if (typeof s !== "string") return s; var p = s.split("|");
@@ -263,6 +270,23 @@ Items.learn = function (ids, grade) {
   var now = Date.now();
   ids.forEach(function (id) { if (!S.cards[id]) S.cards[id] = FSRS.review(null, grade || 2, now); });
   G.Store.save();
+};
+// ---------- 必背句：每天固定几句新句 + 到期复习 + 额外多刷几句已学的
+var Must = G.Must = {};
+Must.all = function () { var a = []; (LIB.must || []).forEach(function (g) { a = a.concat(g.items); }); return a; };
+Must.perDay = function () { return S.mustPer || 10; };
+Must.today = function () { var m = S.mustLog || {}; return m[U.today()] || 0; };
+Must.next = function (n) { return Must.all().filter(function (x) { return !S.cards[x.id]; }).slice(0, n); };
+Must.learned = function () { return Must.all().filter(function (x) { return S.cards[x.id]; }); };
+Must.due = function () { var now = Date.now(); return Must.learned().filter(function (x) { return S.cards[x.id].due <= now; }).map(function (x) { return x.id; }); };
+Must.markNew = function (n) { var m = S.mustLog || (S.mustLog = {}), k = U.today(); m[k] = (m[k] || 0) + n; };
+// 必背句的下次复习比普通内容早一半，最长不超过 21 天：多见几次，记得更牢
+Must.tighten = function (id) { var it = Items.get(id), c = S.cards[id]; if (!it || !it.must || !c || !c.last) return; var gap = c.due - c.last; if (gap > 3600000) c.due = c.last + Math.min(gap * 0.5, 21 * DAY); };
+// 从已学的必背句里挑几句（先挑到期的，再挑最不稳的），插到别的练习里顺便刷
+Must.pick = function (n) {
+  var due = Must.due(), rest = Must.learned().map(function (x) { return x.id; }).filter(function (id) { return due.indexOf(id) < 0; });
+  rest.sort(function (a, b) { return FSRS.strength(S.cards[a]) - FSRS.strength(S.cards[b]); });
+  return due.concat(rest).slice(0, n);
 };
 Items.due = function () {
   var now = Date.now();

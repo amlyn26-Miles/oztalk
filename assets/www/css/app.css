@@ -541,3 +541,7 @@ body { letter-spacing: .1px; }
 .cont-t { display: block; font-size: 17px; margin-top: 2px; }
 .ds-more { margin-top: 8px; }
 .ds-more > summary { color: var(--gold-d); font-weight: 700; cursor: pointer; padding: 4px 0; }
+.must-prev { display: flex; flex-direction: column; padding: 8px 10px; margin-top: 8px; background: var(--card2); border-radius: 12px; }
+.must-prev .en { font-weight: 700; }
+.must-no { font-size: 11px; color: var(--text3); font-weight: 700; }
+.must-card { border-left: 4px solid #DC2626; }

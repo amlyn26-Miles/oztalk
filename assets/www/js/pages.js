@@ -178,6 +178,16 @@ function dsBody(ds, compact) {
   var n = App.kwList(ds.en).length;
   return head + (more ? '<details class="ds-more"><summary class="small">' + (n ? '重点词 ' + n + ' 个：音标、中文和记法' : '用法说明') + '</summary>' + more + '</details>' : '');
 }
+// 今日必背：每天固定几句新句 + 到期复习，一次刷完
+function mustCard() {
+  if (!LIB.must) return "";
+  var all = Must.all(), learned = Must.learned().length, per = Must.perDay(), left = Math.max(0, per - Must.today()), nx = Must.next(left), due = Must.due().length;
+  var done = !nx.length && !due;
+  var prev = nx.slice(0, 1).map(function (x) { return '<div class="must-prev"><span class="must-no">' + x.no + '</span><span class="en">' + esc(x.en) + '</span><span class="small muted">' + esc(x.zh) + '</span></div>'; }).join("");
+  return '<div class="card must-card"><div class="row"><span class="emoji">📌</span><div class="grow"><b>今日必背</b><div class="small muted">口语必背 1000 句 · 已学 ' + learned + ' / ' + all.length + '</div></div>' +
+    '<span class="chip ' + (done ? "pri" : "gold") + '">' + (done ? "今天完成 ✓" : (nx.length ? "新句 " + nx.length : "") + (nx.length && due ? " · " : "") + (due ? "复习 " + due : "")) + '</span></div>' + prev +
+    '<button class="btn ' + (done ? "ghost " : "") + '" style="width:100%;margin-top:10px" data-a="mustToday">' + (done ? "再刷一遍已学的（加深记忆）" : "开始今天的必背") + '</button></div>';
+}
 function contCard() {
   var c = Prog.current(); if (c.u >= UNITS.length) return "";
   var u = UNITS[c.u], p = Prog.unit(u.id), n = p.done.filter(Boolean).length, names = Lesson.build.dayNames;
@@ -324,6 +334,7 @@ Pages.learn = function () {
     (due ? '<button class="btn sm gold" data-a="startReview">复习 ' + due + '</button>' : '') + '</div></div><div class="wrap">';
   h += contCard();
   h += '<div class="card dsent">' + dsBody(ds, true) + '</div>';
+  h += mustCard();
   h += Checkin.card();
   h += quickCard();
   h += ptCard();
@@ -358,6 +369,7 @@ Pages.practice = function () {
     tafe: ["🎓", "TAFE 课堂笔记", "俚语、语法、听力阅读", "#0EA5A4"],
     qld: ["🍍", "昆士兰生活英语", "租房、暴雨、看病、上学、免费网站", "#B4235A"],
     cards: ["📸", "生活小知识卡", "电器说法、口头禅、报号码…", "#0891B2"],
+    must: ["📌", "口语必背 1000 句", "每天 10 句，反复刷到背熟", "#DC2626"],
     words: ["📖", "单词", "单元词汇 + 扩展词库", "#12A16B"],
     upgrade: ["🔼", "词汇升级", "Don't say “very angry”", "#E5484D"],
     roots: ["🌱", "词根记单词", "记一个词根，认一串词", "#3F9D2F"],
@@ -367,7 +379,7 @@ Pages.practice = function () {
     grammar: ["🧩", "实用语法", "15 个口语语法点", "#6366F1"],
     methods: ["🧠", "记忆方法", "碎片时间也能记得牢", "#C026D3"]
   };
-  var groups = [["情景和对话", ["scenarios", "dialogues", "tafe", "qld"]], ["词汇", ["cards", "words", "upgrade", "roots", "idioms", "phrases"]], ["发音、语法和记忆", ["pron", "grammar", "methods"]]];
+  var groups = [["情景和对话", ["scenarios", "dialogues", "tafe", "qld"]], ["词汇", ["must", "cards", "words", "upgrade", "roots", "idioms", "phrases"]], ["发音、语法和记忆", ["pron", "grammar", "methods"]]];
   var sc = LIB.sitcom, seen = Object.keys(S.sitcom || {}).length;
   var h = '<div class="topbar"><h1>练习</h1></div><div class="wrap">';
   h += '<button class="feat" data-a="go" data-v="sitcom"><div class="feat-tag">情景剧 · 第一季</div><div class="feat-t">' + esc(sc.title) + '</div><div class="feat-en en">' + esc(sc.titleEn) + '</div>' +
@@ -525,6 +537,7 @@ function groupItems(arg) {
   if (p[0] === "i") { var ig = LIB.idioms[i]; return { title: ig.name, items: ig.items, lesson: function (its) { return Lesson.build.cardLesson(its); }, desc: "每个习语都有音标、中文、例句和用法，跟读例句自动打分" }; }
   if (p[0] === "f") { var fg = LIB.tafe[i]; return { title: fg.name, items: fg.items, tafe: fg, lesson: function (its) { return Lesson.build.tafeLesson(its, fg); }, desc: "每组先看课堂要点，再听、选、填空、拼句、开口说；复习时同一个点会换题型反复出现" }; }
   if (p[0] === "q") { var qg = LIB.qld[i]; return { title: qg.name, items: qg.items, tafe: qg, lesson: function (its) { return Lesson.build.tafeLesson(its, qg); }, desc: "先看要点，再听、选、拼句、开口说；复习时会换题型反复出现" }; }
+  if (p[0] === "n") { var ng = LIB.must[i]; return { title: ng.name, items: ng.items, tafe: ng, lesson: function (its) { return Lesson.build.tafeLesson(its, ng); }, desc: "先听、看中文、选、拼句、开口说；学过的进复习，复习间隔更短，反复出现" }; }
   if (p[0] === "k") { var kg = LIB.cards[i]; return { title: kg.name, items: kg.items, tafe: kg, lesson: function (its) { return Lesson.build.tafeLesson(its, kg); }, desc: "先看要点，再听、选、拼句、开口说；复习时会换题型反复出现" }; }
   if (p[0] === "s") return { title: "澳洲口语", items: LIB.slang };
   if (p[0] === "t") return { title: "常用句", items: LIB.sentences };
@@ -548,6 +561,17 @@ Pages.tafe = function () {
   h += '<div class="sec-title">听力和阅读</div><div class="list">' + Object.keys(LIB.tafeStories).map(function (k) { var st = LIB.tafeStories[k]; return '<button class="list-item" style="width:100%;text-align:left" data-a="startStory" data-s="' + k + '"><span class="emoji">' + (st.kind === "listen" ? "🎧" : "📄") + '</span><div class="grow"><b>' + esc(st.title) + '</b><div class="small muted">' + (st.kind === "listen" ? "听力" : "阅读") + ' · ' + st.questions.length + ' 题</div></div><span class="chev">' + I("chev") + '</span></button>'; }).join("") + '</div>';
   h += '<div class="sec-title">发音规则</div><div class="list">' + LIB.tafePron.map(function (p) { var i = LIB.pron.indexOf(p); return '<button class="list-item" style="width:100%;text-align:left" data-a="go" data-v="pronDetail" data-arg="' + i + '"><span class="emoji">🔤</span><div class="grow"><b>' + esc(p.title) + '</b><div class="small muted">' + esc(p.sub) + '</div></div><span class="chev">' + I("chev") + '</span></button>'; }).join("") + '</div>';
   h += '<div class="sec-title">笔记分组</div>' + libList(LIB.tafe, "f");
+  return h + '</div>';
+};
+Pages.must = function () {
+  var all = Must.all(), learned = Must.learned().length, per = Must.perDay();
+  var h = sub("口语必背 1000 句") + '<div class="wrap"><div class="card"><div class="row"><div class="grow"><b>已学 ' + learned + ' / ' + all.length + '</b><div class="small muted">到期待复习 ' + Must.due().length + ' 句</div></div></div>' +
+    '<div class="dl-bar" style="margin-top:8px"><div style="width:' + Math.round(learned * 100 / all.length) + '%"></div></div>' +
+    '<button class="btn" style="width:100%;margin-top:12px" data-a="mustToday">开始今天的必背</button></div>';
+  h += '<div class="box tip" style="margin-bottom:12px"><div class="lbl">' + I("bulb") + '怎么背得牢</div>每天学几句新的，学过的按遗忘规律安排复习，必背句的复习间隔只有普通内容的一半，最长 21 天就会再出现一次。平时上课、5 分钟快练的最后也会顺便刷两三句。每句都要开口说，App 自动打分。</div>';
+  h += setSeg("每天新学几句", "mustPer", [[5, "5 句"], [10, "10 句"], [15, "15 句"], [20, "20 句"]], per);
+  h += '<div class="small muted" style="margin:0 4px 12px;line-height:1.6">原清单里的错句已经改正（比如 Count me on → Count me in、under the weather 是身体不舒服），过时或生硬的换成了澳洲人现在真会说的说法，每句都标了用法。</div>';
+  h += '<div class="sec-title">全部分组</div>' + libList(LIB.must, "n");
   return h + '</div>';
 };
 Pages.cards = function () {
@@ -763,6 +787,16 @@ var ACT = App.actions = {
   whDownload: function () { ASR.whDownload(); },
   dlMetered: function () { App.closeSheet(); if (G.hasNative) G.native("allowMetered"); App.toast("开始下载，可以先学习，下载在后台进行"); },
   clearAsrLog: function () { S.asrLog = []; Store.save(); App.render(); },
+  mustToday: function () {
+    var per = Must.perDay(), left = Math.max(0, per - Must.today()), nx = Must.next(left), due = Must.due().slice(0, 20), ex = [], B = Lesson.build;
+    if (nx.length) ex = ex.concat(B.tafeLesson(nx, { name: "今日必背", drill: [] }));
+    var rv = due.length ? due : (nx.length ? [] : Must.pick(10));
+    // 新句学完马上再用别的题型考一遍（当天的第二次见面）
+    if (nx.length) rv = rv.concat(nx.slice(0, 5).map(function (x) { return x.id; }));
+    if (rv.length) ex = ex.concat(B.review(rv.filter(function (id, i, a) { return a.indexOf(id) === i; }).filter(function (id) { return S.cards[id] || nx.some(function (x) { return x.id === id; }); })));
+    if (!ex.length) { App.toast("今天的必背句都完成啦"); return; }
+    Lesson.start({ title: "今日必背", exercises: ex, kind: nx.length ? "learn" : "review", noMust: true, requeue: true, xp: 10, onFinish: function () { if (nx.length) { Items.learn(nx.map(function (x) { return x.id; })); Must.markNew(nx.length); Store.save(); } } });
+  },
   dlLater: function () { S.dlAsk = Date.now(); Store.save(); App.closeSheet(); App.toast("好的，连上 Wi‑Fi 会自动下载"); },
   dlModel: function () { G.native("offlineDownload"); var b = U.$("#dlBtn"); if (b) b.classList.add("hidden"); var t = U.$("#dlTxt"); if (t) t.textContent = "正在连接下载源…"; },
   toCur: function () { var t = U.$(".start-tip"); if (t) t.parentNode.scrollIntoView({ block: "center" }); },
@@ -839,6 +873,7 @@ var ACT = App.actions = {
   set: function (el) {
     var k = el.dataset.k, v = el.dataset.v;
     if (k === "goal") S.goal = +v;
+    else if (k === "mustPer") S.mustPer = +v;
     else if (k === "rate" || k === "fs") S.settings[k] = +v;
     else S.settings[k] = v;
     if (k === "speak") ASR.mode = null;

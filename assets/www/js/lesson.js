@@ -12,6 +12,10 @@ Lesson._dbg = function () { return L; };
 Lesson.start = function (opt) {
   TTS.stop();
   var list = opt.exercises.filter(Boolean);
+  if (!opt.noMust && (opt.kind || "learn") === "learn" && G.Must && Must.learned().length >= 4) {
+    var mx = B.review(Must.pick(2)); mx.forEach(function (e) { e.mustTag = true; });
+    var fin = list.length && list[list.length - 1].type === "done" ? list.length - 1 : list.length; list.splice.apply(list, [fin, 0].concat(mx));
+  }
   L = {
     title: opt.title || "", kind: opt.kind || "learn", items: list, idx: 0, total: list.length,
     correct: 0, wrong: 0, graded: 0, combo: 0, maxCombo: 0, requeue: opt.requeue !== false, retried: {},
@@ -126,7 +130,7 @@ function grade(ex, ok) {
     L.seen = L.seen || {};
     if (!L.seen[ex.cardId]) {   // 每张卡每次只按第一次作答排期；答错后的再练不再改排期
       L.seen[ex.cardId] = 1;
-      S.cards[ex.cardId] = FSRS.review(S.cards[ex.cardId], autoGrade(ex, ok));
+      S.cards[ex.cardId] = FSRS.review(S.cards[ex.cardId], autoGrade(ex, ok)); Must.tighten(ex.cardId);
       if (L.kind === "review") S.stats.reviews++;
     }
     // 连续再学习：答错的卡在本轮换一种题型再出现，直到答对（最多再出 2 次）
@@ -919,7 +923,7 @@ function kindPools() {
   Items.all().forEach(function (x) { var k = x.kind === "aussie" ? "chunk" : x.kind; (P[k] = P[k] || { en: [], zh: [] }); P[k].en.push(x.en); P[k].zh.push(x.zh); });
   return P;
 }
-function tafeGroup(it) { if (!it.tafe) return null; var g = null; (LIB.tafe || []).concat(LIB.qld || [], LIB.cards || []).forEach(function (x) { if (x.id === it.tafe) g = x; }); return g; }
+function tafeGroup(it) { if (!it.tafe) return null; var g = null; (LIB.tafe || []).concat(LIB.qld || [], LIB.cards || [], LIB.must || []).forEach(function (x) { if (x.id === it.tafe) g = x; }); return g; }
 function poolFor(it, P, f) {
   var k = it.kind === "aussie" ? "chunk" : it.kind, base = (P[k] || P.word)[f], g = tafeGroup(it), near = [];
   if (g) near = g.items.map(function (x) { return x[f]; });
@@ -1135,7 +1139,8 @@ B.sitcomMix = function (eps) {
 };
 // 5 分钟快练：换题型复习 + 一题限时快速反应
 B.quick = function (ids) {
-  var ex = B.review(ids);
+  var mids = G.Must ? Must.pick(3).filter(function (id) { return ids.indexOf(id) < 0; }) : [];
+  var ex = B.review(ids.concat(mids));
   var done = (LIB.levels || []).filter(function (lv) { return S.lv && S.lv[lv.id]; });
   if (done.length) {
     var lv = U.pick(done, 1)[0], q = U.pick(lv.quiz.filter(function (q) { return !/[一-龥]/.test(q[2][0]); }), 1)[0];
