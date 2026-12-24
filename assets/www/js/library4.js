@@ -1106,7 +1106,7 @@
       ["中年的是？", ["middle-aged", "medium-length", "average"], 0, "middle-aged 大约 40–60 岁。"],
       ["上唇的胡子是？", ["moustache", "beard", "ponytail"], 0, "beard 下巴的络腮胡。"],
       ["T 恤的正确拼写是？", ["T-shirt", "T-shire", "Tea-shirt"], 0, "shirt 衬衫，不是 shire。"],
-      ["描述一个人最好的顺序是？", ["从头到脚", "从脚到头", "先说衣服"], 0, "from head to toe。"]
+      ["When you describe a person to the police, where do you start?", ["From head to toe", "From toe to head", "With their clothes"], 0, "从头到脚描述最清楚：from head to toe。"]
     ], items: [
       "bald|bɔːld|秃头的|My dad went bald in his forties.|我爸四十多岁就秃了。|",
       "shaved|ʃeɪvd|剃光的|He has a shaved head.|他剃了个光头。|",
@@ -1184,13 +1184,13 @@
       "We study together because we're both hardworking.||我们一起学习，因为我们都很勤奋|We study English together because we're both hardworking.|我们一起学英语，因为我们都很用功。|"
     ]},
     { id: "police", kind: "chunk", name: "报警：向警察描述人和车", icon: "🚓", sub: "Triple Zero (000)、Policelink 131 444", story: "police", tip: "根据昆士兰警方《Giving a good description》改编：\n• 正在发生的犯罪或紧急情况：打 Triple Zero（000）。\n• 不紧急的：打 Policelink 131 444，或网上 / App 报告。\n看到犯罪或可疑行为（suspicious behaviour）：在安全的前提下报警；保持冷静，报上姓名、地址、电话；说清楚发生了什么、在哪里；不要挂电话；能安全观察就继续报告。尽快把看到的写下来，记上日期和时间。\n描述人：从头到脚（head to toe）——性别、年龄段、体型、发型发色、衣着、明显特征（疤痕 scar、纹身 tattoo、眼镜）。\n描述车：车牌（rego / registration）、颜色、品牌和型号（make and model）、损坏或生锈、车身上的字或标志、行驶方向。", drill: [
-      ["正在发生抢劫，应该打？", ["000", "131 444", "13 14 50"], 0, "紧急情况打 Triple Zero（000）。"],
+      ["A robbery is happening right now. Which number do you call?", ["Triple zero (000)", "131 444", "13 14 50"], 0, "紧急情况打 000（Triple Zero）；131 444 是非紧急报警电话。"],
       ["邻居的车昨晚被划了，不紧急，应该打？", ["Policelink 131 444", "000", "不用报警"], 0, "不紧急用 Policelink。"],
       ["witness 的意思是？", ["目击者；目击", "嫌疑人", "警察"], 0, "witness a crime 目击犯罪。"],
       ["suspicious 的意思是？", ["可疑的", "成功的", "惊讶的"], 0, "suspicious behaviour 可疑行为。"],
-      ["描述一个人应该按什么顺序？", ["从头到脚", "先说鞋", "只说衣服颜色"], 0, "from head to toe。"],
+      ["What's the best order to describe someone?", ["From head to toe", "Shoes first", "Only the colour of their clothes"], 0, "from head to toe = 从头到脚。"],
       ["描述车时 make and model 指的是？", ["品牌和型号", "颜色和大小", "车牌号"], 0, "比如 Toyota Corolla。"],
-      ["打电话报警时应该？", ["保持冷静，不要挂电话", "说完马上挂断", "先拍视频发网上"], 0, "Stay on the phone."],
+      ["You're on the phone to triple zero. What should you do?", ["Stay calm and stay on the line.", "Hang up as soon as you've said it.", "Film a video and post it first."], 0, "保持冷静，不要挂电话：Stay on the line。"],
       ["tattoo 是？", ["纹身", "疤痕", "胡子"], 0, "scar 是疤痕。"]
     ], items: [
       "If a crime is happening now, call Triple Zero.||正在发生犯罪，打 000|If a crime is happening now, call Triple Zero (000).|如果犯罪正在发生，拨打 000。|",

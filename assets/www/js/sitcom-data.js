@@ -43,8 +43,8 @@ LIB.sitcom = {
       ["Count me in!", "算我一个！", "反义：Count me out. 别算我。"]
     ],
     quiz: [
-      ["米娅为什么迟到？", ["电梯坏了，只能爬楼", "她迷路了", "她在楼下买咖啡"], 0, "The lift is out of order. out of order = 坏了。"],
-      ["普丽娅的第一条规矩是什么？", ["吃的东西要贴名字", "不许大声说话", "周五要打扫卫生"], 0, "Rule number one: label your food. label = 贴标签。"],
+      ["Why was Mia late?", ["The lift was out of order, so she took the stairs.", "She got lost.", "She was buying coffee downstairs."], 0, "米娅为什么迟到？电梯坏了：The lift is out of order。"],
+      ["What is Priya's first house rule?", ["Label your food.", "No loud talking.", "Clean the flat on Fridays."], 0, "第一条规矩：吃的贴名字。label = 贴标签。"],
       ["“Count me in!” 表示米娅……", ["愿意参加周日聚餐", "不想参加", "要算一下房租"], 0, "count me in = 算我一个。"]
     ] },
   // ------------------------------------------------------------ 2
@@ -74,7 +74,7 @@ LIB.sitcom = {
       ["Don't judge me.", "别评判我／别笑我。", "自嘲时常用，语气轻松。"]
     ],
     quiz: [
-      ["杰克为什么今天要点特别的咖啡？", ["明天有试镜，很紧张", "今天是他生日", "他想请米娅喝"], 0, "I've got an audition tomorrow. audition = 试镜。"],
+      ["Why does Jack want a special coffee today?", ["He's got an audition tomorrow and he's nervous.", "It's his birthday.", "He wants to buy Mia a coffee."], 0, "他明天有试镜：I've got an audition tomorrow。"],
       ["丹建议杰克点什么？", ["flat white", "oat latte", "long black"], 0, "Just get a flat white like a normal person."],
       ["“I'm a bit short on cash” 的意思是", ["现金有点不够", "钱包丢了", "不想付钱"], 0, "short on cash = 现金不够。"]
     ] },
@@ -105,9 +105,9 @@ LIB.sitcom = {
       ["What am I supposed to do?", "我该怎么办？", "be supposed to 本应该／该。"]
     ],
     quiz: [
-      ["利奥的钥匙在哪儿？", ["在屋里厨房台面上", "在普丽娅那里", "丢在快递点了"], 0, "Inside, on the kitchen bench."],
-      ["普丽娅的备用钥匙在哪里？", ["在她姐姐家", "在门垫下面", "在物业经理那"], 0, "It's at my sister's place."],
-      ["物业经理什么时候能来？", ["大约一小时后", "马上", "明天"], 0, "He can come in about an hour."]
+      ["Where are Leo's keys?", ["Inside, on the kitchen bench", "With Priya", "At the parcel pick-up point"], 0, "钥匙在屋里厨房台面上：on the kitchen bench。"],
+      ["Where is Priya's spare key?", ["At her sister's place", "Under the doormat", "With the building manager"], 0, "备用钥匙在她姐家：It's at my sister's place。"],
+      ["When can the building manager come?", ["In about an hour", "Right now", "Tomorrow"], 0, "大约一小时后：in about an hour。"]
     ] },
   // ------------------------------------------------------------ 4
   { id: "e4", title: "相亲约会", titleEn: "The Blind Date", me: "Priya",
@@ -136,7 +136,7 @@ LIB.sitcom = {
       ["Now you're talking.", "这还差不多／说到点子上了。", "对方提出你喜欢的主意时说。"]
     ],
     quiz: [
-      ["相亲对象迟到了多久？", ["四十分钟", "十四分钟", "四个小时"], 0, "He was forty minutes late."],
+      ["How late was Priya's date?", ["Forty minutes", "Fourteen minutes", "Four hours"], 0, "forty（40）和 fourteen（14）要听清：重音不同，FORty / fourTEEN。"],
       ["结账时发生了什么？", ["对方说钱包忘带，普丽娅付了两人的钱", "两人 AA", "对方请客"], 0, "I paid for both of us."],
       ["“a red flag” 在这里是", ["危险信号", "红色旗子", "好兆头"], 0, "red flag = 让人警惕的信号。"]
     ] },
@@ -167,9 +167,9 @@ LIB.sitcom = {
       ["Deal.", "成交／就这么定了。", "It's a deal."]
     ],
     quiz: [
-      ["羊肉怎么了？", ["烤焦了", "没熟", "掉地上了"], 0, "It's black. It looks like a piece of coal."],
+      ["What happened to the lamb?", ["It got burnt.", "It wasn't cooked.", "It fell on the floor."], 0, "羊肉烤焦了：It's black. It looks like a piece of coal。"],
       ["“My shout” 的意思是", ["我请客", "我来喊", "我来做饭"], 0, "澳洲口语：my shout = 我请客。"],
-      ["苏菲打算怎么补救？", ["浇很多肉汁", "重新烤一只", "叫披萨"], 0, "Lots of gravy. Gravy fixes everything."]
+      ["How does Sophie plan to save the lamb?", ["With lots of gravy", "By cooking a new one", "By ordering pizza"], 0, "多浇肉汁：Lots of gravy. Gravy fixes everything。"]
     ] },
   // ------------------------------------------------------------ 6
   { id: "e6", title: "借车风波", titleEn: "Borrowing the Ute", me: "Dan",
@@ -198,9 +198,9 @@ LIB.sitcom = {
       ["Make it nine.", "改成九点吧。", "make it + 时间/数量 = 定成……"]
     ],
     quiz: [
-      ["杰克为什么要借车？", ["去拉网上买的沙发", "去机场接人", "去海边玩"], 0, "I bought a couch online."],
+      ["Why does Jack want to borrow Dan's ute?", ["To pick up a couch he bought online", "To pick someone up from the airport", "To go to the beach"], 0, "去拉网上买的沙发：I bought a couch online。"],
       ["“Yeah, nah” 在澳洲英语里的意思是", ["不行／算了", "可以", "也许"], 0, "Yeah, nah = no。"],
-      ["最后约定几点出发？", ["九点", "七点", "中午"], 0, "Make it nine."]
+      ["What time do they agree to leave?", ["Nine", "Seven", "Midday"], 0, "Make it nine. 改成九点。"]
     ] },
   // ------------------------------------------------------------ 7
   { id: "e7", title: "试镜前夜", titleEn: "The Audition", me: "Mia",
@@ -229,8 +229,8 @@ LIB.sitcom = {
       ["Break a leg!", "祝你好运！（演出前）", "演员之间的传统祝福，不是真的摔断腿。"]
     ],
     quiz: [
-      ["杰克要演什么角色？", ["医生", "警察", "厨师"], 0, "A doctor."],
-      ["米娅给杰克的建议是", ["稍微慢一点", "说得更大声", "换一句台词"], 0, "Maybe slow down a little."],
+      ["What role is Jack auditioning for?", ["A doctor", "A police officer", "A chef"], 0, "医生：A doctor。"],
+      ["What advice does Mia give Jack?", ["Slow down a little.", "Speak louder.", "Change the line."], 0, "稍微慢一点：Maybe slow down a little。"],
       ["“Break a leg!” 是什么意思？", ["祝演出顺利", "小心摔倒", "快点离开"], 0, "演出前的祝福语。"]
     ] },
   // ------------------------------------------------------------ 8
@@ -260,9 +260,9 @@ LIB.sitcom = {
       ["I really appreciate it.", "真的很感激。", "比 thanks 更正式真诚。"]
     ],
     quiz: [
-      ["普丽娅为什么着急？", ["她七点要上班", "她要考试", "她在等电话"], 0, "I start work at seven."],
-      ["普丽娅先做了什么？", ["直接上楼跟邻居谈", "报警", "打给市政"], 0, "Let's try talking to them first."],
-      ["邻居最后", ["道歉并调小音乐，还邀请他们下周来玩", "不理他们", "继续大声放音乐"], 0, "My bad. We'll turn it down."]
+      ["Why is Priya upset about the noise?", ["She starts work at seven.", "She has an exam.", "She's waiting for a phone call."], 0, "她七点要上班：I start work at seven。"],
+      ["What does Priya do first?", ["She goes and talks to the neighbours.", "She calls the police.", "She calls the council."], 0, "先去跟邻居谈：Let's try talking to them first。"],
+      ["What do the neighbours do in the end?", ["They apologise, turn the music down and invite them over.", "They ignore them.", "They keep the music loud."], 0, "邻居道歉、调小音乐，还邀请他们下周来玩：My bad. We'll turn it down。"]
     ] },
   // ------------------------------------------------------------ 9
   { id: "e9", title: "神秘圣诞老人", titleEn: "Secret Santa", me: "Leo",
@@ -291,9 +291,9 @@ LIB.sitcom = {
       ["I'm a terrible liar.", "我太不会撒谎了。", "terrible at… 很不擅长……"]
     ],
     quiz: [
-      ["礼物的金额上限是多少？", ["二十块", "五十块", "没有上限"], 0, "Twenty dollars. Don't go over."],
+      ["What's the limit for the Secret Santa gift?", ["Twenty dollars", "Fifty dollars", "There's no limit"], 0, "上限二十块：Twenty dollars. Don't go over。"],
       ["利奥最后决定送什么？", ["车用手机支架", "一个 app", "钓鱼竿"], 0, "Phone holder it is."],
-      ["丹问他们在聊什么，利奥说", ["在聊天气", "在聊礼物", "在聊工作"], 0, "We're talking about… the weather. 其实是撒谎。"]
+      ["When Dan asks what they're talking about, what does Leo say?", ["The weather", "The present", "Work"], 0, "利奥说在聊天气，其实是撒谎：We're talking about… the weather。"]
     ] },
   // ------------------------------------------------------------ 10
   { id: "e10", title: "我们得谈谈", titleEn: "We Need to Talk", me: "Jack",
@@ -322,8 +322,8 @@ LIB.sitcom = {
       ["You'll be fine.", "你会没事的。", "安慰和鼓励。"]
     ],
     quiz: [
-      ["杰克为什么紧张？", ["女朋友发短信说要谈谈，他以为要分手", "他丢了工作", "他忘了约会"], 0, "We need to talk. No emoji."],
-      ["女朋友真正想说的是什么？", ["让杰克见她父母", "要分手", "改约晚饭时间"], 0, "She wants me to meet her parents."],
+      ["Why is Jack nervous?", ["His girlfriend texted \"We need to talk\" and he thinks she'll break up with him.", "He lost his job.", "He forgot a date."], 0, "女朋友发短信“我们得谈谈”，他以为要分手。"],
+      ["What did his girlfriend really want to talk about?", ["She wants him to meet her parents.", "She wants to break up.", "She wants to change their dinner plans."], 0, "她想让杰克见她父母：She wants me to meet her parents。"],
       ["“Don't jump to conclusions” 的意思是", ["别急着下结论", "别跳来跳去", "别结束谈话"], 0, "jump to conclusions = 妄下结论。"]
     ] },
   // ------------------------------------------------------------ 11
@@ -354,9 +354,9 @@ LIB.sitcom = {
       ["Fingers crossed!", "祈祷好运！", "可以真的交叉手指。"]
     ],
     quiz: [
-      ["米娅申请的是什么工作？", ["杂志社初级编辑", "咖啡店经理", "护士"], 0, "初级编辑（junior editor）。"],
-      ["普丽娅为什么说第二个缺点的回答更好？", ["诚实，并说明了怎么改进", "听起来像优点", "比较短"], 0, "Honest, and you showed how you're improving."],
-      ["普丽娅建议米娅在面试最后问什么？", ["这个职位一天的工作是什么样", "工资多少", "什么时候能放假"], 0, "Ask what a typical day looks like."]
+      ["What job is Mia applying for?", ["A junior editor at a magazine", "A café manager", "A nurse"], 0, "杂志社初级编辑：junior editor。"],
+      ["Why is Mia's second answer about her weakness better?", ["It's honest and shows how she's improving.", "It sounds like a strength.", "It's shorter."], 0, "诚实，并说明了怎么改进：Honest, and you showed how you're improving。"],
+      ["What does Priya suggest Mia ask at the end of the interview?", ["What a typical day looks like in the role", "How much the pay is", "When she can take holidays"], 0, "问这个职位一天的工作是什么样：What does a typical day look like?"]
     ] },
   // ------------------------------------------------------------ 12
   { id: "e12", title: "要搬走了？", titleEn: "Moving Out?", me: "Dan",
@@ -386,8 +386,8 @@ LIB.sitcom = {
       ["give someone a ring", "给某人打电话", "澳洲／英式口语，= call someone。"]
     ],
     quiz: [
-      ["房东想怎么做？", ["每周涨五十块房租", "卖掉公寓", "让他们马上搬走"], 0, "put the rent up by fifty dollars a week."],
-      ["丹提出的办法是", ["签更长的租约，并自己维修", "大家都搬走", "不交房租"], 0, "sign a longer lease + fix the broken stuff."],
+      ["What does the landlord want to do?", ["Put the rent up by fifty dollars a week", "Sell the flat", "Make them move out straight away"], 0, "房东要每周涨五十块房租：put the rent up。"],
+      ["What's Dan's idea?", ["Offer to sign a longer lease and fix things themselves", "Everyone moves out", "Stop paying rent"], 0, "签更长的租约，并自己维修：sign a longer lease + fix the broken stuff。"],
       ["“I'll give him a ring” 的意思是", ["我会给他打电话", "我会送他戒指", "我会去敲门"], 0, "give someone a ring = 打电话。"]
     ] }
   ]

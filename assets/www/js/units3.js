@@ -53,7 +53,7 @@ UNITS.push(
     { ctx: "对方问你做什么工作，你想突出相关经验。", say: "So what do you do?", opts: ["I'm a civil engineer. I've spent eight years on rail and bridge projects.", "I am engineer, very good, the best.", "Many things, I do many jobs."], a: 0, why: "职位 + 具体经验，简洁有料，不自夸。" },
     { ctx: "你想委婉地表达希望对方留意工作机会。", say: "", opts: ["I'd really appreciate it if you could keep me in mind.", "You must give me a job.", "Remember me for job, okay?"], a: 0, why: "I'd appreciate it if you could... 非常得体。" },
     { ctx: "你转行了，想说之前的技能能用到新工作上。", say: "", opts: ["A lot of my skills are transferable.", "My skills can move.", "My skills are transport."], a: 0, why: "transferable skills = 可迁移技能。" },
-    { ctx: "澳洲人觉得哪种自我介绍更合适？", say: "", opts: ["用具体成果说话，语气谦虚", "强调自己是最好的", "只说名字，不说经历"], a: 0, why: "避免 tall poppy，用事实和数据说话。" }
+    { ctx: "面试时介绍自己，哪种说法更符合澳洲人的习惯？", say: "", opts: ["I led a team of five and we cut costs by 20 percent.", "I'm the best engineer you'll ever meet.", "My name is Li. That's all, really."], a: 0, why: "用具体成果说话，语气谦虚；避免自夸（tall poppy）。" }
   ]
 },
 {
@@ -325,10 +325,10 @@ UNITS.push(
   tip: { title: "致辞结构：开场 → 故事 → 意义 → 祝福", body: "1）开场：感谢 + 一个轻松的小幽默（I'll keep this short...）。2）故事：讲一个具体的小故事（第一天、一次帮助），比列举优点更打动人。3）意义：这件事说明了他是什么样的人，团队为什么感激。4）祝福 + 祝酒：Could everyone raise a glass? To...! 控制在 1–2 分钟，语速放慢，在句号处停顿，看着听众。澳洲致辞喜欢真诚 + 一点自嘲幽默。" },
   quiz: [
     { ctx: "主持人请你讲几句，你想轻松开场。", say: "Lei would like to say a few words.", opts: ["Thanks, everyone. I'll keep this short, because I know the food's getting cold.", "Hello. My name is Lei. I am thirty-five years old.", "I don't want to speak."], a: 0, why: "感谢 + 轻松幽默的开场。" },
-    { ctx: "致辞最打动人的内容通常是？", say: "", opts: ["一个具体的小故事", "一长串形容词", "公司的历史"], a: 0, why: "anecdote 让演讲有画面感。" },
+    { ctx: "在退休欢送会上致辞，哪个开头最打动人？", say: "", opts: ["I still remember my first day, when Mary showed me around.", "Mary is kind, smart, hard-working and amazing.", "Our company was founded in 1985."], a: 0, why: "一个具体的小故事（anecdote）最有画面感，比一串形容词更打动人。" },
     { ctx: "你想请大家一起举杯。", say: "", opts: ["Could everyone please raise a glass? To Tom!", "Everyone drink now.", "Cheers, finish your beer."], a: 0, why: "标准的祝酒结尾。" },
     { ctx: "你想祝贺同事退休，说这是他应得的。", say: "", opts: ["You've earned this.", "You are old now.", "Finally you go."], a: 0, why: "You've earned this 真诚得体。" },
-    { ctx: "下列哪个是好的演讲习惯？", say: "", opts: ["放慢语速，句号处停顿，看着听众", "低头念稿，越快越好", "讲十分钟以上"], a: 0, why: "节奏和眼神交流比词汇更重要。" }
+    { ctx: "演讲前朋友给你建议，哪条是好建议？", say: "", opts: ["Slow down, pause at the full stops and look at the audience.", "Read your notes as fast as you can.", "Talk for at least ten minutes."], a: 0, why: "放慢语速、句号处停顿、看着听众，比用难词更重要。" }
   ]
 },
 {

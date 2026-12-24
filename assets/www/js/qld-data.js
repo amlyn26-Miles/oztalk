@@ -6,7 +6,7 @@ var LIB = G.LIB;
 LIB.qld = [
   { id: "q-form", kind: "word", name: "填表必备词", icon: "📝", sub: "surname、given names、postcode…", lv: "零基础", tip: "在昆州看病、上学、租房、办卡都要填表。表格用词是固定的，认识下面这些词，大部分表格就能自己填。\n三个容易错的地方：\n① surname 填姓，given names 填名\n② 日期是“日/月/年”：3/12 是 12 月 3 日\n③ 表格常写 BLOCK LETTERS，意思是全部用大写字母", drill: [
       ["Surname 这一栏，王小明应该填？", ["Wang", "Xiaoming", "Wang Xiaoming"], 0, "surname = family name 姓。"],
-      ["澳洲表格上的 05/11/2026 是哪一天？", ["11 月 5 日", "5 月 11 日", "看不出来"], 0, "澳洲先写日，再写月。"],
+      ["On an Australian form, what date is 05/11/2026?", ["The fifth of November", "The eleventh of May", "You can't tell"], 0, "澳洲先写日、再写月：05/11 = 11 月 5 日。"],
       ["“Please use BLOCK LETTERS” 是什么意思？", ["全部用大写字母写", "写在方框外面", "用铅笔写"], 0, "block letters / capital letters 大写字母。"],
       ["“Delete whichever does not apply” 要你做什么？", ["把不符合的选项划掉", "把整张表删掉", "全部打勾"], 0, "apply 在这里是“适用”。"]
     ], items: [
@@ -57,9 +57,9 @@ LIB.qld = [
   { id: "q-warn", kind: "chunk", name: "看懂警报、准备应急包", icon: "🚨", sub: "Advice → Watch and Act → Emergency Warning", lv: "初级", story: "warn", tip: "澳洲的灾害警报分三级，由轻到重：\n🟡 Advice：暂时没有危险，留意消息\n🟠 Watch and Act：情况在变化，现在就按计划行动\n🔴 Emergency Warning：你有危险，立刻行动\n应急包按每人至少三天准备：饮用水（每人至少 10 升）、不易坏的食物、常用药、手电筒、收音机、充电宝、现金、重要文件。\n（参考：昆州政府 Severe Weather Safety Guide，CC BY 4.0）", drill: [
       ["三级警报里最严重的是？", ["Emergency Warning", "Watch and Act", "Advice"], 0, "Emergency Warning：立刻行动。"],
       ["收到 Watch and Act，应该？", ["现在就按计划行动", "继续睡觉", "等升级了再说"], 0, "情况在变化，act = 行动。"],
-      ["前面的路被水淹了，应该？", ["掉头，换条路", "慢慢开过去", "跟着前车开"], 0, "昆州的口号：If it's flooded, forget it."],
+      ["The road ahead is flooded. What should you do?", ["Turn around and find another way.", "Drive through slowly.", "Follow the car in front."], 0, "昆州的口号：If it's flooded, forget it. 掉头换路。"],
       ["树倒了压坏屋顶，没人受伤，打哪个电话？", ["SES 132 500", "000", "131 450"], 0, "风雨造成的房屋损坏找 SES；有生命危险才打 000。"],
-      ["气旋中间突然风平浪静，应该？", ["继续待在屋里，等官方通知", "出去看看", "赶紧开车走"], 0, "那可能是风眼，后面会有更强的风。"]
+      ["During a cyclone, the wind suddenly stops. What should you do?", ["Stay inside and wait for the official all-clear.", "Go outside and have a look.", "Get in the car and leave."], 0, "那可能是风眼（the eye），后面会有更强的风。"]
     ], items: [
       "If it's flooded, forget it.||水淹了就别过|The road's under water. If it's flooded, forget it.|路被水淹了。水淹了就别过。|昆州政府的防洪口号，人人会说。",
       "Do you have an emergency kit?||你有应急包吗？|Storm season's coming. Do you have an emergency kit?|雷暴季要来了，你有应急包吗？|kit 成套的用品。",
@@ -73,10 +73,10 @@ LIB.qld = [
       "A tree has fallen on our roof.||一棵树倒在我们屋顶上了|Hi, a tree has fallen on our roof and water's coming in.|你好，一棵树倒在我们屋顶上，开始漏水了。|打 SES 132 500 时用。"
     ]},
   { id: "q-beach", kind: "chunk", name: "海滩、水母和鳄鱼", icon: "🏖️", sub: "Swim between the flags", lv: "初级", story: "flags", tip: "昆州海滩很美，但要懂规则：\n🔴🟡 红黄旗之间：有救生员，在这里游\n🔴 红旗：海滩关闭，不准下水\n🟡 黄旗：水里可能有危险，要小心\n被离岸流（rip）卷走：保持冷静，不要逆流硬游；举手求救，漂浮省力。\n北部 11 月到次年 5 月是水母高发季。被箱型水母蜇伤：打 000，用醋（vinegar）浇在伤处。\n北部的河、海都可能有鳄鱼，没有警示牌也不代表安全。\n（参考：qld.gov.au，CC BY 4.0）", drill: [
-      ["应该在哪里游泳？", ["红黄旗之间", "红旗旁边", "没人的地方"], 0, "Swim between the red and yellow flags."],
-      ["看到红旗表示？", ["海滩关闭，不要下水", "可以冲浪", "有免费停车"], 0, "Red flag = beach closed。"],
-      ["被离岸流卷走，首先要？", ["保持冷静，漂浮、举手求救", "拼命往岸上游", "潜到水下"], 0, "逆流硬游会很快没力气。"],
-      ["在昆州北部被箱型水母蜇伤，先浇什么？", ["醋", "淡水", "可乐"], 0, "Pour vinegar on it，同时打 000。"]
+      ["Where should you swim at the beach?", ["Between the red and yellow flags", "Next to the red flag", "Where nobody else is"], 0, "红黄旗之间有救生员看护：Swim between the flags。"],
+      ["What does a red flag on the beach mean?", ["The beach is closed. Don't go in the water.", "It's good for surfing.", "There's free parking."], 0, "Red flag = beach closed，海滩关闭，不能下水。"],
+      ["You're caught in a rip. What should you do first?", ["Stay calm, float and raise your arm for help.", "Swim hard straight back to the beach.", "Dive under the water."], 0, "逆流硬游会很快没力气。先漂浮、举手求救。"],
+      ["Someone is stung by a box jellyfish in North Queensland. What do you pour on it?", ["Vinegar", "Fresh water", "Cola"], 0, "Pour vinegar on it，同时打 000。"]
     ], items: [
       "Swim between the flags.||在旗子之间游泳|Always swim between the flags.|一定要在旗子之间游泳。|红黄旗，中间有救生员看着。",
       "Is it safe to swim here today?||今天这里可以游泳吗？|Hi, is it safe to swim here today?|你好，今天这里可以安全游泳吗？|可以直接问救生员 lifeguard。",
@@ -91,7 +91,7 @@ LIB.qld = [
     ]},
   { id: "q-heat", kind: "chunk", name: "热天干活和工作安全", icon: "🥵", sub: "I need to take a break in the shade", lv: "中级", story: "heat", tip: "昆州夏天又热又潮，工厂、工地、农场、厨房都容易中暑。\n身体不舒服要马上说，这不是偷懒。雇主有责任保证工作场所安全，包括提供凉的饮用水和休息的地方。\n看到危险（hazard）要报告（report）。\n昆州工作安全机构 WorkSafe Queensland：1300 362 128。", drill: [
       ["“hazard” 是？", ["可能造成伤害的危险因素", "休息时间", "工资单"], 0, "报告危险：report a hazard。"],
-      ["头晕、恶心，应该先？", ["马上告诉主管，到阴凉处休息", "忍到下班", "喝杯咖啡继续"], 0, "可能是中暑的早期表现。"],
+      ["You feel dizzy and sick at work on a hot day. What should you do first?", ["Tell your supervisor and rest in the shade.", "Keep going until the end of your shift.", "Have a coffee and keep working."], 0, "头晕恶心可能是中暑的早期表现，马上告诉主管。"],
       ["“I don't feel safe doing this” 的作用是？", ["礼貌说明这样做不安全", "说自己很懒", "请求涨工资"], 0, "描述自己的感受，不指责别人。"]
     ], items: [
       "I'm feeling dizzy.|ˈdɪzi|我头晕|I'm feeling dizzy. I need to sit down.|我头晕，得坐下。|不舒服要马上说出来。",
@@ -106,7 +106,7 @@ LIB.qld = [
       "Slip, slop, slap.||穿上、涂上、戴上（防晒口号）|Don't forget: slip, slop, slap before you go out.|出门前别忘了穿上、涂上、戴上。|slip on a shirt, slop on sunscreen, slap on a hat。"
     ]},
   { id: "q-rent", kind: "chunk", name: "在昆州租房", icon: "🔑", sub: "bond、entry condition report、RTA…", lv: "中级", story: "rent", tip: "昆州管租房的机构叫 RTA（Residential Tenancies Authority），电话 1300 366 311，有免费口译。\n几条实用规则：\n① 入住要填 entry condition report（房屋状况报告），拍照留底，退租时靠它说话\n② 涨租至少间隔 12 个月，一般租约要提前两个月书面通知\n③ 漏气、爆水管、电路危险属于 emergency repairs（紧急维修）\n④ 正常磨损叫 fair wear and tear，不用你赔\n规则会变，以 rta.qld.gov.au 为准。", drill: [
-      ["昆州涨房租，两次之间至少隔多久？", ["12 个月", "3 个月", "没有限制"], 0, "参考 RTA：至少 12 个月。"],
+      ["In Queensland, how often can the landlord put the rent up?", ["Once every 12 months at most", "Every 3 months", "Any time"], 0, "参考 RTA：两次涨租至少隔 12 个月。"],
       ["地毯用了几年自然变薄，属于？", ["fair wear and tear", "damage", "bond"], 0, "正常磨损，不用赔。"],
       ["刚入住发现墙上有洞，应该？", ["写进 entry condition report 并拍照", "自己补上", "什么都不说"], 0, "不写清楚，退租时可能算到你头上。"],
       ["半夜水管爆了，属于？", ["emergency repairs", "routine repairs", "renovation"], 0, "紧急维修，马上联系中介或指定的维修人员。"]
@@ -135,8 +135,8 @@ LIB.qld = [
       "Cheers, driver!||谢谢师傅！|Cheers, driver! Have a good one.|谢谢师傅，祝你愉快！|澳洲人下车会跟司机道谢。"
     ]},
   { id: "q-drive", kind: "chunk", name: "昆州驾照和开车", icon: "🚗", sub: "learner、P plates、rego、give way…", lv: "中级", tip: "持永居等 resident visa 或澳洲公民，在昆州住满 3 个月后，就不能再用海外驾照开车，要换昆州驾照。\n转换要带：海外驾照原件、NAATI 认可的英文翻译（驾照不是英文时）、身份证明原件和昆州住址证明。\n除非你的情况可以免考，否则要考交规（road rules test）和路考（practical driving test）。\n规则会变，以 qld.gov.au 为准。", drill: [
-      ["永居在昆州住满多久后不能再用海外驾照？", ["3 个月", "3 年", "没有限制"], 0, "参考 qld.gov.au。"],
-      ["中文驾照要配什么？", ["认可译员的英文翻译", "自己手写翻译", "什么都不用"], 0, "找 NAATI 认可译员。"],
+      ["You're a permanent resident in Queensland. How long can you drive on your overseas licence?", ["Three months", "Three years", "As long as you like"], 0, "住满 3 个月后要换昆州驾照（参考 qld.gov.au）。"],
+      ["Your licence is in Chinese. What else do you need?", ["An English translation from an accredited translator", "A translation you write yourself", "Nothing else"], 0, "要 NAATI 认可译员的英文翻译。"],
       ["路牌 GIVE WAY 是什么意思？", ["让行", "单行道", "禁止停车"], 0, "美式写 YIELD。"],
       ["rego 是什么？", ["车辆注册", "驾照", "汽油"], 0, "registration 的缩写。"]
     ], items: [

@@ -52,7 +52,7 @@ UNITS.push(
     { ctx: "你走进银行，想开一个日常账户。", say: "How can I help you today?", opts: ["I'd like to open an everyday account, please.", "I want bank.", "Open me account."], a: 0, why: "I'd like to + 动词，礼貌说明来意。" },
     { ctx: "你想知道账户有没有月费。", say: "", opts: ["Are there any monthly fees?", "How many fee is month?", "Is monthly money?"], a: 0, why: "Are there any + 名词复数？问是否有。" },
     { ctx: "你发现账单上有一笔陌生的扣款。", say: "", opts: ["There's a transaction I don't recognise.", "Someone eat my money.", "I don't know this bank."], a: 0, why: "transaction 交易；recognise 认出（澳洲拼写 -ise）。" },
-    { ctx: "收到短信：“你的账户被冻结，点击链接验证”。应该？", say: "", opts: ["不点，直接打银行官方电话核实", "点链接输入密码", "回复短信要求解冻"], a: 0, why: "这是典型 scam。银行不会让你点链接验证。" },
+    { ctx: "你收到一条短信：“Your account has been frozen. Click the link to verify.” 你会怎么做、怎么说？", say: "", opts: ["I won't click it. I'll call the bank on the number on my card.", "I'll click the link and enter my password.", "I'll reply and ask them to unfreeze it."], a: 0, why: "这是典型的 scam（诈骗）。银行不会让你点链接验证，要打银行卡背面的官方电话核实。" },
     { ctx: "超市收银员问 Any cash out?，你不需要。", say: "Any cash out?", opts: ["No, thanks.", "Yes, cash out the door.", "I'm out of cash."], a: 0, why: "cash out 是刷卡顺便取现金。不要就说 No, thanks。" }
   ]
 },
@@ -378,7 +378,7 @@ UNITS.push(
   quiz: [
     { ctx: "你拨打 000，接线员问需要哪种服务。家里着火了。", say: "Police, Fire or Ambulance?", opts: ["Fire, please!", "Hello, I'm Lei.", "Yes."], a: 0, why: "先直接说需要的服务。" },
     { ctx: "接线员问地址，你住 Wattle 街 12 号 Parramatta 区。", say: "What's the address?", opts: ["12 Wattle Street, Parramatta.", "Parramatta, Wattle, 12, Australia.", "My home."], a: 0, why: "门牌号 + 街名 + 区名。" },
-    { ctx: "你的手机丢了，不紧急，想报案。应该打？", say: "", opts: ["131 444", "000", "1800 022 222"], a: 0, why: "非紧急报警打 Police Assistance Line 131 444。" },
+    { ctx: "你的手机丢了，不紧急，想报案。你会怎么说？", say: "", opts: ["I'll call the Police Assistance Line on 131 444.", "I'll call triple zero.", "I'll call 1800 022 222."], a: 0, why: "非紧急报警打 Police Assistance Line 131 444；000 只用于紧急情况。" },
     { ctx: "你英语不够好，想要中文翻译。", say: "", opts: ["I need a Mandarin interpreter, please.", "I need Chinese man.", "No English, sorry, bye."], a: 0, why: "可以免费请求口译员。" },
     { ctx: "有人倒地，接线员问他是否有呼吸。他没有。", say: "Is he breathing?", opts: ["No, he's not breathing.", "No, he isn't breath.", "He breathing no."], a: 0, why: "He's not breathing。" }
   ]
@@ -705,7 +705,7 @@ UNITS.push(
   quiz: [
     { ctx: "同事问你支持哪个队，你还没有主队。", say: "Who do you go for?", opts: ["I haven't picked a team yet. Who do you go for?", "I go for the bus.", "I don't go."], a: 0, why: "go for 在这里是“支持”。" },
     { ctx: "朋友约你去看比赛，你想去。", say: "Wanna come to the game?", opts: ["Count me in!", "Count me out!", "Count numbers."], a: 0, why: "Count me in = 算我一个。" },
-    { ctx: "在海滩应该在哪里游泳？", say: "", opts: ["红黄旗之间", "没人的地方", "礁石旁边"], a: 0, why: "红黄旗之间有救生员看护。" },
+    { ctx: "朋友问你该在哪里游泳，你怎么回答？", say: "", opts: ["Swim between the red and yellow flags.", "Swim where nobody else is.", "Swim near the rocks."], a: 0, why: "红黄旗之间有救生员看护。" },
     { ctx: "同事说球队 got smashed，意思是？", say: "They got smashed.", opts: ["输得很惨", "喝醉了", "赢得很轻松"], a: 0, why: "smashed 在体育里是惨败（也可指喝醉，看语境）。" },
     { ctx: "你想说你不太懂规则。", say: "", opts: ["I don't really get the rules.", "I don't take rules.", "Rules no."], a: 0, why: "get = 理解。" }
   ]
