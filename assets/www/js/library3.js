@@ -123,7 +123,15 @@
       "That's very difficult.|It's quite a challenge.|ɪts ˌkwaɪt ə ˈtʃælɪndʒ|这挺有挑战的|Learning English at sixty is quite a challenge, but I'm enjoying it.|六十岁学英语挺有挑战的，不过我学得很开心。|very difficult 没错。quite a challenge 更积极，带着“难但愿意做”的意思。",
       "Tell me.|Let me know.|ˌlet mi ˈnəʊ|告诉我一声|Let me know if you need a lift.|需要搭车的话跟我说一声。|Tell me 听起来像命令，Let me know 是“有消息告诉我”，更客气，发消息、写邮件常用。",
       "Look at this.|Take a look at this.|ˌteɪk ə ˈlʊk ət ðɪs|你看一下这个|Can you take a look at this letter for me?|你能帮我看一下这封信吗？|两句都对。Take a look 语气更轻松，也常用来请人帮忙看看、检查一下。澳洲人也说 Have a look。",
-      "Listen to me.|Hear me out.|ˌhɪə mi ˈaʊt|听我把话说完|I know you're busy, but hear me out.|我知道你忙，但请听我说完。|Listen to me 有点强硬；Hear me out 是请对方别打断、先听完，讨论或有分歧时用。"
+      "Listen to me.|Hear me out.|ˌhɪə mi ˈaʊt|听我把话说完|I know you're busy, but hear me out.|我知道你忙，但请听我说完。|Listen to me 有点强硬；Hear me out 是请对方别打断、先听完，讨论或有分歧时用。",
+      "Let's start.|Let's get the ball rolling.|ˌlets ˌɡet ðə ˈbɔːl ˌrəʊlɪŋ|我们开始吧|Everyone's here, so let's get the ball rolling.|人都到了，我们开始吧。|Let's start 完全没错。get the ball rolling 是“让球滚起来”，开会、开工时说，听起来更轻松有劲。",
+      "Thanks.|I really appreciate it.|aɪ ˌrɪəli əˈpriːʃieɪt ɪt|真的很感谢|Thanks for driving me to the hospital. I really appreciate it.|谢谢你开车送我去医院，真的很感激。|小事说 Thanks 或 Cheers 就够了。别人帮了大忙时说 I really appreciate it，显得更真心。",
+      "You're wrong.|I think you might be mistaken.|aɪ ˌθɪŋk ju ˌmaɪt bi mɪˈsteɪkən|你可能弄错了|I think you might be mistaken. The shop closes at five, not six.|你可能记错了，店五点关门，不是六点。|You're wrong 很直接，容易让人不舒服。加上 I think 和 might，指出错误也不伤和气，在澳洲尤其重要。",
+      "Let's go.|Let's get going.|ˌlets ˌɡet ˈɡəʊɪŋ|我们该走了|It's getting late. Let's get going.|不早了，我们出发吧。|两句都常用。Let's get going 多了一点“别再拖了，该动身了”的意思。澳洲人也常说 Let's head off。",
+      "Sorry.|I apologise for the inconvenience.|aɪ əˈpɒlədʒaɪz fə ði ˌɪnkənˈviːniəns|给您带来不便，非常抱歉|We apologise for the inconvenience. The lift will be fixed tomorrow.|给您带来不便，非常抱歉，电梯明天修好。|这是正式说法，用在工作、客服、通知里。日常小事说 Sorry 或 Sorry about that 就行，太正式反而生分。澳洲拼写是 apologise。",
+      "Come here.|Come on over.|ˌkʌm ɒn ˈəʊvə|过来吧（来我家坐坐）|We're having a barbie on Saturday. Come on over!|我们周六烧烤，过来玩吧！|Come here 像叫人过来，有点命令口气。Come on over 是热情地请人过来或来家里坐。",
+      "See you soon.|Catch you later.|ˌkætʃ ju ˈleɪtə|回头见|“I'm off now.” “No worries, catch you later.”|“我先走了。”“好，回头见。”|意思不完全一样：See you soon 是“很快会再见”；Catch you later 是随口的“回头见”，不一定很快见。澳洲人常说 See ya、Catch ya。",
+      "Let's stop.|Let's call it a day.|ˌlets ˌkɔːl ɪt ə ˈdeɪ|今天就到这里吧|We've done enough painting. Let's call it a day.|刷得差不多了，今天就到这吧。|Let's stop 只是“停下”；call it a day 专指“今天的活干完了，收工”。晚上收工也可以说 call it a night。"
     ]}
   ];
 

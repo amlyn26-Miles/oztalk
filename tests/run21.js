@@ -38,7 +38,7 @@ async function home(page, p, arg) { await page.evaluate(([p, arg]) => { App.mode
   const up = await page.evaluate(() => { const g = LIB.upgrades.find(x => x.id === 'talk'); const it = g.items[0];
    const card = Lesson.sayCard(it); const r = LIB.roots.find(x => x.root === 'port');
    return { n: g.items.length, soft: it.soft, noDont: !/Don't say/.test(card), both: r.items.some(x => x.en === 'deport') && r.items.some(x => x.en === 'airport' && /portus|港口/.test(x.parts)), q: g.items.every(x => x.ipa && x.note) }; });
-  ok('soft upgrade group + port family ' + tag, up.n === 11 && up.soft && up.noDont && up.both && up.q, JSON.stringify(up));
+  ok('soft upgrade group + port family ' + tag, up.n === 19 && up.soft && up.noDont && up.both && up.q, JSON.stringify(up));
   await home(page, 'wordGroup', 'v:' + (await page.evaluate(() => LIB.upgrades.findIndex(x => x.id === 'talk'))));
   await T.click(page, '[data-a="learnGroup"]'); await T.sleep(300); await page.screenshot({ path: T.SHOTS + 'K_say_' + tag + '.png' });
   const ul = []; await T.solveLesson(page, 'wrong-first', ul);
