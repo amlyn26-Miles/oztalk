@@ -16,8 +16,8 @@ function ok(n, c, i) { if (!c) fails++; console.log((c ? 'PASS ' : 'FAIL ') + n 
     await page.screenshot({ path: T.SHOTS + 'L_pill_' + vp.width + '.png' });
     await T.click(page, '.ds-pill');
     await page.waitForTimeout(500);
-    const sh = await page.evaluate(() => { const s = document.querySelector('#overlay .ds-sheet'); return s ? { en: s.querySelector('.en').textContent, words: s.querySelectorAll('.ds-word').length } : null; });
-    ok('daily sheet opens with words', sh && sh.en.length > 5 && sh.words > 0, JSON.stringify(sh));
+    const sh = await page.evaluate(() => { const s = document.querySelector('#overlay .ds-sheet'); return s ? { en: s.querySelector('.en').textContent, words: s.querySelectorAll('.ds-word').length, ex: !!s.querySelector('.ds-ex') } : null; });
+    ok('daily sheet opens with words or dialogue', sh && sh.en.length > 5 && (sh.words > 0 || sh.ex), JSON.stringify(sh));
     await page.screenshot({ path: T.SHOTS + 'L_sheet_' + vp.width + '.png' });
     const add = await page.$('#overlay .ds-sheet [data-a="addCardKeep"]');
     if (add) { await add.click(); await page.waitForTimeout(300);

@@ -545,3 +545,4 @@ body { letter-spacing: .1px; }
 .must-prev .en { font-weight: 700; }
 .must-no { font-size: 11px; color: var(--text3); font-weight: 700; }
 .must-card { border-left: 4px solid #DC2626; }
+.ds-ex{margin-top:6px;padding:8px 10px;border-radius:10px;background:rgba(147,51,234,.07);line-height:1.6}

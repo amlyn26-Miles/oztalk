@@ -923,7 +923,7 @@ function kindPools() {
   Items.all().forEach(function (x) { var k = x.kind === "aussie" ? "chunk" : x.kind; (P[k] = P[k] || { en: [], zh: [] }); P[k].en.push(x.en); P[k].zh.push(x.zh); });
   return P;
 }
-function tafeGroup(it) { if (!it.tafe) return null; var g = null; (LIB.tafe || []).concat(LIB.qld || [], LIB.cards || [], LIB.must || []).forEach(function (x) { if (x.id === it.tafe) g = x; }); return g; }
+function tafeGroup(it) { if (!it.tafe) return null; var g = null; (LIB.tafe || []).concat(LIB.qld || [], LIB.cards || [], LIB.must || [], LIB.plain || []).forEach(function (x) { if (x.id === it.tafe) g = x; }); return g; }
 function poolFor(it, P, f) {
   var k = it.kind === "aussie" ? "chunk" : it.kind, base = (P[k] || P.word)[f], g = tafeGroup(it), near = [];
   if (g) near = g.items.map(function (x) { return x[f]; });
@@ -1002,7 +1002,7 @@ B.tafeLesson = function (items, g) {
   var bl = items.filter(function (x) { var n = toks(x.en).length; return x.kind !== "word" && n >= 3 && n <= 9; });
   if (bl.length) { var x0 = U.pick(bl, 1)[0]; ex.push({ type: "build", target: x0.en, zh: x0.zh, listen: true }); }
   dr.slice(0, 3).forEach(function (d) { ex.push(drillEx(d)); });
-  U.pick(items, Math.min(2, items.length)).forEach(function (x) { ex.push({ type: "speak", en: x.ex || x.en, zh: x.exZh || x.zh }); });
+  U.pick(items, Math.min(2, items.length)).forEach(function (x) { ex.push(g.plain ? { type: "speak", en: x.en, zh: x.zh } : { type: "speak", en: x.ex || x.en, zh: x.exZh || x.zh }); });
   var r = U.pick(items, 1)[0]; if (r && toks(r.en).length <= 12) ex.push({ type: "speak", en: r.en, zh: r.zh, recall: true });
   return ex;
 };

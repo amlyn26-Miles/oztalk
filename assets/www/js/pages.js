@@ -155,6 +155,9 @@ function dlgPlayAll() {
 
 // ------------------------------------------------------------------ helpers
 function daily() {
+  // 每日一句：优先从“经典对白句”里选，每天一句，带小对话和“字面 vs 真正意思”
+  var pl = []; (LIB.plain || []).forEach(function (g) { pl = pl.concat(g.items); });
+  if (pl.length) { var x = pl[U.hash(U.today()) % pl.length]; return { en: x.en, zh: x.zh, note: x.note, ex: x.ex, exZh: x.exZh, id: x.id }; }
   var pool = [];
   UNITS.forEach(function (u) { u.chunks.forEach(function (c) { pool.push({ en: c.en, zh: c.zh, note: c.note }); }); });
   LIB.sentences.forEach(function (s) { pool.push({ en: s.en, zh: s.zh, note: s.note }); });
@@ -172,11 +175,13 @@ App.kwList = function (text) {
 };
 function dsBody(ds, compact) {
   var head = '<div class="row"><span class="chip gold">每日一句</span><div class="grow"></div>' + Lesson.miniSay(ds.en) + '</div><div class="en">' + App.kw(ds.en) + '</div><div class="small muted">' + esc(ds.zh) + '</div>';
-  var more = (ds.note ? '<div class="small faint" style="margin-top:4px">' + esc(ds.note) + '</div>' : '') + dsWords(ds.en);
+  var more = (ds.ex ? '<div class="ds-ex"><div class="small">' + esc(ds.ex) + '</div><div class="small muted">' + esc(ds.exZh || "") + '</div></div>' : '') +
+    (ds.note ? '<div class="small faint" style="margin-top:4px">' + (ds.id ? '字面 vs 真正意思：' : '') + esc(ds.note) + '</div>' : '') + dsWords(ds.en) +
+    (ds.id ? '<div class="row" style="gap:8px;margin-top:8px">' + (S.cards[ds.id] ? '<span class="chip">已加入复习</span>' : '<button class="chip-btn" data-a="addCardKeep" data-id="' + esc(ds.id) + '">+ 加入复习</button>') + '<button class="chip-btn" data-a="go" data-v="plain">更多经典对白 ›</button></div>' : '');
   if (!compact) return head + more;
   // 学习页上默认收起：只占两三行，“继续学习”和每日一句一屏都能看到；点开再看重点词、音标和记忆技巧
   var n = App.kwList(ds.en).length;
-  return head + (more ? '<details class="ds-more"><summary class="small">' + (n ? '重点词 ' + n + ' 个：音标、中文和记法' : '用法说明') + '</summary>' + more + '</details>' : '');
+  return head + (more ? '<details class="ds-more"><summary class="small">' + (ds.id ? '什么时候说、为什么这么说' : n ? '重点词 ' + n + ' 个：音标、中文和记法' : '用法说明') + '</summary>' + more + '</details>' : '');
 }
 // 今日必背：每天固定几句新句 + 到期复习，一次刷完
 function mustCard() {
@@ -369,6 +374,7 @@ Pages.practice = function () {
     tafe: ["🎓", "TAFE 课堂笔记", "俚语、语法、听力阅读", "#0EA5A4"],
     qld: ["🍍", "昆士兰生活英语", "租房、暴雨、看病、上学、免费网站", "#B4235A"],
     cards: ["📸", "生活小知识卡", "电器说法、口头禅、报号码…", "#0891B2"],
+    plain: ["🎬", "经典对白句", "单词都认识，合起来却听不懂", "#9333EA"],
     must: ["📌", "口语必背 1000 句", "每天 10 句，反复刷到背熟", "#DC2626"],
     words: ["📖", "单词", "单元词汇 + 扩展词库", "#12A16B"],
     upgrade: ["🔼", "词汇升级", "Don't say “very angry”", "#E5484D"],
@@ -379,7 +385,7 @@ Pages.practice = function () {
     grammar: ["🧩", "实用语法", "15 个口语语法点", "#6366F1"],
     methods: ["🧠", "记忆方法", "碎片时间也能记得牢", "#C026D3"]
   };
-  var groups = [["情景和对话", ["scenarios", "dialogues", "tafe", "qld"]], ["词汇", ["must", "cards", "words", "upgrade", "roots", "idioms", "phrases"]], ["发音、语法和记忆", ["pron", "grammar", "methods"]]];
+  var groups = [["情景和对话", ["scenarios", "dialogues", "tafe", "qld"]], ["词汇", ["must", "plain", "cards", "words", "upgrade", "roots", "idioms", "phrases"]], ["发音、语法和记忆", ["pron", "grammar", "methods"]]];
   var sc = LIB.sitcom, seen = Object.keys(S.sitcom || {}).length;
   var h = '<div class="topbar"><h1>练习</h1></div><div class="wrap">';
   h += '<button class="feat" data-a="go" data-v="sitcom"><div class="feat-tag">情景剧 · 第一季</div><div class="feat-t">' + esc(sc.title) + '</div><div class="feat-en en">' + esc(sc.titleEn) + '</div>' +
@@ -538,6 +544,7 @@ function groupItems(arg) {
   if (p[0] === "f") { var fg = LIB.tafe[i]; return { title: fg.name, items: fg.items, tafe: fg, lesson: function (its) { return Lesson.build.tafeLesson(its, fg); }, desc: "每组先看课堂要点，再听、选、填空、拼句、开口说；复习时同一个点会换题型反复出现" }; }
   if (p[0] === "q") { var qg = LIB.qld[i]; return { title: qg.name, items: qg.items, tafe: qg, lesson: function (its) { return Lesson.build.tafeLesson(its, qg); }, desc: "先看要点，再听、选、拼句、开口说；复习时会换题型反复出现" }; }
   if (p[0] === "n") { var ng = LIB.must[i]; return { title: ng.name, items: ng.items, tafe: ng, lesson: function (its) { return Lesson.build.tafeLesson(its, ng); }, desc: "先听、看中文、选、拼句、开口说；学过的进复习，复习间隔更短，反复出现" }; }
+  if (p[0] === "d") { var dg = LIB.plain[i]; return { title: dg.name, items: dg.items, tafe: dg, lesson: function (its) { return Lesson.build.tafeLesson(its, dg); }, desc: "先看小对话和“字面 vs 真正意思”，再听、选、拼句、跟读；学过的复习间隔更短，反复出现" }; }
   if (p[0] === "k") { var kg = LIB.cards[i]; return { title: kg.name, items: kg.items, tafe: kg, lesson: function (its) { return Lesson.build.tafeLesson(its, kg); }, desc: "先看要点，再听、选、拼句、开口说；复习时会换题型反复出现" }; }
   if (p[0] === "s") return { title: "澳洲口语", items: LIB.slang };
   if (p[0] === "t") return { title: "常用句", items: LIB.sentences };
@@ -572,6 +579,14 @@ Pages.must = function () {
   h += setSeg("每天新学几句", "mustPer", [[5, "5 句"], [10, "10 句"], [15, "15 句"], [20, "20 句"]], per);
   h += '<div class="small muted" style="margin:0 4px 12px;line-height:1.6">原清单里的错句已经改正（比如 Count me on → Count me in、under the weather 是身体不舒服），过时或生硬的换成了澳洲人现在真会说的说法，每句都标了用法。</div>';
   h += '<div class="sec-title">全部分组</div>' + libList(LIB.must, "n");
+  return h + '</div>';
+};
+Pages.plain = function () {
+  var all = []; LIB.plain.forEach(function (g) { all = all.concat(g.items); });
+  var n = all.filter(function (x) { return S.cards[x.id]; }).length;
+  var h = sub("经典对白句") + '<div class="wrap"><div class="box tip" style="margin-bottom:12px"><div class="lbl">' + I("bulb") + '为什么要学这些</div>像 “Always have, always will.”、“Tell me about it.”、“I\'m good.” 这样的句子，每个单词都认识，合在一起意思却完全不同。电影、电视剧和澳洲人日常聊天里天天出现，听不懂就接不上话。<br>每句都配一段小对话，说明什么时候用，再对比“字面意思”和“真正意思”。学过的句子复习间隔比普通内容短，会反复出现。</div>';
+  h += '<div class="small muted" style="margin:0 4px 12px">已学 ' + n + ' / ' + all.length + ' 句 · 学习页的“每日一句”也从这里选</div>';
+  h += '<div class="sec-title">全部分组</div>' + libList(LIB.plain, "d");
   return h + '</div>';
 };
 Pages.cards = function () {
@@ -739,7 +754,7 @@ function skipTest(ui) {
 
 var ACT = App.actions = {
   tab: function (el) { App.tab = el.dataset.v; App.stack = []; App.render(); U.$("#view").scrollTop = 0; },
-  go: function (el) { App.go(el.dataset.v, el.dataset.arg); },
+  go: function (el) { if (U.$("#overlay").classList.contains("show")) App.closeSheet(); App.go(el.dataset.v, el.dataset.arg); },
   back: function () { App.back(); },
   say: function (el) { TTS.speak(el.dataset.t); },
   saySlow: function (el) { TTS.speak(el.dataset.t, true); },
