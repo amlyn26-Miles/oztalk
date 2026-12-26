@@ -586,7 +586,7 @@ LIB.sentences.push(
  "This isn't what I ordered.|这不是我点的。|",
  "Could we have the bill, please?|能结账吗？|",
  "Can we split it?|我们能分开付吗？|",
- "Can I get this to go?|这个能打包带走吗？|",
+ "Can I get this to take away?|这个能打包带走吗？|澳洲说 takeaway；美式说 to go。",
  "Can I get it without onion?|能不放洋葱吗？|",
  "Is it spicy?|辣吗？|",
  "What do you recommend?|你推荐什么？|",

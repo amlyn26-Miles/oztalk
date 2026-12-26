@@ -89,7 +89,7 @@ LIB.must.push(
     "I'd like to return this.|我想退这个。|",
     "It's faulty.|这个有毛病。|",
     "Do you have a loyalty card?|你有会员卡吗？|如 Flybuys、Everyday Rewards。",
-    "When does the store close?|商店几点关门？|",
+    "What time does the shop close?|商店几点关门？|澳洲多说 shop，美式说 store。",
     "Are you open on Sundays?|你们周日开门吗？|",
     "Is this the queue?|这是排队的地方吗？|澳洲说 queue，美国说 line。",
     "Are you in the line?|你在排队吗？|",

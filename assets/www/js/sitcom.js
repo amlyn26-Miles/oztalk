@@ -11,7 +11,7 @@ function watched() { return SC.episodes.filter(function (e) { return rec(e.id); 
 App.Pages.sitcom = function () {
   var eps = SC.episodes, done = watched(), totalStars = 0;
   eps.forEach(function (e) { var r = rec(e.id); if (r) totalStars += stars(r.best); });
-  var h = sub("美剧情景剧") + '<div class="wrap">';
+  var h = sub("澳洲情景喜剧") + '<div class="wrap">';
   h += '<div class="card sc-hero"><div class="row"><span style="font-size:40px">📺</span><div class="grow"><b style="font-size:19px">' + esc(SC.title) + '</b> <span class="small muted en">' + esc(SC.titleEn) + '</span>' +
     '<div class="small muted">第一季 · ' + eps.length + ' 集 · 已看 ' + done.length + ' 集 · ★ ' + totalStars + ' / ' + eps.length * 3 + '</div></div></div>' +
     '<div class="small" style="margin-top:8px">' + esc(SC.intro) + '</div>' +

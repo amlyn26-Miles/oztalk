@@ -368,7 +368,7 @@ Pages.learn = function () {
 
 Pages.practice = function () {
   var mods = {
-    sitcom: ["📺", "美剧情景剧", "看剧、填空、谁说的、听写、角色扮演", "#7C5CFC"],
+    sitcom: ["📺", "澳洲情景喜剧", "看剧、填空、谁说的、听写、角色扮演", "#7C5CFC"],
     scenarios: ["🎭", "情景模拟", allScenes().length + " 个生活场景 × 三关", "#F97316"],
     dialogues: ["🗣️", "英语对话", "听对话、跟读、角色扮演", "#2F80ED"],
     tafe: ["🎓", "TAFE 课堂笔记", "俚语、语法、听力阅读", "#0EA5A4"],

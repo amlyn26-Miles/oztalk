@@ -99,7 +99,7 @@
       "Is your home full of things you never use?||你家是不是堆满了从来不用的东西？|Is your home full of things you never use?|你家是不是堆满了从来不用的东西？|话题开场问句。",
       "We have too much stuff.||我们东西太多了|We have too much stuff in the garage.|我们车库里东西太多了。|stuff 东西（不可数）。",
       "I wanna get rid of some old clothes.||我想处理掉一些旧衣服|I wanna get rid of some old clothes this weekend.|这周末我想处理掉一些旧衣服。|wanna = want to，只用于口语，书面要写 want to。",
-      "Put it in the trash.|ˈtræʃ|扔进垃圾桶|That's broken, just put it in the trash.|那个坏了，扔垃圾桶吧。|trash 名词是垃圾，动词是扔掉；澳洲更常说 rubbish / bin。",
+      "Put it in the bin.|ˌpʊt ɪt ɪn ðə ˈbɪn|扔进垃圾桶|That's broken, just put it in the bin.|那个坏了，扔垃圾桶吧。|澳洲说 bin（垃圾桶）和 rubbish（垃圾）。美式说 trash，在澳洲听得懂但不常说。",
       "charity shop|ˈtʃærəti ʃɒp|慈善二手店|I'll drop these books at the charity shop.|我把这些书送去慈善店。|澳洲一般叫 op shop（opportunity shop）。",
       "Practice makes perfect.||熟能生巧|Keep going, practice makes perfect.|继续加油，熟能生巧。|澳英：practice 是名词，practise 是动词。",
       "I want to speak English fluently.||我想说一口流利的英语|With daily practice, you'll speak more fluently.|每天练习，你会说得更流利。|fluently 流利地。"
@@ -215,7 +215,7 @@
       "What kind of design would you like?||你想要什么样的设计？|What kind of design would you like for the cake?|蛋糕你想要什么设计？|",
       "condiments|ˈkɒndɪmənts|调味品|The condiments are in aisle five: tomato sauce, BBQ sauce, mustard and mayo.|调料在第五排：番茄酱、烧烤酱、芥末酱和蛋黄酱。|澳洲的 tomato sauce 就是番茄酱（ketchup）。",
       "salad dressing|ˈsæləd ˌdresɪŋ|沙拉酱汁|Can I have Italian dressing on my salad?|我的沙拉要意式酱汁。|",
-      "brand name|ˈbrænd neɪm|品牌名|Is this a brand name or the store brand?|这是名牌还是超市自有品牌？|",
+      "brand name|ˈbrænd neɪm|品牌名|Is this a brand name or home brand?|这是名牌还是超市自有品牌？|澳洲把超市自有品牌叫 home brand。",
       "I'd like salmon and cereal.|ˈsæmən|我要三文鱼和麦片|Can you grab some salmon and a box of cereal?|能帮我拿点三文鱼和一盒麦片吗？|salmon 的 l 不发音；cereal 谷物早餐。"
     ]},
     { id: "past", kind: "chunk", name: "规则动词过去式", icon: "⏪", sub: "watched、liked、stopped、studied", tip: "规则动词过去式四条规则：\n① 直接加 -ed：watch → watched，talk → talked，show → showed，clean → cleaned，play → played\n② 以 e 结尾只加 -d：like → liked，type → typed，bake → baked\n③ 重读闭音节、一个元音 + 一个辅音结尾，双写再加 -ed：stop → stopped，plan → planned，zip → zipped\n④ 辅音 + y 结尾，改 y 为 i 加 -ed：cry → cried，try → tried，study → studied\n不规则动词要单独记：is / are → was / were，go → went，eat → ate。", drill: [
@@ -493,7 +493,7 @@
       ["“Suddenly, the dog started barking.” 是哪个句型？", ["副词 + 主语 + 动词", "主语 + 副词 + 动词", "主语 + 动词 + 副词"], 0, "副词放句首，后面加逗号。"],
       ["“The kids waited quietly.” 是哪个句型？", ["主语 + 动词 + 副词", "副词 + 主语 + 动词", "主语 + 副词 + 动词"], 0, "副词放在动词后面。"],
       ["The firefighter ___ ran into the house.（勇敢地）", ["bravely", "brave", "bravery"], 0, "brave → bravely。"],
-      ["The children ___ waited for the ice cream truck.（急切地）", ["eagerly", "eager", "eagerness"], 0, "eager → eagerly 急切地、热切地。"],
+      ["The children ___ waited for the ice-cream van.（急切地）", ["eagerly", "eager", "eagerness"], 0, "eager → eagerly 急切地、热切地。"],
       ["He answered the interview questions ___.（自信地）", ["confidently", "confident", "confidence"], 0, "confident → confidently。"],
       ["哪个副词回答 How?（怎么做）", ["slowly", "tomorrow", "always"], 0, "slowly 说动作的方式；tomorrow 是时间，always 是频率。"],
       ["The cat ___ looked inside the box.（好奇地）", ["curiously", "curious", "curiosity"], 0, "curious → curiously。"]
@@ -1128,8 +1128,8 @@
       "well-dressed|ˌwel ˈdrest|穿着得体的|He's always well-dressed at work.|他上班总是穿得很得体。|",
       "casual|ˈkæʒuəl|休闲的|She wears casual clothes on weekends.|她周末穿休闲装。|",
       "hoodie|ˈhʊdi|连帽卫衣|He was wearing a black hoodie.|他穿着一件黑色连帽衫。|",
-      "sweater|ˈswetə|毛衣|It's cold, wear a sweater.|天冷，穿件毛衣。|澳洲也叫 jumper。",
-      "sneakers|ˈsniːkəz|运动鞋|She wore white sneakers.|她穿着白色运动鞋。|澳洲也叫 runners。",
+      "jumper|ˈdʒʌmpə|毛衣，套头衫|It's cold, take a jumper.|天冷，带件毛衣。|澳洲最常说 jumper；美式说 sweater，澳洲也听得懂。",
+      "runners|ˈrʌnəz|运动鞋|She wore white runners.|她穿着白色运动鞋。|澳洲多说 runners；美式说 sneakers，英式说 trainers。",
       "sandals|ˈsændəlz|凉鞋|He was wearing sandals.|他穿着凉鞋。|",
       "scarf|skɑːf|围巾|She had a red scarf on.|她围着红围巾。|",
       "uniform|ˈjuːnɪfɔːm|制服|The kids wear a school uniform.|孩子们穿校服。|"
@@ -1201,7 +1201,7 @@
       "A man is trying to break into a car.||一个男人在撬车|A man is trying to break into a car outside my house.|有个男人在我家门口撬车。|break into 闯入、撬开。",
       "He's in his twenties, with a thin build.||他二十多岁，身材瘦|He's in his twenties, about 180 cm, with a thin build.|他二十多岁，大约 180 厘米，身材瘦。|in his twenties 二十几岁。",
       "He has short black hair and a beard.||他是黑色短发，留着胡子|He has short black hair and a beard.|他是黑色短发，有胡子。|",
-      "He's wearing a grey hoodie and blue jeans.||他穿灰色卫衣和蓝色牛仔裤|He's wearing a grey hoodie, blue jeans and white sneakers.|他穿着灰色卫衣、蓝色牛仔裤和白色运动鞋。|从上到下描述。",
+      "He's wearing a grey hoodie and blue jeans.||他穿灰色卫衣和蓝色牛仔裤|He's wearing a grey hoodie, blue jeans and white runners.|他穿着灰色卫衣、蓝色牛仔裤和白色运动鞋。|从上到下描述。",
       "He has a tattoo on his left arm.||他左臂有纹身|He has a tattoo of a snake on his left arm.|他左臂上有一个蛇的纹身。|distinguishing feature 明显特征。",
       "It's a white Toyota ute.||是一辆白色丰田皮卡|It's a white Toyota ute with a dent on the back.|是一辆白色丰田皮卡，后面有个凹痕。|make 品牌；dent 凹痕。",
       "The rego starts with 123.||车牌开头是 123|I didn't see the whole rego, but it starts with 123.|我没看全车牌，但开头是 123。|rego = registration。",
@@ -1467,7 +1467,7 @@
       ["B", "My name is Lin Wei. I'm at 12 Park Street, Sunnybank. My number is 0412 555 019.", "我叫林伟，在 Sunnybank 区 Park 街 12 号，电话 0412 555 019。"],
       ["A", "Can you describe the man, from head to toe?", "你能从头到脚描述一下那个男人吗？"],
       ["B", "He's in his twenties, tall and thin. He has short black hair and a beard.", "他二十多岁，又高又瘦，黑色短发，有胡子。"],
-      ["B", "He's wearing a grey hoodie, blue jeans and white sneakers. He has a tattoo on his left hand.", "他穿灰色卫衣、蓝色牛仔裤和白色运动鞋，左手有纹身。"],
+      ["B", "He's wearing a grey hoodie, blue jeans and white runners. He has a tattoo on his left hand.", "他穿灰色卫衣、蓝色牛仔裤和白色运动鞋，左手有纹身。"],
       ["A", "Is there a vehicle?", "有车吗？"],
       ["B", "Yes, a red Holden hatchback. The rego starts with 7-A-B. There's rust on the back door.", "有，一辆红色霍顿两厢车，车牌开头 7AB，后门有锈。"],
       ["A", "Thank you. Police are on the way. Please stay on the phone and tell me if he leaves.", "谢谢，警察在路上了。请别挂电话，他离开就告诉我。"],
@@ -1476,11 +1476,11 @@
       ["Why did the caller ring 000?", ["A crime was happening right now.", "They lost their wallet.", "Their car broke down."], 0, "正在发生的犯罪打 000。"],
       ["Where was the caller?", ["Inside their house", "In the street", "In the car"], 0, "I'm inside my house."],
       ["How old is the man?", ["In his twenties", "In his forties", "About sixty"], 0, "He's in his twenties."],
-      ["What is the man wearing?", ["A grey hoodie, blue jeans and white sneakers", "A black jacket and shorts", "A uniform"], 0, "从头到脚的描述。"],
+      ["What is the man wearing?", ["A grey hoodie, blue jeans and white runners", "A black jacket and shorts", "A uniform"], 0, "从头到脚的描述。"],
       ["Where is the man's tattoo?", ["On his left hand", "On his neck", "On his right arm"], 0, "a tattoo on his left hand"],
       ["What did the caller say about the car?", ["Red Holden hatchback, rego starts with 7AB, rust on the back door", "White Toyota ute", "Blue van with no rego"], 0, "颜色、品牌型号、车牌、损坏。"],
       ["What did the operator ask the caller to do?", ["Stay on the phone", "Go outside and stop him", "Hang up and wait"], 0, "Please stay on the phone."]
-    ], speak: ["A man is trying to break into my neighbour's car right now.", "He's in his twenties, tall and thin, with short black hair.", "He's wearing a grey hoodie, blue jeans and white sneakers."] }
+    ], speak: ["A man is trying to break into my neighbour's car right now.", "He's in his twenties, tall and thin, with short black hair.", "He's wearing a grey hoodie, blue jeans and white runners."] }
   };
 
   // 发音规则（加入澳音训练）

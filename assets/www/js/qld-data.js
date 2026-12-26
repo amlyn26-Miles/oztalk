@@ -411,7 +411,9 @@ LIB.qldSites = [
     { n: "Reading Writing Hotline", u: "https://www.readingwritinghotline.edu.au/", d: "免费热线，帮成人找附近的读写课，网站上还有免费练习册和简易读物。", tel: "1300 655 506", who: "读写基础弱" }
   ]},
   { cat: "在家自学", items: [
-    { n: "AMEPOnline", u: "https://immi.homeaffairs.gov.au/settling-in-australia/amep/resources", d: "内政部的免费英语学习网站和手机 App，分五个级别，还有入籍主题课，关键词有多种语言翻译。", who: "所有水平", photo: 1 },
+    { n: "AMEPOnline", u: "https://ameponline.homeaffairs.gov.au/", d: "内政部的免费英语学习网站和手机 App，分五个级别，还有入籍主题课，关键词有多种语言翻译。", who: "所有水平", photo: 1 },
+    { n: "ABC Education · Learn English", u: "https://www.abc.net.au/education/learn-english/", d: "澳洲广播公司 ABC 的免费学英语栏目：语法、词汇、学习方法和“澳洲英语”专题，有视频和音频，还教怎么读澳洲地名。初学和进阶都适合。", who: "练听力、澳洲说法" },
+    { n: "Be Connected", u: "https://beconnected.esafety.gov.au/", d: "联邦政府网络安全专员办公室（eSafety）给中老年人的免费网站：学用手机和电脑、视频通话、设置 myGov、识别诈骗。不收费，图书馆和社区中心还有免费面对面辅导。课程是英文的，正好边学技能边练阅读。", who: "中老年人" },
     { n: "SBS Learn English", u: "https://www.sbs.com.au/learnenglish", d: "澳洲公共广播的免费播客和视频，标明难易程度，多数带文字稿，有中文节目。", who: "练听力" },
     { n: "British Council LearnEnglish", u: "https://learnenglish.britishcouncil.org/", d: "TAFE 讲义里“偶遇老朋友”“什么在激励我们”两篇听力就来自这里。按 A1 到 C1 分级，注意是英式口音。", who: "所有水平", photo: 1 },
     { n: "Games4esl", u: "https://games4esl.com/", d: "TAFE 讲义里的向日葵短文、过去式和物主代词练习来自这里，可免费用于个人和课堂学习。", who: "语法练习", photo: 1 },

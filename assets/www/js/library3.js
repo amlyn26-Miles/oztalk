@@ -280,7 +280,7 @@
       "of 对着 + fer 拿 → 拿给对方|offer|ˈɒfə|提供；录用通知|They offered me the job!|他们给我发 offer 了！",
       "con 一起 + fer 带 → 大家带着意见聚一起|conference|ˈkɒnfərəns|会议|She's speaking at a conference in Perth.|她要在珀斯的会议上发言。",
       "suf 下面 + fer 带 → 在下面扛着|suffer|ˈsʌfə|遭受，受苦|Many farmers suffered during the drought.|干旱期间许多农民受了苦。",
-      "dif 分开 + fer 带 → 各带各的|differ|ˈdɪfə|不同|Prices differ from store to store.|每家店价格不一样。"
+      "dif 分开 + fer 带 → 各带各的|differ|ˈdɪfə|不同|Prices differ from shop to shop.|每家店价格不一样。"
     ]},
     { root: "cap / cept", mean: "拿、抓", from: "拉丁语 capere（拿）", items: [
       "ac 朝向 + cept 拿 → 接过来|accept|əkˈsept|接受|We accept all major cards.|我们接受各大银行卡。",

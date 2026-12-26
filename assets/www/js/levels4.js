@@ -64,7 +64,7 @@ LIB.levels = (LIB.levels || []).concat([
     ["B", "A man had smashed the driver's window of a white Mazda. He got in, and about a minute later he drove off.", "一个男的砸了一辆白色马自达的驾驶座车窗，上了车，大概一分钟后就开走了。"],
     ["A", "Can you describe him, from head to toe?", "能从头到脚描述他吗？"],
     ["B", "He was tall, maybe one eighty-five, thin, in his twenties. He had short dark hair and a beard.", "他很高，大概一米八五，瘦，二十多岁。短黑发，有胡子。"],
-    ["B", "He was wearing a grey hoodie with the hood up, black track pants and white sneakers. He had a tattoo on his right hand.", "穿灰色连帽衫，帽子戴着，黑色运动裤，白色运动鞋。右手有纹身。"],
+    ["B", "He was wearing a grey hoodie with the hood up, black track pants and white runners. He had a tattoo on his right hand.", "穿灰色连帽衫，帽子戴着，黑色运动裤，白色运动鞋。右手有纹身。"],
     ["A", "That's very detailed, thank you. Did you see the number plate?", "非常详细，谢谢。看到车牌了吗？"],
     ["B", "I got part of it: it started with five-two-four. It was a Queensland plate. There was a dent in the rear bumper.", "看到一部分：开头是 524，昆州车牌，后保险杠有个凹痕。"],
     ["A", "Which way did he go?", "他往哪个方向开？"],
@@ -74,7 +74,7 @@ LIB.levels = (LIB.levels || []).concat([
   ], quiz: [
     ["按时间顺序讲经过。", "Can you take me through it from the start?", ["At about 3:15, I was loading my shopping when I heard glass breaking.", "A man stole a car.", "It was bad."], 0, "过去进行时 + when 引出突发事件。"],
     ["从头到脚描述嫌疑人，先说什么？", "Describe him from head to toe.", ["身高、体型、年龄，再说头发、胡子", "先说鞋子", "只说他看起来很坏"], 0, "先整体，再从上到下。"],
-    ["描述衣服。", "What was he wearing?", ["A grey hoodie with the hood up, black track pants and white sneakers.", "Normal clothes.", "Grey."], 0, "颜色 + 衣物名称。"],
+    ["描述衣服。", "What was he wearing?", ["A grey hoodie with the hood up, black track pants and white runners.", "Normal clothes.", "Grey."], 0, "颜色 + 衣物名称。"],
     ["说出逃跑方向。", "Which way did he go?", ["He turned left onto Logan Road, heading towards the city.", "That way.", "Fast."], 0, "heading towards 朝……方向。"]
   ], keys: [
     ["take me through it from the start", "从头讲一遍", ""],
