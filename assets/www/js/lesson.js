@@ -923,7 +923,7 @@ function kindPools() {
   Items.all().forEach(function (x) { var k = x.kind === "aussie" ? "chunk" : x.kind; (P[k] = P[k] || { en: [], zh: [] }); P[k].en.push(x.en); P[k].zh.push(x.zh); });
   return P;
 }
-function tafeGroup(it) { if (!it.tafe) return null; var g = null; (LIB.tafe || []).concat(LIB.qld || [], LIB.cards || [], LIB.must || [], LIB.plain || []).forEach(function (x) { if (x.id === it.tafe) g = x; }); return g; }
+function tafeGroup(it) { if (!it.tafe) return null; var g = null; (LIB.tafe || []).concat(LIB.qld || [], LIB.cards || [], LIB.must || [], LIB.plain || [], LIB.patterns || []).forEach(function (x) { if (x.id === it.tafe) g = x; }); return g; }
 function poolFor(it, P, f) {
   var k = it.kind === "aussie" ? "chunk" : it.kind, base = (P[k] || P.word)[f], g = tafeGroup(it), near = [];
   if (g) near = g.items.map(function (x) { return x[f]; });

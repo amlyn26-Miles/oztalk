@@ -374,6 +374,7 @@ Pages.practice = function () {
     tafe: ["🎓", "TAFE 课堂笔记", "俚语、语法、听力阅读", "#0EA5A4"],
     qld: ["🍍", "昆士兰生活英语", "租房、暴雨、看病、上学、免费网站", "#B4235A"],
     cards: ["📸", "生活小知识卡", "电器说法、口头禅、报号码…", "#0891B2"],
+    patterns: ["🧩", "万能句型", "一个句型换词说出很多句", "#0D9488"],
     plain: ["🎬", "经典对白句", "单词都认识，合起来却听不懂", "#9333EA"],
     must: ["📌", "口语必背 1000 句", "每天 10 句，反复刷到背熟", "#DC2626"],
     words: ["📖", "单词", "单元词汇 + 扩展词库", "#12A16B"],
@@ -385,7 +386,7 @@ Pages.practice = function () {
     grammar: ["🧩", "实用语法", "15 个口语语法点", "#6366F1"],
     methods: ["🧠", "记忆方法", "碎片时间也能记得牢", "#C026D3"]
   };
-  var groups = [["情景和对话", ["scenarios", "dialogues", "tafe", "qld"]], ["词汇", ["must", "plain", "cards", "words", "upgrade", "roots", "idioms", "phrases"]], ["发音、语法和记忆", ["pron", "grammar", "methods"]]];
+  var groups = [["情景和对话", ["scenarios", "dialogues", "tafe", "qld"]], ["词汇", ["must", "patterns", "plain", "cards", "words", "upgrade", "roots", "idioms", "phrases"]], ["发音、语法和记忆", ["pron", "grammar", "methods"]]];
   var sc = LIB.sitcom, seen = Object.keys(S.sitcom || {}).length;
   var h = '<div class="topbar"><h1>练习</h1></div><div class="wrap">';
   h += '<button class="feat" data-a="go" data-v="sitcom"><div class="feat-tag">情景剧 · 第一季</div><div class="feat-t">' + esc(sc.title) + '</div><div class="feat-en en">' + esc(sc.titleEn) + '</div>' +
@@ -544,6 +545,7 @@ function groupItems(arg) {
   if (p[0] === "f") { var fg = LIB.tafe[i]; return { title: fg.name, items: fg.items, tafe: fg, lesson: function (its) { return Lesson.build.tafeLesson(its, fg); }, desc: "每组先看课堂要点，再听、选、填空、拼句、开口说；复习时同一个点会换题型反复出现" }; }
   if (p[0] === "q") { var qg = LIB.qld[i]; return { title: qg.name, items: qg.items, tafe: qg, lesson: function (its) { return Lesson.build.tafeLesson(its, qg); }, desc: "先看要点，再听、选、拼句、开口说；复习时会换题型反复出现" }; }
   if (p[0] === "n") { var ng = LIB.must[i]; return { title: ng.name, items: ng.items, tafe: ng, lesson: function (its) { return Lesson.build.tafeLesson(its, ng); }, desc: "先听、看中文、选、拼句、开口说；学过的进复习，复习间隔更短，反复出现" }; }
+  if (p[0] === "y") { var yg = LIB.patterns[i]; return { title: yg.pat, items: yg.items, tafe: yg, lesson: function (its) { return Lesson.build.tafeLesson(its, yg); }, desc: "先看句型说明，再换词填空、选句、拼句、开口说；学过的复习间隔更短，反复出现" }; }
   if (p[0] === "d") { var dg = LIB.plain[i]; return { title: dg.name, items: dg.items, tafe: dg, lesson: function (its) { return Lesson.build.tafeLesson(its, dg); }, desc: "先看小对话和“字面 vs 真正意思”，再听、选、拼句、跟读；学过的复习间隔更短，反复出现" }; }
   if (p[0] === "k") { var kg = LIB.cards[i]; return { title: kg.name, items: kg.items, tafe: kg, lesson: function (its) { return Lesson.build.tafeLesson(its, kg); }, desc: "先看要点，再听、选、拼句、开口说；复习时会换题型反复出现" }; }
   if (p[0] === "s") return { title: "澳洲口语", items: LIB.slang };
@@ -579,6 +581,19 @@ Pages.must = function () {
   h += setSeg("每天新学几句", "mustPer", [[5, "5 句"], [10, "10 句"], [15, "15 句"], [20, "20 句"]], per);
   h += '<div class="small muted" style="margin:0 4px 12px;line-height:1.6">原清单里的错句已经改正（比如 Count me on → Count me in、under the weather 是身体不舒服），过时或生硬的换成了澳洲人现在真会说的说法，每句都标了用法。</div>';
   h += '<div class="sec-title">全部分组</div>' + libList(LIB.must, "n");
+  return h + '</div>';
+};
+Pages.patterns = function () {
+  var all = []; LIB.patterns.forEach(function (g) { all = all.concat(g.items); });
+  var n = all.filter(function (x) { return S.cards[x.id]; }).length;
+  var h = sub("万能句型") + '<div class="wrap"><div class="box tip" style="margin-bottom:12px"><div class="lbl">' + I("bulb") + '怎么学</div>记住一个句型，换几个词就能说出很多句话。每个句型先看说明和例句，再做“换词填空”，最后用自己的话说出来。学过的句型复习间隔比普通内容短，会反复出现。</div>';
+  h += '<div class="small muted" style="margin:0 4px 12px">' + LIB.patterns.length + ' 个句型 · ' + all.length + ' 个例句 · 已学 ' + n + ' 句</div>';
+  LIB.patCats.forEach(function (c, ci) {
+    var gs = []; LIB.patterns.forEach(function (g, gi) { if (g.cat === ci) gs.push(gi); });
+    h += '<div class="sec-title">' + c[1] + ' ' + esc(c[0]) + '</div>';
+    gs.forEach(function (gi) { var g = LIB.patterns[gi], k = g.items.filter(function (x) { return S.cards[x.id]; }).length;
+      h += '<button class="list-item" style="width:100%;text-align:left" data-a="go" data-v="wordGroup" data-arg="y:' + gi + '"><div class="grow"><b class="en">' + esc(g.pat) + '</b><div class="small muted">' + esc(g.zh) + ' · ' + k + ' / ' + g.items.length + '</div></div><span class="chev">' + I("chev") + '</span></button>'; });
+  });
   return h + '</div>';
 };
 Pages.plain = function () {

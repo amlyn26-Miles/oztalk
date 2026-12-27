@@ -1,0 +1,36 @@
+// run27 · 万能句型：注册、不重复、读音词典、自动换词填空题、练习模块、学一组、复习
+const T = require('./test.js'); let fails = 0; const ok = (n, c, d) => { console.log((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' :: ' + (d || ''))); if (!c) fails++; };
+(async () => { const browser = await T.chromium.launch(); const errs = [];
+ for (const v of [{ w: 412, h: 915, dark: false }, { w: 360, h: 760, dark: true }]) { const tag = v.w;
+  const page = await T.newPage(browser, { cfg: { mic: true, offline: 'ready', whisper: 'ready', offMode: 'echo', dark: v.dark }, vp: { width: v.w, height: v.h }, dark: v.dark });
+  page.on('pageerror', e => errs.push(String(e)));
+  await T.onboard(page);
+  const r = await page.evaluate(() => { let a = []; LIB.patterns.forEach(g => a = a.concat(g.items));
+   const key = x => x.en.toLowerCase().replace(/[^a-z ]/g, '').trim(); const k = a.map(key); const dup = k.filter((x, i) => k.indexOf(x) !== i);
+   const other = new Set(Must.all().map(key)); LIB.plain.forEach(g => g.items.forEach(x => other.add(key(x)))); const dm = a.filter(x => other.has(key(x))).map(x => x.en);
+   const oov = [].concat(...a.map(x => Score.norm(x.en).filter(w => !Score.phones(w))));
+   const pats = new Set(LIB.patterns.map(g => g.pat)).size;
+   const drillOk = LIB.patterns.every(g => g.drill.length === g.items.length && g.drill.every(d => /___/.test(d[0]) && new Set(d[1]).size === 3));
+   return { groups: LIB.patterns.length, pats, n: a.length, dup, dm, oov: [...new Set(oov)], brackets: a.filter(x => /[\[\]]/.test(x.en)).length, drillOk, reg: a.every(x => Items.get(x.id) === x && x.hot && x.slot) }; });
+  ok('40+ distinct patterns registered ' + tag, r.groups >= 40 && r.pats === r.groups && r.n >= 200 && r.reg && !r.brackets && !r.dup.length && !r.dm.length, JSON.stringify(r));
+  ok('auto fill-in drills ' + tag, r.drillOk);
+  ok('all words in phoneme dict ' + tag, !r.oov.length, r.oov.join(','));
+  await page.evaluate(() => { App.mode = 'main'; App.stack = []; App.tab = 'practice'; App.render(); });
+  ok('practice module ' + tag, await page.evaluate(() => !!document.querySelector('.mod[data-v="patterns"]')));
+  await T.click(page, '.mod[data-v="patterns"]'); await T.sleep(200);
+  ok('page lists all patterns by category ' + tag, await page.evaluate(() => document.querySelectorAll('[data-v="wordGroup"][data-arg^="y:"]').length === LIB.patterns.length && document.querySelectorAll('.sec-title').length === LIB.patCats.length));
+  await page.screenshot({ path: T.SHOTS + 'Y_page_' + tag + '.png' });
+  await page.evaluate(() => { App.go('wordGroup', 'y:0'); }); await T.sleep(150);
+  await page.screenshot({ path: T.SHOTS + 'Y_group_' + tag + '.png' });
+  await T.click(page, '[data-a="learnGroup"]'); await T.sleep(200);
+  const seen = await page.evaluate(() => document.body.textContent);
+  const gl = []; await T.solveLesson(page, 'wrong-first', gl);
+  const learned = await page.evaluate(() => LIB.patterns[0].items.filter(x => S.cards[x.id]).length);
+  ok('learn a pattern ' + tag, learned === 5 && gl.includes('speak') && gl.includes('mc') && /outta|out of/.test(seen), learned + ' ' + gl.join(','));
+  const rv = await page.evaluate(() => { const id = LIB.patterns[0].items[0].id; S.cards[id].due = 0; return Lesson.build.review([id]).length > 0; });
+  ok('review builds ' + tag, rv);
+  await page.close();
+ }
+ ok('no page errors', !errs.length, errs.slice(0, 3).join(' | '));
+ await browser.close(); console.log(fails ? 'FAILS ' + fails : 'ALL PASS'); process.exit(fails ? 1 : 0);
+})();

@@ -247,6 +247,18 @@ Items.build = function () {
       var o = { id: "d:" + g.id + ":" + i, kind: "chunk", en: p[0], ipa: p[1] || "", zh: p[2], ex: p[3] || "", exZh: p[4] || "", note: p[5] || "", src: "经典对白 · " + g.name, tafe: g.id, hot: true };
       REG[o.id] = o; return o; });
   });
+  // 万能句型：每组一个句型，例句里 [方括号] 是可替换部分；去掉方括号注册，并自动出“换词填空”题
+  (LIB.patterns || []).forEach(function (g) {
+    var slots = [];
+    g.items = g.items.map(function (s, i) { if (typeof s !== "string") return s; var p = s.split("|"), m = /\[([^\]]+)\]/.exec(p[0]);
+      var o = { id: "y:" + g.id + ":" + i, kind: "chunk", en: p[0].replace(/[\[\]]/g, ""), ipa: "", zh: p[1], ex: "", exZh: "", note: p[2] || "", src: "万能句型 · " + g.pat, tafe: g.id, hot: true, slot: m ? m[1] : "", frame: m ? p[0].replace(/\[[^\]]+\]/, "___") : "" };
+      if (o.slot) slots.push(o.slot); REG[o.id] = o; return o; });
+    g.name = g.pat; g.sub = g.zh; g.kind = "chunk"; g.icon = (LIB.patCats[g.cat] || [])[1] || "🧩"; g.plain = true;
+    g.drill = g.items.filter(function (x) { return x.slot; }).map(function (x) {
+      var others = slots.filter(function (s) { return s !== x.slot; }); others = U.shuffle(others).slice(0, 2);
+      return ["换词填空：" + x.zh + "\n" + x.frame, [x.slot].concat(others), 0, x.en + (x.note ? "　" + x.note : "")];
+    });
+  });
   // 昆士兰生活英语：字段同 LIB.tafe，复习时按组出题（tafe 字段存组 id）
   (LIB.qld || []).forEach(function (g) {
     g.items = g.items.map(function (s, i) { if (typeof s !== "string") return s; var p = s.split("|");
