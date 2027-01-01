@@ -150,6 +150,16 @@ svg.i.fill { fill: currentColor; stroke: none; }
 [data-theme="dark"] .feedback.ok h4 { color: var(--pri); } [data-theme="dark"] .feedback.no h4 { color: var(--red); }
 .feedback .fb-body { font-size: 15px; margin-bottom: 12px; max-height: 30vh; overflow-y: auto; }
 .feedback .fb-body .en { font-weight: 700; }
+.feedback .fb-body { max-height: 46vh; }
+.fb-word { margin-top: 8px; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.65); }
+[data-theme="dark"] .fb-word { background: rgba(255,255,255,.06); }
+.fw-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fw-en { font-size: 22px; font-weight: 800; }
+.fw-ipa { color: var(--muted, #64748b); font-size: 15px; }
+.fw-zh { font-size: 16px; font-weight: 600; margin: 2px 0 6px; }
+.fw-mem .fw-m { font-size: 14px; line-height: 1.5; margin-top: 4px; }
+.fw-mem .fw-m b { display: inline-block; font-size: 12px; padding: 0 6px; margin-right: 6px; border-radius: 6px; background: var(--pri-l, #dcfce7); color: var(--pri-d, #15803d); }
+[data-theme="dark"] .fw-mem .fw-m b { background: rgba(34,197,94,.18); color: var(--pri, #22c55e); }
 .lesson-wrap { position: relative; height: 100%; overflow: hidden; }
 
 /* intro card */
@@ -546,3 +556,5 @@ body { letter-spacing: .1px; }
 .must-no { font-size: 11px; color: var(--text3); font-weight: 700; }
 .must-card { border-left: 4px solid #DC2626; }
 .ds-ex{margin-top:6px;padding:8px 10px;border-radius:10px;background:rgba(147,51,234,.07);line-height:1.6}
+.opt .opt-gl { margin-left: auto; padding-left: 10px; font-size: 14px; font-weight: 600; color: var(--muted, #64748b); text-align: right; }
+.opt.good .opt-gl { color: var(--pri-d, #15803d); } [data-theme="dark"] .opt.good .opt-gl { color: var(--pri, #22c55e); }

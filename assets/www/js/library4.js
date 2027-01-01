@@ -1044,7 +1044,7 @@
       "dislike|dɪsˈlaɪk|不喜欢|Which insects do you dislike?|你不喜欢哪些昆虫？|",
       "similar|ˈsɪmələ|相似的|The insects here are similar to the ones in China.|这里的昆虫和中国的差不多。|"
     ]},
-    { id: "daily", kind: "chunk", name: "Speak English Every Day：日常动作", icon: "🛏️", sub: "I yawn. I put on my glasses. I fold my clothes.", tip: "把每天做的动作用英语说出来，是最简单的口语练习：一边做一边说。\n注意成对的短语动词：put on（戴上、穿上）↔ take off（摘下、脱下）；turn on（开）↔ turn off（关）；pick up（拿起）。\n✏️ 讲义里的 “cover myself with a blank” 是笔误，应为 blanket（毯子）。", drill: [
+    { id: "daily", kind: "chunk", name: "Speak English Every Day：日常动作", icon: "🛏️", sub: "I yawn. I put on my glasses. I fold my clothes.", tip: "把每天做的动作用英语说出来，是最简单的口语练习：一边做一边说。\n注意成对的短语动词：put on（戴上、穿上）↔ take off（摘下、脱下）；turn on（开）↔ turn off（关）；pick up（拿起）。\n✏️ 注意：盖毯子是 cover myself with a blanket，别写成 blank（空白）。", drill: [
       ["戴上眼镜怎么说？", ["I put on my glasses.", "I take off my glasses.", "I wear on my glasses."], 0, "put on 戴上；take off 摘下。"],
       ["关灯怎么说？", ["I turn off the light.", "I turn on the light.", "I close the light."], 0, "灯用 turn off，不说 close。"],
       ["打哈欠是？", ["yawn", "stretch", "fold"], 0, "yawn 打哈欠。"],
@@ -1075,7 +1075,7 @@
       "I move a chair.||我挪一下椅子|I move a chair so I can sit near the window.|我挪了把椅子好坐在窗边。|",
       "I pack my bag.||我收拾包|I pack my bag the night before class.|上课前一晚我收拾好书包。|",
       "I feel sleepy.||我犯困了|I feel sleepy after lunch.|午饭后我犯困。|",
-      "I cover myself with a blanket.||我盖上毯子|It's cold, so I cover myself with a blanket.|天冷，我盖上毯子。|讲义笔误 blank → blanket。",
+      "I cover myself with a blanket.||我盖上毯子|It's cold, so I cover myself with a blanket.|天冷，我盖上毯子。|注意是 blanket（毯子），不是 blank（空白）。",
       "I take a deep breath.||我深吸一口气|I take a deep breath before I speak.|说话前我深吸一口气。|"
     ]},
     { id: "notice", kind: "chunk", name: "阅读：职场通知", icon: "📌", sub: "office closure、fire drill、assembly point…", story: "notice", tip: "公司通知（memo / notice）短小但信息密集。读的时候先找四样：什么事（what）、什么时候（when）、在哪儿（where）、要你做什么（what to do）。\n常见词：public holiday 公共假日、accordingly 相应地、employee 员工、training session 培训课、fire drill 消防演习、assembly point 集合点、belongings 个人物品、avoid delays 避免耽误、approved in advance 提前批准、installation 安装、virtual meeting 线上会议、due to 由于。", drill: [

@@ -104,14 +104,24 @@ function feedback(ok, html, opts) {
   var db = U.$("#doneBtn"); if (db) db.classList.add("hidden");
   var fb = U.$("#fb");
   var title = ok ? (opts.title || praise()) : (opts.title || "正确答案：");
+  var wit = ex.item || (ex.cardId && Items.get(ex.cardId)), wcard = "";
+  if (wit && wit.kind === "word" && ex.type !== "intro") {
+    wcard = '<div class="fb-word"><div class="fw-top">' + miniSay(wit.en) + '<span class="en fw-en">' + esc(wit.en) + '</span>' + (wit.ipa ? '<span class="fw-ipa">' + esc(wit.ipa) + '</span>' : '') + '</div><div class="fw-zh">' + esc(wit.zh) + '</div>' + memHTML(wit) + '</div>';
+    if (ex.optLang !== "en") setTimeout(function () { TTS.speak(wit.en); }, 250);
+  }
   fb.className = "feedback " + (ok ? "ok" : "no");
   fb.innerHTML = '<h4>' + I(ok ? "check" : "x") + esc(title) + '</h4>' +
-    (html ? '<div class="fb-body">' + html + '</div>' : '') +
+    ((html || wcard) ? '<div class="fb-body">' + (html || "") + wcard + '</div>' : '') +
     '<button class="btn ' + (ok ? "" : "red") + '" data-a="next">继续</button>';
   requestAnimationFrame(function () { fb.classList.add("show"); });
   U.$("#lfoot").style.visibility = "hidden";
   G.SFX(ok ? "ok" : "no"); G.haptic(ok ? "tap" : "long");
 }
+// 记忆方法：it.mem = ["类型：内容", ...]；没有时退回 it.tip
+function memList(it) { if (it.mem && it.mem.length) return it.mem; return it.tip ? [G.tipLabel(it.tip) + "：" + it.tip] : []; }
+function memHTML(it) { var m = memList(it); if (!m.length) return "";
+  return '<div class="fw-mem">' + m.map(function (s) { var k = s.indexOf("："); return '<div class="fw-m">' + (k > 0 && k < 8 ? '<b>' + esc(s.slice(0, k)) + '</b>' + esc(s.slice(k + 1)) : esc(s)) + '</div>'; }).join("") + '</div>'; }
+G.memHTML = memHTML;
 function praise() { var p = ["答对了！", "太棒了！", "Good on ya!", "漂亮！", "Too easy!", "很好！"]; return p[Math.floor(Math.random() * p.length)]; }
 
 function grade(ex, ok) {
@@ -248,9 +258,12 @@ T.intro = {
       '<div class="word en">' + esc(it.en) + '</div>' + (it.ipa ? '<div class="ipa">/' + esc(it.ipa) + '/</div>' : '') +
       '<div class="meaning">' + esc(it.zh) + '</div>';
     if (it.parts) h += '<div class="box root-box"><div class="lbl">' + I("bulb") + '词根拆解</div>' + esc(it.parts) + '</div>';
+    if (it.scene) h += '<div class="box scene"><div class="lbl">' + I("info") + '什么时候说</div>' + esc(it.scene) + '</div>';
     if (it.ex) h += '<div class="box"><div class="lbl">例句</div><div class="ex-line">' + miniSay(it.ex) + '<div><div class="en">' + esc(it.ex) + '</div>' + (it.exZh ? '<div class="small muted">' + esc(it.exZh) + '</div>' : '') + '</div></div></div>';
     if (it.note) h += '<div class="box note"><div class="lbl">' + I("info") + '用法</div>' + esc(it.note) + '</div>';
-    if (it.tip && !it.parts) h += '<div class="box tip"><div class="lbl">' + I("bulb") + G.tipLabel(it.tip) + '</div>' + esc(it.tip) + '</div>';
+    if (it.alt) h += '<div class="box alt"><div class="lbl">' + I("bulb") + '同类说法</div><div style="white-space:pre-line">' + esc(it.alt) + '</div></div>';
+    if (it.mem && it.mem.length) h += '<div class="box tip"><div class="lbl">' + I("bulb") + '记忆方法</div>' + memHTML(it) + '</div>';
+    else if (it.tip && !it.parts) h += '<div class="box tip"><div class="lbl">' + I("bulb") + G.tipLabel(it.tip) + '</div>' + esc(it.tip) + '</div>';
     return h + '</div>';
   },
   mount: function (ex) { autoSay(ex.item.en); }
@@ -295,7 +308,10 @@ T.mc = {
   mount: function (ex) { if (ex.audio) autoSay(ex.audio); },
   check: function (ex) {
     var ok = ex._s.sel === ex.ans;
-    U.$$(".opt").forEach(function (b, i) { b.disabled = true; if (i === ex.ans) b.classList.add("good"); else if (i === ex._s.sel) b.classList.add("bad"); });
+    U.$$(".opt").forEach(function (b, i) { b.disabled = true; if (i === ex.ans) b.classList.add("good"); else if (i === ex._s.sel) b.classList.add("bad");
+      // 每个选项都标出对应的中文（英文选项）或英文（中文选项），对错都显示
+      var o = ex.opts[i], gl = ex.optLang === "en" ? Items.gloss(o, false) : (ex.audio || ex.promptLang === "en" ? Items.gloss(o, true) : "");
+      if (gl && gl !== o) { var sp = document.createElement("span"); sp.className = "opt-gl" + (ex.optLang === "en" ? "" : " en"); sp.textContent = gl; b.appendChild(sp); } });
     var html = ok ? "" : '<div class="' + (ex.optLang === "en" ? "en" : "") + '">' + esc(ex.opts[ex.ans]) + '</div>';
     if (ex.why) html += '<div class="small" style="margin-top:4px">' + esc(ex.why) + '</div>';
     if (ex.optLang === "en") TTS.speak(ex.opts[ex.ans]);

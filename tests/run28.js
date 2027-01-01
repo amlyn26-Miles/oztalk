@@ -1,0 +1,54 @@
+// run28 · 核心词 900、66 句口语、句子详解（什么时候说 / 例句 / 同类说法）、没有内部字眼
+const T = require('./test.js'); let fails = 0; const ok = (n, c, d) => { console.log((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' :: ' + (d || ''))); if (!c) fails++; };
+const fs = require('fs');
+const P66 = fs.readFileSync('/home/user/core/p66.txt', 'utf8').trim().split('\n').map(l => l.split('|')[0]).concat(['My shout.', 'Have fun!', 'Not yet.', "It's on me."]);
+(async () => { const browser = await T.chromium.launch(); const errs = [];
+ for (const v of [{ w: 412, h: 915, dark: false }, { w: 360, h: 760, dark: true }]) { const tag = v.w;
+  const page = await T.newPage(browser, { cfg: { mic: true, offline: 'ready', whisper: 'ready', offMode: 'echo', dark: v.dark }, vp: { width: v.w, height: v.h }, dark: v.dark });
+  page.on('pageerror', e => errs.push(String(e)));
+  await T.onboard(page);
+  const r = await page.evaluate(P66 => { let w = []; LIB.coreWords.forEach(g => w = w.concat(g.items));
+   const all = Items.all(); const by = {}; all.forEach(x => { (by[Items.key(x.en)] = by[Items.key(x.en)] || []).push(x); });
+   const missing = P66.filter(e => !(by[Items.key(e)] || []).some(x => x.scene && x.alt && x.ex));
+   const bad = all.filter(x => /原清单|视频原句|讲义笔误/.test([x.note, x.tip, x.zh].join(' '))).map(x => x.en);
+   const shout = (by[Items.key('My shout.')] || [])[0];
+   return { days: LIB.coreWords.length, n: w.length, noIpa: w.filter(x => !x.ipa || /[r]$|ɚ|ɝ/.test(x.ipa)).map(x => x.en + ' ' + x.ipa).slice(0, 5), noZh: w.filter(x => !x.zh).length, spell: w.filter(x => /^(endeavor|enroll|installment|flavor|harbor|characterize)$/.test(x.en)).length, missing, bad, shout: shout && [shout.scene, shout.alt, shout.note] }; }, P66);
+  ok('900 core words in 20 days, AU IPA ' + tag, r.days === 20 && r.n >= 900 && !r.noIpa.length && !r.noZh && !r.spell, JSON.stringify(r.noIpa));
+  ok('all 66 + screenshot phrases have scene, example, alternatives ' + tag, !r.missing.length, r.missing.join(' / '));
+  ok('no internal wording ' + tag, !r.bad.length, r.bad.join(' / '));
+  ok('My shout explains alternatives ' + tag, r.shout && /It's on me/.test(r.shout[1]) && /My treat/.test(r.shout[1]) && !/原清单/.test(r.shout[2]), JSON.stringify(r.shout));
+  // 单词题答完：单词、音标、发音、中文、记忆方法
+  const memOk = await page.evaluate(() => { let w = []; LIB.coreWords.forEach(g => w = w.concat(g.items)); return w.filter(x => !x.mem || x.mem.length < 2).map(x => x.en); });
+  ok('every core word has 2+ memory methods ' + tag, !memOk.length, memOk.slice(0, 5).join(','));
+  await page.evaluate(() => { const it = LIB.coreWords[3].items[7]; Lesson.start({ title: 't', exercises: [{ type: 'mc', q: '听一听，选出正确的意思', audio: it.en, opts: [it.zh, '会议', '议程', '设置'], ans: 0, cardId: it.id }], kind: 'review', noMust: true }); }); await T.sleep(300);
+  await T.click(page, '[data-a="mcSel"][data-i="0"]'); await T.click(page, '#checkBtn'); await T.sleep(400);
+  const fbw = await page.evaluate(() => { const f = document.querySelector('#fb .fb-word'); return f && { en: f.querySelector('.fw-en').textContent, ipa: !!f.querySelector('.fw-ipa'), say: !!f.querySelector('[data-a="say"]'), mem: f.querySelectorAll('.fw-m').length }; });
+  ok('feedback shows word, IPA, sound, memory ' + tag, fbw && fbw.en && fbw.ipa && fbw.say && fbw.mem >= 2, JSON.stringify(fbw));
+  await page.screenshot({ path: T.SHOTS + 'R_fbword_' + tag + '.png', fullPage: false });
+  await page.evaluate(() => { try { Lesson.quit(); } catch (e) {} App.mode = 'main'; App.stack = []; App.render(); });
+  const sc = await page.evaluate(() => { const f = (t, v, w, g) => Score.judge(t, { texts: [v], words: v.split(' ').map(x => ({ word: x, conf: 0.5 })), gwords: g, wtext: w }).score;
+    return { ok: f('overdrawn', 'oh er jo', "Oh what y'all", [{ word: 'overdrawn', conf: 0.9 }]), wrong: f('overdrawn', 'hello there', 'Hello there', [{ word: 'overdrawn', conf: 0.9 }]) }; });
+  ok('single word read right but split by recogniser scores ' + tag, sc.ok >= 90 && sc.wrong <= 20, JSON.stringify(sc));
+  await page.evaluate(() => { const it = Items.all().find(x => x.en === 'withdraw'); Lesson.start({ title: 't', exercises: [Lesson.mcZh2En(it, ['singlet', 'annual', 'family'], it.id)], kind: 'review', noMust: true }); }); await T.sleep(300);
+  await T.click(page, '[data-a="mcSel"][data-i="0"]'); await T.click(page, '#checkBtn'); await T.sleep(300);
+  ok('every option shows its translation ' + tag, await page.evaluate(() => document.querySelectorAll('.opt-gl').length === 4));
+  await page.evaluate(() => { try { Lesson.quit(); } catch (e) {} App.mode = 'main'; App.stack = []; App.render(); });
+  // 学 My shout 所在的必背组，看卡片
+  const gi = await page.evaluate(() => LIB.must.findIndex(g => g.items.some(x => x.en === 'My shout.')));
+  await page.evaluate(gi => { App.mode = 'main'; App.stack = []; App.go('wordGroup', 'n:' + gi); }, gi); await T.sleep(150);
+  await page.evaluate(() => { const it = Items.all().find(x => x.en === 'My shout.'); Lesson.start({ title: 't', exercises: [{ type: 'intro', item: it }], kind: 'review', noMust: true }); }); await T.sleep(300);
+  const card = await page.evaluate(() => { const c = document.querySelector('.intro-card'); return c && { scene: !!c.querySelector('.box.scene'), alt: !!c.querySelector('.box.alt'), txt: c.textContent }; });
+  ok('intro card shows scene + alternatives ' + tag, card && card.scene && card.alt && /什么时候说/.test(card.txt) && /同类说法/.test(card.txt), JSON.stringify(card));
+  await page.screenshot({ path: T.SHOTS + 'R_shout_' + tag + '.png', fullPage: false });
+  await page.evaluate(() => { try { Lesson.quit(); } catch (e) {} App.mode = 'main'; App.stack = []; App.tab = 'practice'; App.render(); });
+  await page.evaluate(() => App.go('words')); await T.sleep(200);
+  ok('words page lists 20 core days ' + tag, await page.evaluate(() => document.querySelectorAll('[data-arg^="z:"]').length === 20));
+  await page.evaluate(() => App.go('wordGroup', 'z:0')); await T.sleep(150); await T.click(page, '[data-a="learnGroup"]'); const gl = []; await T.solveLesson(page, 'wrong-first', gl);
+  ok('learn core words day 1 ' + tag, await page.evaluate(() => LIB.coreWords[0].items.filter(x => S.cards[x.id]).length >= 5), gl.join(','));
+  await page.evaluate(() => { App.mode = 'main'; App.stack = []; App.go('wordGroup', 'd:' + LIB.plain.findIndex(g => g.id === 'p-chat')); }); await T.sleep(150); await T.click(page, '[data-a="learnGroup"]'); const pl = []; await T.solveLesson(page, 'normal', pl);
+  ok('learn new phrase group ' + tag, await page.evaluate(() => LIB.plain.find(g => g.id === 'p-chat').items.filter(x => S.cards[x.id]).length === 8), pl.join(','));
+  await page.close();
+ }
+ ok('no page errors', !errs.length, errs.slice(0, 3).join(' | '));
+ await browser.close(); console.log(fails ? 'FAILS ' + fails : 'ALL PASS'); process.exit(fails ? 1 : 0);
+})();

@@ -526,6 +526,11 @@ Pages.words = function () {
     var n = u.words.filter(function (w, k) { return S.cards["w:" + u.id + ":" + k]; }).length;
     h += '<button class="list-item" style="width:100%;text-align:left" data-a="go" data-v="wordGroup" data-arg="u:' + i + '"><span class="emoji">' + App.unitEmoji(u) + '</span><div class="grow"><b>' + esc(u.title) + '</b><div class="small muted">' + n + ' / ' + u.words.length + ' 已学</div></div><span class="chev">' + I("chev") + '</span></button>';
   });
+  h += '</div><div class="sec-title">核心词 900（每天 45 个）</div><div class="list">';
+  (LIB.coreWords || []).forEach(function (g, i) {
+    var n = g.items.filter(function (w) { return S.cards[w.id]; }).length;
+    h += '<button class="list-item" style="width:100%;text-align:left" data-a="go" data-v="wordGroup" data-arg="z:' + i + '"><span class="emoji">📗</span><div class="grow"><b>' + esc(g.name) + '</b><div class="small muted">' + esc(g.sub) + ' · ' + n + ' / ' + g.items.length + ' 已学</div></div><span class="chev">' + I("chev") + '</span></button>';
+  });
   h += '</div><div class="sec-title">扩展词库</div><div class="list">';
   LIB.wordGroups.forEach(function (g, i) {
     var n = g.items.filter(function (w) { return S.cards[w.id]; }).length;
@@ -545,6 +550,7 @@ function groupItems(arg) {
   if (p[0] === "f") { var fg = LIB.tafe[i]; return { title: fg.name, items: fg.items, tafe: fg, lesson: function (its) { return Lesson.build.tafeLesson(its, fg); }, desc: "每组先看课堂要点，再听、选、填空、拼句、开口说；复习时同一个点会换题型反复出现" }; }
   if (p[0] === "q") { var qg = LIB.qld[i]; return { title: qg.name, items: qg.items, tafe: qg, lesson: function (its) { return Lesson.build.tafeLesson(its, qg); }, desc: "先看要点，再听、选、拼句、开口说；复习时会换题型反复出现" }; }
   if (p[0] === "n") { var ng = LIB.must[i]; return { title: ng.name, items: ng.items, tafe: ng, lesson: function (its) { return Lesson.build.tafeLesson(its, ng); }, desc: "先听、看中文、选、拼句、开口说；学过的进复习，复习间隔更短，反复出现" }; }
+  if (p[0] === "z") { var zg = LIB.coreWords[i]; return { title: "核心词 · " + zg.name, items: zg.items }; }
   if (p[0] === "y") { var yg = LIB.patterns[i]; return { title: yg.pat, items: yg.items, tafe: yg, lesson: function (its) { return Lesson.build.tafeLesson(its, yg); }, desc: "先看句型说明，再换词填空、选句、拼句、开口说；学过的复习间隔更短，反复出现" }; }
   if (p[0] === "d") { var dg = LIB.plain[i]; return { title: dg.name, items: dg.items, tafe: dg, lesson: function (its) { return Lesson.build.tafeLesson(its, dg); }, desc: "先看小对话和“字面 vs 真正意思”，再听、选、拼句、跟读；学过的复习间隔更短，反复出现" }; }
   if (p[0] === "k") { var kg = LIB.cards[i]; return { title: kg.name, items: kg.items, tafe: kg, lesson: function (its) { return Lesson.build.tafeLesson(its, kg); }, desc: "先看要点，再听、选、拼句、开口说；复习时会换题型反复出现" }; }
@@ -579,7 +585,7 @@ Pages.must = function () {
     '<button class="btn" style="width:100%;margin-top:12px" data-a="mustToday">开始今天的必背</button></div>';
   h += '<div class="box tip" style="margin-bottom:12px"><div class="lbl">' + I("bulb") + '怎么背得牢</div>每天学几句新的，学过的按遗忘规律安排复习，必背句的复习间隔只有普通内容的一半，最长 21 天就会再出现一次。平时上课、5 分钟快练的最后也会顺便刷两三句。每句都要开口说，App 自动打分。</div>';
   h += setSeg("每天新学几句", "mustPer", [[5, "5 句"], [10, "10 句"], [15, "15 句"], [20, "20 句"]], per);
-  h += '<div class="small muted" style="margin:0 4px 12px;line-height:1.6">原清单里的错句已经改正（比如 Count me on → Count me in、under the weather 是身体不舒服），过时或生硬的换成了澳洲人现在真会说的说法，每句都标了用法。</div>';
+  h += '<div class="small muted" style="margin:0 4px 12px;line-height:1.6">常见的错误说法都标出来了（比如 Count me on 应为 Count me in，under the weather 是身体不舒服），过时或生硬的说法换成了澳洲人现在真会说的，每句都有用法说明。</div>';
   h += '<div class="sec-title">全部分组</div>' + libList(LIB.must, "n");
   return h + '</div>';
 };

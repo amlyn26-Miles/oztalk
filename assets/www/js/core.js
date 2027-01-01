@@ -281,8 +281,25 @@ Items.build = function () {
       ep.lines.forEach(function (l) { if (!o.ex && l[1].toLowerCase().indexOf(key) >= 0) { o.ex = l[1]; o.exZh = l[2]; } });
       REG[id] = o; return o; });
   });
+  // 核心词 900（按天分组）
+  (LIB.coreWords || []).forEach(function (g) {
+    g.items = g.items.map(function (s, i) { if (typeof s !== "string") return s; var p = s.split("|");
+      var o = { id: "z:" + g.id + ":" + i, kind: "word", en: p[0], ipa: p[1] || "", zh: p[2], ex: "", exZh: "", src: "核心词 900 · " + g.name }; REG[o.id] = o; return o; });
+  });
+  // 单词记忆方法 LIB.mem[小写单词] = ["类型：内容", ...]
+  if (LIB.mem) Object.keys(REG).forEach(function (id) { var o = REG[id]; if (o.kind !== "word") return; var m = LIB.mem[String(o.en).toLowerCase()]; if (m) o.mem = m; });
+  // 句子详解：什么时候说、例句、同类说法（按英文原句匹配，补到所有模块的同一句上）
+  if (LIB.rich) { var RK = {}; Object.keys(LIB.rich).forEach(function (k) { RK[Items.key(k)] = LIB.rich[k]; });
+    Object.keys(REG).forEach(function (id) { var o = REG[id]; if (o.kind === "word") return; var r = RK[Items.key(o.en)]; if (!r) return;
+      o.scene = r[0]; o.alt = r[3]; if (!o.ex || o.ex === o.en) { o.ex = r[1]; o.exZh = r[2]; } });
+  }
 };
+Items.key = function (s) { return String(s || "").toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z' ]/g, "").replace(/\s+/g, " ").trim(); };
 Items.get = function (id) { return REG[id]; };
+// 选项互译：答完题后每个选项下面标出对应的中文或英文
+var GL = null;
+Items.gloss = function (s, toEn) { if (!GL) { GL = { e: {}, z: {} }; Object.keys(REG).forEach(function (id) { var o = REG[id]; if (!o.en || !o.zh) return; var ek = Items.key(o.en); if (!GL.e[ek]) GL.e[ek] = o.zh; if (!GL.z[o.zh]) GL.z[o.zh] = o.en; }); }
+  return toEn ? (GL.z[s] || "") : (GL.e[Items.key(s)] || ""); };
 Items.all = function () { return Object.keys(REG).map(function (k) { return REG[k]; }); };
 Items.learn = function (ids, grade) {
   var now = Date.now();
@@ -732,7 +749,7 @@ function phones(w) {
 Score.phones = phones;
 // 容易混的近音（中式口音常见）：算半对。IH/IY、AE/EH、B/P、D/T、TH/S、V/W、L/R、N/NG 等（编码见 phdict.js）
 var NEAR = {};
-["qr", "bk", "ad", "ca", "cd", "gA", "iE", "ot", "ji", "jL", "FC", "FE", "IJ", "In", "CL", "DC", "wx", "uB", "GH", "mk", "yd", "hD", "sM", "vw", "lc"].forEach(function (p) { NEAR[p] = NEAR[p.charAt(1) + p.charAt(0)] = 1; });
+["qr", "bk", "ad", "ca", "cd", "gA", "iE", "ot", "ji", "jL", "FC", "FE", "IJ", "In", "CL", "DC", "wx", "uB", "GH", "mk", "yd", "hD", "sM", "vw", "lc", "is", "Eh"].forEach(function (p) { NEAR[p] = NEAR[p.charAt(1) + p.charAt(0)] = 1; });
 function phAlign(T, H) {
   // T: [{p, wi}] 目标音素；H: 识别音素串。返回每个目标音素得分 0 / 0.5 / 1
   var m = T.length, n = H.length, D = [], B = [], i, j;
@@ -787,17 +804,20 @@ Score.compare = function (target, texts, opt) {
     for (var j = 0; j < t.length; j++) { if (Score.OOV[t[j]]) continue; var w0 = FUNC[t[j]] ? 0.5 : 1; cw += w0; if (a.m[j]) ch += w0; }
     var cov = cw ? ch / cw : 1;
     var pm = Score.phoneMatch(t, hyp.map(function (x) { return x.w; }));
+    // 单词和三个词以内的短语：识别引擎没有上下文，常把读对的词拆成几个小词（overdrawn → “oh er jo”）。
+    // 这时对照识别（只认目标词）认出了目标词、自由识别的读音也大体对得上，就算读对。
+    var short = t.length <= 3;
     for (var i = 0; i < t.length; i++) {
       var s;
       if (Score.OOV[t[i]]) s = "skip";
       else {
         var fc = a.m[i] ? a.m[i].c : -1, gc = g && g[i] ? g[i].c : -1;
         if (fc >= 0.6 || (fc >= 0 && !opt.gwords)) s = "ok";
-        else if (gc >= 0.8) s = cov >= 0.45 ? "ok" : cov >= 0.25 ? "weak" : "no";
+        else if (gc >= 0.8) s = cov >= 0.45 || (short && pm[i] != null && pm[i] >= 0.3) ? "ok" : cov >= 0.25 ? "weak" : "no";
         else if (fc >= 0 || gc >= 0.5) s = cov >= 0.25 ? "weak" : "no";
         else s = "no";
         // 拼写没对上，但读音几乎一样（同音词、只差一个近音）：按读音给分
-        if (s !== "ok" && pm[i] != null) { if (pm[i] >= 0.85) s = "ok"; else if (pm[i] >= 0.6 && s === "no") s = "weak"; }
+        if (s !== "ok" && pm[i] != null) { if (pm[i] >= 0.85) s = "ok"; else if (pm[i] >= (short ? 0.4 : 0.6) && s === "no") s = "weak"; }
       }
       st.push(s);
       if (s === "skip") continue;

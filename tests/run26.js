@@ -10,7 +10,7 @@ const T = require('./test.js'); let fails = 0; const ok = (n, c, d) => { console
    const mk = new Set(Must.all().map(x => x.en.toLowerCase().replace(/[^a-z ]/g, '').trim())); const dm = k.filter(x => mk.has(x));
    const oov = [].concat(...a.map(x => Score.norm(x.en).filter(w => !Score.phones(w))));
    const aw = a.find(x => /^Always have, always will/.test(x.en));
-   return { n: a.length, dup, dm, oov: [...new Set(oov)], noEx: a.filter(x => !x.ex || !x.zh || !x.note).map(x => x.en), aw: aw && aw.zh, reg: a.every(x => Items.get(x.id) === x && x.hot), drills: LIB.plain.every(g => g.drill.length >= 3) }; });
+   return { n: a.length, dup, dm, oov: [...new Set(oov)], noEx: a.filter(x => !x.ex || !x.zh || !(x.note || x.scene)).map(x => x.en), aw: aw && aw.zh, reg: a.every(x => Items.get(x.id) === x && x.hot), drills: LIB.plain.every(g => g.drill.length >= 3) }; });
   ok('dialogue lines registered ' + tag, r.n >= 130 && r.reg && r.drills && !r.dup.length && !r.dm.length, JSON.stringify(r));
   ok('every line has dialogue, Chinese and note ' + tag, !r.noEx.length && /一直/.test(r.aw), JSON.stringify(r.noEx.slice(0, 5)));
   ok('all words in phoneme dict ' + tag, !r.oov.length, r.oov.join(','));
