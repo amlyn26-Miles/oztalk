@@ -287,7 +287,7 @@ Items.build = function () {
       var o = { id: "z:" + g.id + ":" + i, kind: "word", en: p[0], ipa: p[1] || "", zh: p[2], ex: "", exZh: "", src: "核心词 900 · " + g.name }; REG[o.id] = o; return o; });
   });
   // 单词记忆方法 LIB.mem[小写单词] = ["类型：内容", ...]
-  if (LIB.mem) Object.keys(REG).forEach(function (id) { var o = REG[id]; if (o.kind !== "word") return; var m = LIB.mem[String(o.en).toLowerCase()]; if (m) o.mem = m; });
+  if (LIB.mem) Object.keys(REG).forEach(function (id) { var o = REG[id]; if (o.kind !== "word") return; var m = LIB.mem[String(o.en).toLowerCase()]; if (m) o.mem = m; if (!o.ipa && LIB.ipaFix && LIB.ipaFix[o.en]) o.ipa = LIB.ipaFix[o.en]; });
   // 句子详解：什么时候说、例句、同类说法（按英文原句匹配，补到所有模块的同一句上）
   if (LIB.rich) { var RK = {}; Object.keys(LIB.rich).forEach(function (k) { RK[Items.key(k)] = LIB.rich[k]; });
     Object.keys(REG).forEach(function (id) { var o = REG[id]; if (o.kind === "word") return; var r = RK[Items.key(o.en)]; if (!r) return;
