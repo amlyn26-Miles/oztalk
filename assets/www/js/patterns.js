@@ -64,7 +64,7 @@ LIB.patterns = [
     "I'm going to [book a GP appointment].|我要约个全科医生。|",
     "I'm going to [have a shower].|我去洗个澡。|",
     "We're going to [visit my sister] on Sunday.|我们周日去看我姐。|",
-    "It's going to [be hot] this arvo.|今天下午要下雨。|arvo = afternoon。"
+    "It's going to [be hot] this arvo.|今天下午会很热。|arvo = afternoon。"
   ]},
   { id: "y-thinking", cat: 1, pat: "I'm thinking of …", zh: "我在考虑……", tip: "I'm thinking of + 动词-ing = 还没决定，正在考虑。\n比 I'm going to 更不确定。", items: [
     "I'm thinking of [moving to the Gold Coast].|我在考虑搬去黄金海岸。|",
