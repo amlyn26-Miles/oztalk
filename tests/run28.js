@@ -34,10 +34,10 @@ const P66 = fs.readFileSync('/home/user/core/p66.txt', 'utf8').trim().split('\n'
   ok('every option shows its translation ' + tag, await page.evaluate(() => document.querySelectorAll('.opt-gl').length === 4));
   await page.evaluate(() => { try { Lesson.quit(); } catch (e) {} App.mode = 'main'; App.stack = []; App.render(); });
   const r2 = await page.evaluate(() => { const w = Items.all().filter(x => x.kind === 'word'); const noMem = w.filter(x => !(x.mem && x.mem.length >= 2) && !x.tip).map(x => x.en);
-    const m = []; LIB.must.forEach(g => g.items.forEach(x => m.push(x))); const first = m.slice(0, 100).filter(x => !x.scene || !x.alt || !x.ex).map(x => x.en);
+    const m = []; LIB.must.forEach(g => g.items.forEach(x => m.push(x))); const first = m.slice(0, 300).filter(x => !x.scene || !x.alt || !x.ex).map(x => x.en);
     return { noMem: noMem.slice(0, 5), nNoMem: noMem.length, first }; });
   ok('every word has memory methods ' + tag, !r2.nNoMem, r2.nNoMem + ' ' + r2.noMem.join(','));
-  ok('first 100 must sentences have scene/example/alternatives ' + tag, !r2.first.length, r2.first.slice(0, 5).join(' / '));
+  ok('first 300 must sentences have scene/example/alternatives ' + tag, !r2.first.length, r2.first.slice(0, 5).join(' / '));
   const noIpa = await page.evaluate(() => Items.all().filter(x => x.kind === 'word' && !x.ipa && !/[A-Z]{2}|\//.test(x.en)).map(x => x.en));
   ok('every word has IPA ' + tag, noIpa.length <= 30, noIpa.length + ' ' + noIpa.slice(0, 8).join(','));
   // 学 My shout 所在的必背组，看卡片
