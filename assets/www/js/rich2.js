@@ -1799,6 +1799,1206 @@
 "“I'll mow your lawn while you're away.” “I really appreciate it.”",
 "“你不在的时候我帮你割草。”“真的很感激。”",
 "Much appreciated.：非常感谢\nThat means a lot.：这对我意义很大\nYou're a legend!：你太好了（澳洲口语）"
+],
+"That's very kind of you.": [
+"别人主动帮你、送你东西、请你吃饭时，真诚地道谢。",
+"“I've brought you some soup since you're sick.” “That's very kind of you.”",
+"“你生病了，我给你带了点汤。”“你真好。”",
+"How kind!：太好了\nThat's so thoughtful.：你真贴心\nYou shouldn't have!：你太客气了（收礼时）"
+],
+"No worries.": [
+"澳洲最常用的万能回应：别人道谢时“不客气”，道歉时“没关系”，请求时“没问题”。",
+"“Thanks for holding the door.” “No worries.”",
+"“谢谢你扶着门。”“不客气。”",
+"You're welcome.：不客气\nNo problem.：没问题\nAll good.：没事（澳洲）"
+],
+"Don't mention it.": [
+"别人道谢时，表示小事一桩不用谢。",
+"“Thanks for the lift home.” “Don't mention it.”",
+"“谢谢送我回家。”“别客气。”",
+"No worries.：没事\nIt was nothing.：小事一桩\nHappy to help.：乐意帮忙"
+],
+"Any time.": [
+"别人道谢，表示以后有需要也随时可以找你。",
+"“Thanks for looking after the dog.” “Any time!”",
+"“谢谢你帮我照顾狗。”“随时效劳！”",
+"Anytime you need.：随时\nJust let me know.：有事告诉我\nHappy to help again.：乐意再帮"
+],
+"My pleasure.": [
+"比较礼貌的“不客气”，表示你很乐意帮忙。服务员、店员常说。",
+"“Thank you for dinner.” “My pleasure.”",
+"“谢谢你的晚餐。”“我的荣幸。”",
+"It was a pleasure.：很荣幸\nGlad I could help.：很高兴能帮上\nYou're welcome.：不客气"
+],
+"Sorry, my mistake.": [
+"承认自己弄错了：说错、拿错、算错。",
+"“That's my coffee, not yours.” “Oh, sorry, my mistake.”",
+"“那是我的咖啡，不是你的。”“哦，抱歉，是我搞错了。”",
+"My bad.：我的错（口语）\nI got that wrong.：我弄错了\nThat was my fault.：是我的错"
+],
+"Sorry I'm late.": [
+"迟到时道歉，可以简单说原因。",
+"“Sorry I'm late. The traffic was terrible.”",
+"“抱歉我来晚了，路上太堵了。”",
+"Sorry for being late.：抱歉迟到\nI got held up.：我被耽搁了\nApologies for the delay.：抱歉耽误了（正式）"
+],
+"Sorry to keep you waiting.": [
+"让别人等了之后道歉：接电话、见面、办事。",
+"“Sorry to keep you waiting. How can I help?”",
+"“抱歉让您久等了，有什么可以帮您？”",
+"Thanks for waiting.：谢谢等待\nThanks for your patience.：谢谢耐心等候\nI won't be a minute.：马上就好"
+],
+"Sorry to bother you.": [
+"打扰别人、请别人帮忙之前先说。",
+"“Sorry to bother you, but could you help me with the ticket machine?”",
+"“不好意思打扰一下，能帮我弄一下售票机吗？”",
+"Excuse me.：打扰一下\nSorry to interrupt.：抱歉打断\nI hate to bother you, but…：真不好意思麻烦你……"
+],
+"I'm really sorry about that.": [
+"为造成的麻烦真诚道歉。",
+"“You double-charged me.” “I'm really sorry about that. I'll fix it now.”",
+"“你多收了我一次钱。”“真抱歉，我马上改。”",
+"I do apologise.：我真的很抱歉（正式）\nThat's my fault.：是我的错\nSorry for the trouble.：抱歉添麻烦"
+],
+"It won't happen again.": [
+"道歉后保证下次不再犯。",
+"“You forgot to lock the gate.” “Sorry, it won't happen again.”",
+"“你忘了锁门。”“对不起，下次不会了。”",
+"I'll be more careful.：我会更小心\nLesson learned.：吸取教训了\nI promise.：我保证"
+],
+"That's OK.": [
+"别人道歉时回应“没关系”。",
+"“Sorry I stepped on your foot.” “That's OK.”",
+"“抱歉踩到你的脚了。”“没关系。”",
+"No worries.：没事\nIt's fine.：没关系\nDon't worry about it.：别在意"
+],
+"Don't worry about it.": [
+"别人道歉或担心时，让他别放在心上。",
+"“I broke your mug. I'm so sorry.” “Don't worry about it. It was old anyway.”",
+"“我把你的杯子打破了，真抱歉。”“别在意，反正也旧了。”",
+"No harm done.：没什么损失\nIt's no big deal.：没什么大不了\nForget about it.：算了"
+],
+"It's not your fault.": [
+"安慰自责的人，告诉他不是他的错。",
+"“I should have noticed he was sick.” “It's not your fault.”",
+"“我早该发现他病了。”“不是你的错。”",
+"You couldn't have known.：你不可能知道\nDon't blame yourself.：别怪自己\nThese things happen.：这种事难免"
+],
+"Apology accepted.": [
+"正式地接受别人的道歉。",
+"“I'm sorry I was rude yesterday.” “Apology accepted.”",
+"“对不起，我昨天很没礼貌。”“我接受你的道歉。”",
+"That's alright.：没关系\nLet's forget it.：算了吧\nNo hard feelings.：没有怨气"
+],
+"Excuse me, sorry.": [
+"在人群中挤过去、从别人前面走过时说。",
+"“Excuse me, sorry. Just need to get past.”",
+"“不好意思，借过一下。”",
+"Sorry, just squeezing past.：抱歉，挤一下\nComing through.：借过\nPardon me.：借过（稍正式）"
+],
+"Sorry, I didn't catch that.": [
+"没听清别人的话，请对方再说。",
+"“Sorry, I didn't catch that. What was your name again?”",
+"“抱歉没听清，你叫什么名字？”",
+"Pardon?：请再说一遍\nSorry?：什么？\nCould you repeat that?：能重复一下吗"
+],
+"Sorry, could you say that again?": [
+"没听清或没听懂，礼貌地请对方重复。",
+"“Your appointment is on the fifteenth.” “Sorry, could you say that again?”",
+"“你的预约在 15 号。”“抱歉，能再说一遍吗？”",
+"Say that again?：再说一遍？\nOne more time, please.：请再说一次\nCould you repeat that?：能重复一下吗"
+],
+"Could you speak a bit more slowly, please?": [
+"对方说太快，请他说慢一点。和医生、客服通话时很有用。",
+"“Could you speak a bit more slowly, please? English is my second language.”",
+"“能说慢一点吗？英语不是我的母语。”",
+"Slow down a bit, please.：请慢一点\nNot so fast, please.：别太快\nI'm still learning English.：我还在学英语"
+],
+"Sorry, what does that mean?": [
+"听到不懂的词或说法，问意思。",
+"“It's a BYO restaurant.” “Sorry, what does that mean?” “Bring your own drinks.”",
+"“这是 BYO 餐厅。”“抱歉，那是什么意思？”“自带酒水。”",
+"What's that?：那是什么\nI don't know that word.：我不认识这个词\nCould you explain?：能解释一下吗"
+],
+"How do you spell that?": [
+"听到名字、地址、单词不会拼，请对方拼出来。",
+"“My surname's Nguyen.” “How do you spell that?”",
+"“我姓 Nguyen。”“怎么拼？”",
+"Could you spell it for me?：能拼给我听吗\nIs that with a C or a K?：是 C 还是 K\nCan you text it to me?：能发短信给我吗"
+],
+"Could you write it down for me?": [
+"怕听错地址、时间、名字，请对方写下来。",
+"“The clinic is at 45 Logan Road.” “Could you write it down for me?”",
+"“诊所在 Logan 路 45 号。”“能帮我写下来吗？”",
+"Can you text me the details?：能发短信给我吗\nCould you put it in writing?：能写下来吗\nLet me write that down.：我记一下"
+],
+"I'm not sure I understand.": [
+"礼貌地表示没完全听懂，请对方再解释。",
+"“I'm not sure I understand. Do I need to pay now or later?”",
+"“我不太确定听懂了，我现在付还是以后付？”",
+"I'm confused.：我有点糊涂\nCould you explain that again?：能再解释一下吗\nWhat do you mean?：你是什么意思"
+],
+"Do you mean…?": [
+"确认对方的意思，用自己的话复述一遍。",
+"“Come back next week.” “Do you mean Monday or any day?”",
+"“下周再来吧。”“你是说周一还是哪天都行？”",
+"So you're saying…：你的意思是……\nJust to check…：确认一下……\nIf I understand correctly…：如果我没理解错……"
+],
+"Got it, thanks.": [
+"听懂了、明白了，谢谢对方的解释。",
+"“Turn left at the lights, then it's on your right.” “Got it, thanks.”",
+"“红绿灯左转，然后在你右手边。”“明白了，谢谢。”",
+"Understood.：明白\nRight, thanks.：好的，谢谢\nMakes sense.：懂了"
+],
+"That makes sense.": [
+"对方解释后你明白了，觉得合理。",
+"“You need to bring your Medicare card so they can bulk bill.” “Ah, that makes sense.”",
+"“你得带医保卡，这样可以全额报销。”“啊，原来如此。”",
+"I see.：我明白了\nThat explains it.：原来如此\nFair enough.：有道理"
+],
+"Where can I find the milk?": [
+"在超市找不到东西时问店员。",
+"“Excuse me, where can I find the milk?” “Aisle 3, at the back.”",
+"“打扰一下，牛奶在哪？”“3 号通道，靠后面。”",
+"Where's the…?：……在哪\nDo you sell…?：你们卖……吗\nI'm looking for…：我在找……"
+],
+"Which aisle is the rice in?": [
+"问某样东西在超市哪个货架通道。",
+"“Which aisle is the rice in?” “Aisle 7, with the pasta.”",
+"“大米在哪个通道？”“7 号，和意面放一起。”",
+"Where's the rice?：大米在哪\nIs the rice in this aisle?：大米在这个通道吗\nCan you show me?：能带我去吗"
+],
+"Do you have this in a smaller size?": [
+"衣服、鞋太大，问有没有小一号的。",
+"“Do you have this in a smaller size? The medium's too big.”",
+"“这个有小一号的吗？M 号太大了。”",
+"Do you have a size 10?：有 10 码吗\nIs there a bigger size?：有大一号吗\nDo you have it in blue?：有蓝色的吗"
+],
+"Can I try this on?": [
+"买衣服鞋子前问能不能试。",
+"“Can I try this on?” “Sure, the fitting rooms are over there.”",
+"“我能试一下吗？”“当然，试衣间在那边。”",
+"Where can I try this on?：在哪试\nIs there a change room?：有试衣间吗\nCan I try these shoes?：能试这双鞋吗"
+],
+"Where are the fitting rooms?": [
+"找试衣间。",
+"“Where are the fitting rooms?” “Just past the jeans, on the left.”",
+"“试衣间在哪？”“过了牛仔裤区，左边。”",
+"Where's the change room?：试衣间在哪（澳洲也说）\nCan I try this on?：能试穿吗\nHow many items can I take in?：能带几件进去"
+],
+"It doesn't fit.": [
+"试穿后发现不合身。",
+"“It doesn't fit. Do you have a larger size?”",
+"“不合身，有大一号的吗？”",
+"It's too tight.：太紧了\nIt's too loose.：太松了\nIt doesn't suit me.：不适合我（款式颜色）"
+],
+"It's a bit too big.": [
+"衣服、鞋子稍微大了。",
+"“It's a bit too big around the waist.”",
+"“腰这里有点太大了。”",
+"It's a bit small.：有点小\nIt's too long.：太长了\nIt's a perfect fit.：正合适"
+],
+"Is this on special?": [
+"澳洲超市问东西是不是在打折。黄色价签就是 special。",
+"“Is this on special?” “Yes, half price this week.”",
+"“这个在打折吗？”“是的，这周半价。”",
+"Is this on sale?：在打折吗\nIs there a deal on this?：有优惠吗\nHow much is it with the discount?：打折后多少钱"
+],
+"Is there a discount?": [
+"问有没有折扣，比如老人卡、学生、买多件。",
+"“Is there a discount for seniors?” “Yes, ten per cent with your card.”",
+"“老年人有折扣吗？”“有，凭卡打九折。”",
+"Do you do a seniors discount?：有老年折扣吗\nCan you do a better price?：能便宜点吗\nAny deals on?：有优惠吗"
+],
+"That's a bit expensive.": [
+"委婉地说价格有点贵，可以顺势问有没有便宜的。",
+"“That's a bit expensive. Do you have anything cheaper?”",
+"“有点贵，有便宜点的吗？”",
+"That's pricey.：挺贵的（口语）\nIt's out of my budget.：超出预算了\nDo you have anything cheaper?：有便宜点的吗"
+],
+"I'm just looking, thanks.": [
+"店员问需不需要帮忙，你只是随便看看。",
+"“Can I help you with anything?” “I'm just looking, thanks.”",
+"“需要帮忙吗？”“我只是看看，谢谢。”",
+"Just browsing, thanks.：随便看看，谢谢\nI'm fine, thanks.：不用，谢谢\nI'll let you know.：有需要再叫你"
+],
+"I'll take it.": [
+"决定买下某样东西。",
+"“It's sixty dollars.” “OK, I'll take it.”",
+"“60 块。”“好，我买了。”",
+"I'll buy it.：我买\nSold!：成交！\nI'll have this one.：我要这个"
+],
+"Do you need a bag?": [
+"收银员问你要不要袋子，澳洲超市袋子要收钱。",
+"“Do you need a bag?” “No thanks, I've got my own.”",
+"“要袋子吗？”“不用，我带了。”",
+"Would you like a bag?：要袋子吗\nBags are 15 cents.：袋子 1 毛 5\nBring your own bag.：自带袋子"
+],
+"No thanks, I've got my own bag.": [
+"超市结账时不要袋子，因为自己带了。",
+"“Need a bag?” “No thanks, I've got my own bag.”",
+"“要袋子吗？”“不用，我带了袋子。”",
+"I've brought my own.：我自己带了\nI'm fine, thanks.：不用了\nJust put it in here.：放这里面就行"
+],
+"Card or cash?": [
+"收银员问你怎么付钱。",
+"“Card or cash?” “Card, please.”",
+"“刷卡还是现金？”“刷卡。”",
+"How would you like to pay?：怎么付款\nTap or insert?：拍卡还是插卡\nCash out?：要取现金吗（澳洲超市）"
+],
+"Can I pay by card?": [
+"问能不能刷卡，有些小店只收现金或有最低消费。",
+"“Can I pay by card?” “Yes, but there's a 1.5% surcharge.”",
+"“能刷卡吗？”“可以，但加收 1.5% 手续费。”",
+"Do you take card?：收卡吗\nIs there a card surcharge?：刷卡加钱吗\nDo you take cash?：收现金吗"
+],
+"Just tap your card here.": [
+"收银员告诉你把卡放在读卡器上拍一下。",
+"“That's $23.50. Just tap your card here.”",
+"“23 块 5，在这儿拍一下卡。”",
+"Tap and go.：拍卡即付\nInsert your card.：插卡\nEnter your PIN.：输密码"
+],
+"Do you want the receipt?": [
+"收银员问你要不要收据。退换货需要收据。",
+"“Do you want the receipt?” “Yes, please. It's a gift.”",
+"“要收据吗？”“要，这是送人的。”",
+"Would you like your receipt?：要收据吗\nEmail receipt?：要电子收据吗\nKeep your receipt for returns.：保留收据以便退换"
+],
+"Can I get a refund?": [
+"买的东西有问题，想退钱。",
+"“These shoes broke after a week. Can I get a refund?”",
+"“这鞋穿一周就坏了，能退款吗？”",
+"I'd like my money back.：我要退钱\nCan I exchange it?：能换吗\nStore credit?：给店内额度吗"
+],
+"I'd like to return this.": [
+"去店里退货。",
+"“I'd like to return this. It's the wrong size.”",
+"“我想退这个，尺码不对。”",
+"Can I bring this back?：能退回来吗\nI want to exchange this.：我想换货\nHere's my receipt.：这是收据"
+],
+"It's faulty.": [
+"说买的东西有质量问题。澳洲消费者法保障 faulty 商品可以修、换、退。",
+"“The kettle's faulty. It won't turn on.”",
+"“水壶有问题，开不了。”",
+"It's broken.：坏了\nIt doesn't work.：不能用\nIt stopped working.：不工作了"
+],
+"Do you have a loyalty card?": [
+"收银员问你有没有会员卡积分。",
+"“Do you have a loyalty card?” “Yes, here's my Flybuys.”",
+"“你有会员卡吗？”“有，这是我的 Flybuys。”",
+"Any rewards card?：有积分卡吗\nWould you like to sign up?：要办一张吗\nDo you collect points?：你攒积分吗"
+],
+"What time does the shop close?": [
+"问商店几点关门。",
+"“What time does the shop close today?” “Nine o'clock. It's late-night shopping.”",
+"“商店今天几点关门？”“九点，今天是晚间购物日。”",
+"What are your opening hours?：营业时间是几点\nWhen do you open?：几点开门\nAre you open late?：开到很晚吗"
+],
+"Are you open on Sundays?": [
+"问商店周日开不开门。",
+"“Are you open on Sundays?” “Yes, ten till four.”",
+"“你们周日开门吗？”“开，十点到四点。”",
+"Are you open on public holidays?：公众假期开门吗\nWhat are your weekend hours?：周末几点营业\nClosed on Mondays?：周一休息吗"
+],
+"Is this the queue?": [
+"不确定是不是在排队的地方时问。",
+"“Excuse me, is this the queue for tickets?”",
+"“打扰一下，这是买票的队吗？”",
+"Are you in the queue?：你在排队吗\nWhere does the queue start?：队从哪开始\nIs this the end of the line?：这是队尾吗"
+],
+"Are you in the line?": [
+"不确定前面的人是不是在排队。",
+"“Are you in the line?” “No, go ahead.”",
+"“你在排队吗？”“没有，你先吧。”",
+"Are you queuing?：你在排队吗\nAre you waiting?：你在等吗\nAfter you.：你先请"
+],
+"Can I get this gift wrapped?": [
+"买礼物时请店员帮忙包装。",
+"“Can I get this gift wrapped? It's for my granddaughter.”",
+"“能帮我包成礼物吗？给我孙女的。”",
+"Do you do gift wrapping?：你们包礼物吗\nCould you wrap it?：能包一下吗\nIt's a present.：这是礼物"
+],
+"Is it cheaper online?": [
+"问网上买是不是更便宜。",
+"“Is it cheaper online?” “Sometimes, but you pay for delivery.”",
+"“网上买更便宜吗？”“有时候，但要付运费。”",
+"Do you price match?：你们比价吗\nOnline only?：只在网上卖吗\nClick and collect：网上下单到店取"
+],
+"That's a bargain!": [
+"觉得东西很便宜、很划算。",
+"“Only five dollars at the op shop? That's a bargain!”",
+"“二手店才 5 块？太划算了！”",
+"What a steal!：简直白送\nGreat value!：很值\nWhat a deal!：真划算"
+],
+"I'm going to the shops.": [
+"告诉家人你要去购物中心或超市。",
+"“I'm going to the shops. Need anything?”",
+"“我去趟商店，需要带什么吗？”",
+"I'm popping to the shops.：我出去买点东西\nI'm doing the groceries.：我去买菜\nGoing to Woolies.：去 Woolworths（澳洲口语）"
+],
+"Can I get a flat white, please?": [
+"在澳洲咖啡馆点咖啡的常用说法。flat white 是澳洲特色咖啡。",
+"“Can I get a flat white, please?” “Sure. Regular or large?”",
+"“请给我一杯澳白。”“好的，中杯还是大杯？”",
+"I'll have a…：我要一杯……\nCould I have…?：能给我……吗\nA long black, please.：一杯美式黑咖啡"
+],
+"A large cappuccino to take away, please.": [
+"点咖啡并说明要带走。",
+"“A large cappuccino to take away, please.” “That'll be $6.50.”",
+"“一杯大杯卡布奇诺，带走。”“6 块 5。”",
+"to go：带走（美式）\nTakeaway, please.：带走\nHave here.：在这喝"
+],
+"Dine in or take away?": [
+"店员问你在店里吃还是带走。",
+"“Dine in or take away?” “Take away, thanks.”",
+"“在这儿吃还是带走？”“带走，谢谢。”",
+"Eat in or take away?：在这吃还是带走\nHaving it here?：在这吃吗\nFor here or to go?：在这吃还是带走（美式）"
+],
+"Can I have it with oat milk?": [
+"点咖啡时要求换成燕麦奶、豆奶、无乳糖奶。",
+"“Can I have it with oat milk?” “Sure, that's 50 cents extra.”",
+"“能换成燕麦奶吗？”“可以，加 5 毛。”",
+"Soy milk, please.：要豆奶\nLactose-free?：无乳糖的吗\nSkim milk：脱脂奶"
+],
+"Could I see the menu, please?": [
+"在餐厅坐下后要菜单。",
+"“Could I see the menu, please?” “Here you are. Today's specials are on the board.”",
+"“能看一下菜单吗？”“给您，今天的特价菜写在板上。”",
+"Can I have a menu?：能给个菜单吗\nWhat are the specials?：今天有什么特价菜\nDo you have a kids' menu?：有儿童菜单吗"
+],
+"A table for two, please.": [
+"进餐厅时告诉服务员几位。",
+"“Hi, a table for two, please.” “Inside or outside?”",
+"“你好，两位。”“里面还是外面？”",
+"Just two of us.：就我们两个\nTable for four.：四位\nHave you got room for three?：有三个人的位子吗"
+],
+"Do you have a booking?": [
+"餐厅服务员问你有没有预订。",
+"“Do you have a booking?” “Yes, under Chen, for seven o'clock.”",
+"“有预订吗？”“有，姓陈，七点。”",
+"Have you booked?：订位了吗\nDo you have a reservation?：有预订吗（正式）\nWalk-ins welcome.：欢迎直接来"
+],
+"We're ready to order.": [
+"告诉服务员你们可以点菜了。",
+"“Excuse me, we're ready to order.”",
+"“不好意思，我们可以点菜了。”",
+"Could we order, please?：我们能点菜吗\nWe need a few more minutes.：我们再看看\nI'll have…：我要……"
+],
+"What do you recommend?": [
+"不知道点什么，请服务员推荐。",
+"“What do you recommend?” “The barramundi is really popular.”",
+"“你推荐什么？”“尖吻鲈很受欢迎。”",
+"What's good here?：这里什么好吃\nWhat's popular?：什么最受欢迎\nWhat's the chef's special?：主厨推荐是什么"
+],
+"I'll have the fish and chips.": [
+"点菜时说要哪道菜。",
+"“I'll have the fish and chips, please.”",
+"“我要炸鱼薯条。”",
+"Can I get…?：能给我……吗\nI'd like…：我想要……\nSame for me.：我也一样"
+],
+"Could we get some water, please?": [
+"在澳洲餐厅要免费的自来水。",
+"“Could we get some water, please?” “Sure, I'll bring a jug.”",
+"“能给我们一些水吗？”“好的，我拿一壶来。”",
+"Tap water, please.：要自来水\nA jug of water.：一壶水\nSparkling or still?：气泡水还是普通水"
+],
+"Is this gluten-free?": [
+"问菜里有没有麸质（小麦），乳糜泻患者很需要。",
+"“Is this gluten-free?” “The salad is, but the sauce isn't.”",
+"“这个是无麸质的吗？”“沙拉是，但酱汁不是。”",
+"Is this vegetarian?：这是素的吗\nDoes this contain dairy?：有奶制品吗\nDo you have a GF option?：有无麸质选项吗"
+],
+"I'm allergic to nuts.": [
+"点菜时告诉服务员你的过敏。很重要，别不好意思说。",
+"“I'm allergic to nuts. Is this dish safe?”",
+"“我对坚果过敏，这道菜可以吃吗？”",
+"I can't eat…：我不能吃……\nDoes this have nuts in it?：有坚果吗\nI have a food allergy.：我有食物过敏"
+],
+"No onion, please.": [
+"点菜时要求去掉某种配料。",
+"“A burger with no onion, please.”",
+"“一个汉堡，请不要放洋葱。”",
+"Hold the onion.：不要洋葱（口语）\nWithout…：不要……\nExtra…：多加……"
+],
+"How long will it take?": [
+"点菜、修东西、办事时问要等多久。",
+"“How long will it take?” “About twenty minutes.”",
+"“要等多久？”“大概 20 分钟。”",
+"How long's the wait?：要等多久\nWhen will it be ready?：什么时候好\nIs there a wait?：要等吗"
+],
+"This isn't what I ordered.": [
+"上错菜时礼貌地告诉服务员。",
+"“Excuse me, this isn't what I ordered. I asked for the chicken.”",
+"“不好意思，这不是我点的，我点的是鸡肉。”",
+"I think there's a mistake.：好像弄错了\nI ordered the…：我点的是……\nCould you check my order?：能查一下我的单吗"
+],
+"Excuse me, could we have the bill?": [
+"吃完饭要结账。",
+"“Excuse me, could we have the bill, please?”",
+"“不好意思，买单。”",
+"Can we get the bill?：能结账吗\nBill, please.：买单\nDo we pay at the counter?：是在柜台付吗（澳洲很多餐厅这样）"
+],
+"Can we split the bill?": [
+"朋友聚餐时问能不能各付各的。",
+"“Can we split the bill? Three ways, please.”",
+"“能分开付吗？分三份。”",
+"Separate bills, please.：分开结\nLet's go halves.：我们一人一半\nI'll pay for mine.：我付我的"
+],
+"Keep the change.": [
+"付现金时让对方不用找零钱，当作小费。澳洲不强制给小费。",
+"“That's $18.” “Here's twenty. Keep the change.”",
+"“18 块。”“给你 20，不用找了。”",
+"That's fine.：不用找了\nTip：小费\nRound it up.：凑个整"
+],
+"Everything was delicious.": [
+"吃完饭夸菜好吃，服务员或主人会很高兴。",
+"“How was everything?” “Everything was delicious, thanks.”",
+"“一切还好吗？”“每样都很好吃，谢谢。”",
+"That was lovely.：太好吃了\nCompliments to the chef.：替我夸厨师\nI'm stuffed!：撑死了"
+],
+"Could I get a box for this?": [
+"吃不完想打包。",
+"“Could I get a box for this? I'll take it home.”",
+"“能给个盒子打包吗？我带回家。”",
+"Can I take this home?：能打包吗\nDoggy bag, please.：打包（口语）\nCould you wrap this up?：能包起来吗"
+],
+"Do you do delivery?": [
+"问餐厅能不能送外卖。",
+"“Do you do delivery?” “Only through Uber Eats.”",
+"“你们送外卖吗？”“只通过 Uber Eats 送。”",
+"Can I order for pick-up?：可以自取吗\nDo you deliver to…?：送到……吗\nIs there a delivery fee?：有运费吗"
+],
+"Are you still serving food?": [
+"去晚了，问餐厅厨房还出不出餐。",
+"“Are you still serving food?” “Kitchen closes in ten minutes.”",
+"“你们还出餐吗？”“厨房十分钟后关。”",
+"Is the kitchen still open?：厨房还开着吗\nCan we still order?：还能点菜吗\nLast orders?：最后点单？"
+],
+"Is the kitchen still open?": [
+"晚上去餐厅、酒吧时问厨房还开不开。",
+"“Is the kitchen still open?” “Yes, until nine.”",
+"“厨房还开着吗？”“开着，到九点。”",
+"Are you still serving food?：还出餐吗\nWhat time does the kitchen close?：厨房几点关\nIs it too late to eat?：现在吃饭太晚吗"
+],
+"Same again, please.": [
+"再点一份一样的（常用于酒吧、咖啡馆）。",
+"“Another round?” “Same again, please.”",
+"“再来一轮？”“再来一样的。”",
+"Another one, please.：再来一个\nOne more.：再来一个\nThe usual.：老样子"
+],
+"Can I get a glass of water?": [
+"要一杯水。",
+"“Can I get a glass of water?” “Of course.”",
+"“能给我一杯水吗？”“当然。”",
+"Could I have some water?：能给点水吗\nTap water is fine.：自来水就行\nWith ice?：要加冰吗"
+],
+"We'd like to sit outside.": [
+"在餐厅要求坐户外。",
+"“We'd like to sit outside, if that's OK.”",
+"“我们想坐外面，可以吗？”",
+"Can we sit outside?：能坐外面吗\nInside, please.：坐里面\nIs there a table by the window?：有靠窗的位子吗"
+],
+"Is there a high chair?": [
+"带小孩去餐厅，问有没有儿童椅。",
+"“Is there a high chair for the baby?” “Sure, I'll get one.”",
+"“有宝宝椅吗？”“有，我去拿。”",
+"Is it kid-friendly?：适合带小孩吗\nDo you have a kids' menu?：有儿童餐吗\nIs there a change table?：有换尿布台吗"
+],
+"Cheers, mate!": [
+"澳洲最常见的随口道谢，对店员、司机、朋友都行。",
+"“Here's your change.” “Cheers, mate!”",
+"“找你的零钱。”“谢啦！”",
+"Thanks!：谢谢\nTa!：谢了（超随意）\nThanks heaps!：太感谢了"
+],
+"I'd like to make an appointment.": [
+"打电话给诊所、发廊、银行预约。",
+"“Hi, I'd like to make an appointment to see Dr Lee.”",
+"“你好，我想预约李医生。”",
+"Can I book an appointment?：能预约吗\nDo you have anything this week?：这周有空位吗\nI'd like to book in.：我想预约（澳洲）"
+],
+"Is the doctor available today?": [
+"问医生今天有没有空。",
+"“Is the doctor available today?” “We've got a 3:15 with Dr Patel.”",
+"“医生今天有空吗？”“3 点 15 有 Patel 医生。”",
+"Any appointments today?：今天有号吗\nCan I see a doctor today?：今天能看医生吗\nDo you take walk-ins?：能直接来看吗"
+],
+"I'm not feeling well.": [
+"身体不舒服，跟家人、同事、医生说。",
+"“I'm not feeling well. I think I'll stay home today.”",
+"“我不太舒服，今天在家休息吧。”",
+"I'm feeling crook.：我病了（澳洲口语）\nI'm unwell.：我不舒服（正式）\nI'm a bit under the weather.：我有点不舒服"
+],
+"I've got a headache.": [
+"告诉别人你头疼。",
+"“I've got a headache. Have you got any Panadol?”",
+"“我头疼，你有扑热息痛吗？”",
+"My head hurts.：我头疼\nI've got a migraine.：我偏头痛\nI've got a splitting headache.：我头疼得要裂开"
+],
+"I've got a sore throat.": [
+"告诉医生或药剂师你嗓子疼。",
+"“I've got a sore throat. What can I take?”",
+"“我嗓子疼，吃什么好？”",
+"My throat's scratchy.：嗓子痒痒的\nIt hurts to swallow.：吞咽时疼\nthroat lozenges：润喉糖"
+],
+"I've got a temperature.": [
+"说自己发烧了。",
+"“I've got a temperature and I feel shivery.”",
+"“我发烧了，还发冷。”",
+"I've got a fever.：我发烧了\nI'm running a temperature.：我在发烧\nI feel hot and cold.：忽冷忽热"
+],
+"I've been coughing for a week.": [
+"告诉医生症状持续了多久。",
+"“I've been coughing for a week and it's getting worse.”",
+"“我咳嗽一星期了，还越来越重。”",
+"I've had this cough for…：我咳了……\nIt started last Monday.：上周一开始的\nIt won't go away.：一直不好"
+],
+"I feel dizzy.": [
+"告诉别人你头晕。",
+"“I feel dizzy. I need to sit down.”",
+"“我头晕，得坐一下。”",
+"My head's spinning.：天旋地转\nI feel light-headed.：我头有点晕\nI feel faint.：我快晕倒了"
+],
+"It hurts when I walk.": [
+"告诉医生什么时候疼。",
+"“It hurts when I walk, especially on stairs.”",
+"“我走路时疼，尤其是上下楼梯。”",
+"It hurts when I…：我……的时候疼\nIt's painful to…：……很疼\nIt only hurts at night.：只在晚上疼"
+],
+"How long have you had it?": [
+"医生问你症状多久了。",
+"“How long have you had it?” “About three days.”",
+"“这样多久了？”“大概三天。”",
+"When did it start?：什么时候开始的\nHow long has this been going on?：持续多久了\nIs it getting worse?：在加重吗"
+],
+"Are you taking any medication?": [
+"医生、药剂师问你在吃什么药。要带药盒或药单。",
+"“Are you taking any medication?” “Yes, tablets for blood pressure.”",
+"“你在吃什么药吗？”“在吃降压药。”",
+"Any medications?：有吃药吗\nWhat are you taking?：在吃什么药\nDo you take any supplements?：吃保健品吗"
+],
+"Do you have any allergies?": [
+"医生、护士问你对什么过敏。",
+"“Do you have any allergies?” “Yes, I'm allergic to penicillin.”",
+"“你有过敏吗？”“有，我对青霉素过敏。”",
+"Are you allergic to anything?：对什么过敏吗\nAny drug allergies?：对药物过敏吗\nI'm allergic to…：我对……过敏"
+],
+"Here's your prescription.": [
+"医生开完药把处方给你。拿处方去药房（chemist）取药。",
+"“Here's your prescription. Take it to any chemist.”",
+"“这是你的处方，拿到任何药房都可以。”",
+"e-script：电子处方（短信收到）\nrepeat：可续开的处方\nTake it to the chemist.：去药房取药"
+],
+"Take two tablets twice a day.": [
+"医生或药剂师告诉你怎么吃药。",
+"“Take two tablets twice a day, morning and night.”",
+"“每天两次，每次两片，早晚各一次。”",
+"once a day：每天一次\nevery four hours：每四小时\nbefore bed：睡前"
+],
+"Take it with food.": [
+"药要随餐服用，空腹吃会伤胃。",
+"“Take it with food, or it might upset your stomach.”",
+"“随餐吃，不然可能伤胃。”",
+"on an empty stomach：空腹\nafter meals：饭后\nwith plenty of water：多喝水"
+],
+"It may make you drowsy.": [
+"药剂师提醒药会让人犯困，吃了别开车。",
+"“This antihistamine may make you drowsy. Don't drive after taking it.”",
+"“这个抗过敏药可能让你犯困，吃了别开车。”",
+"It can cause drowsiness.：可能导致嗜睡（药盒上）\nAvoid alcohol.：避免饮酒\nNon-drowsy：不犯困的"
+],
+"Do I need a prescription for this?": [
+"在药房问买这个药要不要医生处方。",
+"“Do I need a prescription for this?” “No, it's over the counter.”",
+"“这个要处方吗？”“不用，直接能买。”",
+"Is this over the counter?：这是非处方药吗\nPharmacist only：需药剂师同意\nprescription only：仅凭处方"
+],
+"Is there a cheaper generic brand?": [
+"在药房问有没有便宜的同成分仿制药。",
+"“Is there a cheaper generic brand?” “Yes, this one's half the price.”",
+"“有便宜的仿制药吗？”“有，这个半价。”",
+"generic：同成分非品牌药\nIs there a cheaper option?：有便宜点的吗\nsame active ingredient：同样的有效成分"
+],
+"Can I get a medical certificate?": [
+"生病请假需要病假条时问医生。",
+"“Can I get a medical certificate for work?” “Sure, for two days?”",
+"“能给我开张病假条吗？”“可以，两天？”",
+"Can I get a med cert?：能开病假条吗（口语）\nI need a certificate for work.：我要给公司的证明\ncarer's certificate：照顾家人的证明"
+],
+"Here's my Medicare card.": [
+"在诊所前台、医院登记时出示医保卡。",
+"“Here's my Medicare card.” “Thanks. Any changes to your address?”",
+"“这是我的医保卡。”“谢谢，地址有变吗？”",
+"Here's my concession card.：这是我的优惠卡\nprivate health insurance：私人医保\nMedicare number：医保卡号"
+],
+"Does Medicare cover this?": [
+"问某项检查或服务能不能用 Medicare 报销。",
+"“Does Medicare cover this scan?” “Yes, with a referral.”",
+"“这个扫描医保报销吗？”“有转诊信就报。”",
+"Is there a gap?：有自付差额吗\nHow much is out of pocket?：自己要付多少\nCan I claim it?：能报销吗"
+],
+"Is it bulk billed?": [
+"问看病是不是全额由 Medicare 付，自己不用掏钱。",
+"“Is it bulk billed?” “For pensioners, yes.”",
+"“是全额报销的吗？”“领养老金的是。”",
+"Do I have to pay?：我要付钱吗\nIs there a gap fee?：有差额费吗\nbulk billing clinic：全额报销诊所"
+],
+"I need a referral to a specialist.": [
+"看专科医生前要 GP 开转诊信。",
+"“My knee's still bad. I need a referral to a specialist.”",
+"“我膝盖还不好，需要转诊去看专科。”",
+"Can you refer me to…?：能转我去看……吗\na referral for a scan：开个扫描单\nspecialist appointment：专科预约"
+],
+"When should I come back?": [
+"看完医生问什么时候复诊。",
+"“When should I come back?” “In two weeks, if it's not better.”",
+"“我什么时候复诊？”“如果不好转，两周后来。”",
+"Do I need a follow-up?：要复诊吗\nShould I book another appointment?：要再约吗\nCome back if it gets worse.：恶化了就回来"
+],
+"Get plenty of rest.": [
+"医生或家人叮嘱病人多休息。",
+"“It's just a virus. Get plenty of rest.”",
+"“只是病毒感染，多休息。”",
+"Take it easy.：放轻松\nPut your feet up.：歇着吧\nDon't overdo it.：别太累"
+],
+"Drink lots of water.": [
+"叮嘱多喝水：生病、天热、运动时。",
+"“It's 35 degrees today. Drink lots of water.”",
+"“今天 35 度，多喝水。”",
+"Stay hydrated.：保持补水\nKeep your fluids up.：多补水\nDrink plenty of fluids.：多喝水"
+],
+"I hope you feel better soon.": [
+"对生病的人表示关心。",
+"“I've got the flu.” “Oh no. I hope you feel better soon.”",
+"“我得了流感。”“哎呀，希望你早日康复。”",
+"Get well soon!：早日康复\nTake care of yourself.：照顾好自己\nFeel better!：快点好起来"
+],
+"Get well soon!": [
+"给生病的人留言、写卡片、道别时说。",
+"“Get well soon! We miss you at the club.”",
+"“早日康复！俱乐部大家都想你。”",
+"Hope you're on the mend.：希望你在恢复\nSpeedy recovery!：早日康复\nThinking of you.：想着你"
+],
+"I need to see a dentist.": [
+"牙疼、牙掉了、需要检查时说。",
+"“My tooth's killing me. I need to see a dentist.”",
+"“我牙疼死了，得去看牙医。”",
+"I need a dental check-up.：我要洗牙检查\nemergency dentist：急诊牙医\nI've chipped a tooth.：我牙崩了"
+],
+"Is it serious?": [
+"看病时担心地问医生病情严不严重。",
+"“Is it serious, doctor?” “No, it should clear up in a week.”",
+"“医生，严重吗？”“不严重，一周就好。”",
+"Should I be worried?：我该担心吗\nIs it anything to worry about?：有什么要担心的吗\nWhat are my options?：我有什么选择"
+],
+"Excuse me, how do I get to the station?": [
+"在街上向陌生人问路。",
+"“Excuse me, how do I get to the station?” “Go straight and turn left at the lights.”",
+"“请问去车站怎么走？”“一直走，红绿灯左转。”",
+"Which way is the station?：车站往哪走\nIs the station near here?：车站在附近吗\nCould you point me to…?：能指给我……吗"
+],
+"Is it far from here?": [
+"问目的地远不远，能不能走过去。",
+"“Is it far from here?” “No, it's just a few blocks.”",
+"“离这儿远吗？”“不远，就几个街区。”",
+"Can I walk there?：能走过去吗\nHow far is it?：有多远\nIs it walking distance?：走路能到吗"
+],
+"It's about a ten-minute walk.": [
+"告诉别人走过去大概要多久。",
+"“Is the library far?” “It's about a ten-minute walk.”",
+"“图书馆远吗？”“走路大概十分钟。”",
+"It's a short drive.：开车一会儿就到\nIt's just around the corner.：就在拐角\nIt's a bit of a hike.：走过去挺远的"
+],
+"Go straight ahead.": [
+"指路：一直往前走。",
+"“Go straight ahead until you see the church.”",
+"“一直往前走，看到教堂就到了。”",
+"Keep going straight.：继续直走\nGo down this road.：沿这条路走\nCarry on.：继续走"
+],
+"Turn left at the lights.": [
+"指路：在红绿灯左转。澳洲口语 the lights 就是红绿灯。",
+"“Turn left at the lights, then it's the second on the right.”",
+"“红绿灯左转，然后右边第二个就是。”",
+"Take the first right.：第一个路口右转\nat the roundabout：在环岛\nat the next corner：下个路口"
+],
+"It's on your right.": [
+"指路：目的地在你右手边。",
+"“Walk past the park. It's on your right.”",
+"“走过公园，就在你右边。”",
+"It's on your left.：在你左边\nYou'll see it.：你会看到的\nIt's on the corner.：在街角"
+],
+"It's next to the post office.": [
+"用附近的地标说明位置。",
+"“Where's the chemist?” “It's next to the post office.”",
+"“药房在哪？”“在邮局旁边。”",
+"beside：在旁边\nnear：附近\njust past：刚过"
+],
+"It's opposite the bank.": [
+"说明某地在另一地的对面。",
+"“The bus stop is opposite the bank.”",
+"“公交站在银行对面。”",
+"across from：在对面（美式常用）\nover the road：马路对面（英澳）\nfacing：面对着"
+],
+"Which bus goes to the city?": [
+"问哪路车去市中心。澳洲人说 the city 就是 CBD。",
+"“Which bus goes to the city?” “The 111, from platform B.”",
+"“哪路车去市中心？”“111 路，B 站台。”",
+"Does this bus go to…?：这车去……吗\nHow do I get to the city?：怎么去市中心\nTranslink app：昆州公交 App"
+],
+"Does this bus stop at the hospital?": [
+"上车前问司机车停不停某站。",
+"“Does this bus stop at the hospital?” “Yes, about 15 minutes.”",
+"“这车停医院吗？”“停，大概 15 分钟。”",
+"Does this go past…?：经过……吗\nIs this the right bus for…?：这是去……的车吗\nWhich stop for…?：……在哪站下"
+],
+"How often do the trains run?": [
+"问火车多久一班。",
+"“How often do the trains run on Sundays?” “Every half an hour.”",
+"“周日火车多久一班？”“半小时一班。”",
+"How frequent are the buses?：公交多久一班\nIs there a timetable?：有时刻表吗\npeak / off-peak：高峰／非高峰"
+],
+"When's the next train?": [
+"问下一班火车几点。",
+"“When's the next train to the Gold Coast?” “In 12 minutes.”",
+"“下一班去黄金海岸的火车几点？”“12 分钟后。”",
+"What time's the next bus?：下一班公交几点\nWhen does it leave?：几点开\nIs it on time?：准时吗"
+],
+"Which platform is it?": [
+"在火车站问从哪个站台上车。",
+"“Which platform is it for Ipswich?” “Platform 4.”",
+"“去 Ipswich 在几号站台？”“4 号站台。”",
+"What platform?：几号站台\nIs this the right platform?：是这个站台吗\nplatform change：换站台"
+],
+"I need to top up my card.": [
+"说交通卡余额不够要充值。昆州用 go card 或直接刷银行卡。",
+"“I need to top up my card before I get on.”",
+"“上车前我得给卡充值。”",
+"add money to my card：往卡里充钱\nMy balance is low.：余额不多了\nCan I top up here?：这里能充值吗"
+],
+"Could you tell me when to get off?": [
+"坐车不熟路，请司机或旁边的人到站提醒你。",
+"“Could you tell me when to get off for the museum?” “Sure, I'll let you know.”",
+"“到博物馆时能提醒我下车吗？”“好的，到了告诉你。”",
+"Which stop is it?：是哪一站\nIs this my stop?：是我该下的站吗\nPress the button to stop.：按铃下车"
+],
+"This is my stop.": [
+"到站要下车了，请别人让一下。",
+"“Sorry, this is my stop. Excuse me.”",
+"“不好意思，我到站了，借过。”",
+"I'm getting off here.：我在这下\nNext stop, please.：下一站下\nThis is me.：我到了（口语）"
+],
+"Is this seat free?": [
+"公交、火车、候车室问座位有没有人。",
+"“Is this seat free?” “Yes, go ahead.”",
+"“这个座位空着吗？”“空着，请坐。”",
+"Is anyone sitting here?：有人坐吗\nIs this seat taken?：有人吗\npriority seat：老弱病残专座"
+],
+"The train is running late.": [
+"告诉别人火车晚点了。",
+"“The train is running late. We'll miss the start of the show.”",
+"“火车晚点了，我们要错过演出开头了。”",
+"The train's delayed.：火车延误\nIt's ten minutes behind.：晚十分钟\nservice disruption：服务中断"
+],
+"There's trackwork this weekend.": [
+"告诉别人周末铁路维修，要坐替代巴士。",
+"“There's trackwork this weekend, so take the replacement bus.”",
+"“这周末铁路施工，坐替代巴士吧。”",
+"replacement buses：替代巴士\nThe line is closed.：线路停运\nCheck the Translink website.：查 Translink 网站"
+],
+"I missed my connection.": [
+"换乘时错过了下一班车或航班。",
+"“The flight was late and I missed my connection.”",
+"“航班晚点，我错过了转机。”",
+"I missed my bus.：错过了公交\nI need to rebook.：我要改签\nWhen's the next one?：下一班几点"
+],
+"Can you drop me off here?": [
+"坐出租车或朋友车时，请他在这儿放你下车。",
+"“Can you drop me off here? It's just down the road.”",
+"“能在这儿让我下车吗？就在前面。”",
+"Just here is fine.：就这儿吧\nPull over here, please.：请靠边停\nDrop me at the corner.：在路口放我下"
+],
+"Can you pick me up at six?": [
+"请别人六点来接你。",
+"“Can you pick me up at six from the train station?”",
+"“六点能到火车站接我吗？”",
+"Could you collect me…?：能来接我吗\nCan I get a lift?：能搭个车吗\nI'll wait out the front.：我在门口等"
+],
+"The traffic is terrible.": [
+"抱怨堵车，也用来解释迟到。",
+"“Sorry I'm late. The traffic is terrible on the M1.”",
+"“抱歉迟到了，M1 高速堵死了。”",
+"It's bumper to bumper.：车头接车尾\nThere's been an accident.：出车祸了\npeak hour：高峰期"
+],
+"Where can I park?": [
+"开车到一个地方，问哪里能停车。",
+"“Where can I park?” “There's a car park behind the building.”",
+"“哪里能停车？”“楼后面有停车场。”",
+"Is there parking nearby?：附近能停车吗\nvisitor parking：访客停车位\ndisabled parking：残疾人停车位"
+],
+"Is parking free here?": [
+"问停车要不要钱。",
+"“Is parking free here?” “Free for the first two hours.”",
+"“这里停车免费吗？”“前两个小时免费。”",
+"How much is parking?：停车多少钱\nDo I need a ticket?：需要买票吗\nPay by the app.：用 App 付"
+],
+"How long can I park here?": [
+"问能停多久。看牌子：1P 一小时、2P 两小时。",
+"“How long can I park here?” “The sign says 2P, so two hours.”",
+"“这里能停多久？”“牌子写 2P，就是两小时。”",
+"What does 1P mean?：1P 是什么意思\ntime limit：限时\nIs it a loading zone?：是装卸区吗"
+],
+"I got a parking fine.": [
+"说自己被开了停车罚单。",
+"“I got a parking fine. I was only five minutes over!”",
+"“我被罚了停车单，只超了五分钟！”",
+"I got a ticket.：我被贴罚单了\nCan I contest it?：能申诉吗\nPay the fine online.：网上交罚款"
+],
+"I'm stuck in traffic.": [
+"打电话告诉别人你堵在路上，会晚到。",
+"“I'm stuck in traffic. I'll be about 15 minutes late.”",
+"“我堵在路上了，会晚 15 分钟左右。”",
+"I'm held up.：我被耽搁了\nRunning late.：要迟到了\nThere's a jam.：堵车了"
+],
+"I'll be there in five minutes.": [
+"告诉等你的人很快就到。",
+"“Where are you?” “I'll be there in five minutes.”",
+"“你在哪？”“五分钟后到。”",
+"Almost there.：快到了\nJust around the corner.：就在附近\nI'm on my way.：在路上"
+],
+"Sorry, I'm running late.": [
+"提前告诉对方你要迟到了，很礼貌。",
+"“Sorry, I'm running late. Start without me.”",
+"“抱歉我要迟到了，你们先开始吧。”",
+"I'll be a bit late.：我会晚一点\nGo ahead without me.：不用等我\nI got held up.：被耽搁了"
+],
+"Hello, this is Li speaking.": [
+"打电话时自报姓名。",
+"“Hello, this is Li speaking. I'm calling about the rental.”",
+"“你好，我是小李，打电话问租房的事。”",
+"Hi, it's Li.：你好，我是李（熟人）\nMy name is…：我叫……\nI'm calling from…：我是……打来的"
+],
+"Can I speak to Sarah, please?": [
+"打电话找某人。",
+"“Hi, can I speak to Sarah, please?” “Speaking.”",
+"“你好，请问 Sarah 在吗？”“我就是。”",
+"Is Sarah there?：Sarah 在吗\nCould I talk to…?：能和……通话吗\nI'm after Sarah.：我找 Sarah（澳洲口语）"
+],
+"Speaking.": [
+"别人打电话找你时回答“我就是”。",
+"“Can I speak to Mr Chen?” “Speaking.”",
+"“请问陈先生在吗？”“我就是。”",
+"This is he / she.：我就是（正式）\nThat's me.：就是我\nYou've got him.：我就是（随意）"
+],
+"Hold on a sec.": [
+"让对方稍等一下。",
+"“Hold on a sec, I'll grab a pen.”",
+"“稍等，我拿支笔。”",
+"Hang on a sec.：稍等（澳洲常说）\nJust a moment.：请稍等\nOne moment, please.：请稍候"
+],
+"She's not available right now.": [
+"接电话时告诉对方找的人不在或没空。",
+"“She's not available right now. Can I take a message?”",
+"“她现在不方便接，要留言吗？”",
+"She's out.：她出去了\nShe's in a meeting.：她在开会\nShe's on another call.：她在通话"
+],
+"Can I take a message?": [
+"对方找的人不在，问要不要留言。",
+"“He's not here. Can I take a message?” “Yes, please ask him to call Ann.”",
+"“他不在，要留言吗？”“要，请让他给 Ann 回电话。”",
+"Would you like to leave a message?：要留言吗\nI'll pass it on.：我会转告\nCan I get your number?：能留个号码吗"
+],
+"Could you ask her to call me back?": [
+"请接电话的人转告对方回电。",
+"“Could you ask her to call me back on 0412 345 678?”",
+"“能请她打 0412 345 678 给我回电吗？”",
+"Please get her to call me.：请让她打给我\nTell her I called.：告诉她我打过电话\nIt's not urgent.：不着急"
+],
+"What's the best number to reach you on?": [
+"问对方哪个电话最能找到他。",
+"“What's the best number to reach you on?” “My mobile.”",
+"“打哪个号码最能找到你？”“我手机。”",
+"What's your mobile?：你手机号多少\nHow can I contact you?：怎么联系你\nCan I call you on this number?：能打这个号吗"
+],
+"Sorry, you're breaking up.": [
+"电话信号不好，对方声音断断续续。",
+"“Sorry, you're breaking up. I'll call you back.”",
+"“抱歉，你那边信号断断续续的，我回拨给你。”",
+"The line's bad.：信号不好\nI can't hear you properly.：听不清\nI'm losing you.：信号要断了"
+],
+"I'll call you back.": [
+"现在不方便讲，答应等会儿回电。",
+"“I'm driving. I'll call you back in ten minutes.”",
+"“我在开车，十分钟后回给你。”",
+"I'll ring you back.：我回电话给你（英澳）\nCan I call you later?：晚点打给你行吗\nI'll get back to you.：我回头联系你"
+],
+"Sorry, I missed your call.": [
+"回电时说刚才没接到电话。",
+"“Sorry, I missed your call. I was in the shower.”",
+"“抱歉没接到你电话，我在洗澡。”",
+"I saw you called.：看到你打来了\nYou rang?：你找我？\nReturning your call.：回你电话"
+],
+"Can you text me the address?": [
+"请对方把地址发短信给你，免得记错。",
+"“Can you text me the address? I'll put it in my GPS.”",
+"“能把地址发给我吗？我输到导航里。”",
+"Send me the details.：把详情发给我\nDrop me a pin.：给我发个定位\nCan you message me?：能发消息给我吗"
+],
+"I'll send you a message.": [
+"告诉对方你会发信息联系。",
+"“I'll send you a message when I get home.”",
+"“我到家给你发消息。”",
+"I'll text you.：我给你发短信\nI'll WhatsApp you.：我 WhatsApp 你\nI'll email you.：我给你发邮件"
+],
+"Let me check my calendar.": [
+"别人约你，要先看看日程再答应。",
+"“Are you free next Tuesday?” “Let me check my calendar.”",
+"“下周二有空吗？”“我看一下日程。”",
+"Let me check.：我看看\nI'll have to check.：我得查一下\nWhat date is that?：那是几号"
+],
+"I'm calling about my appointment.": [
+"打电话给诊所、银行等说明来意。",
+"“Hi, I'm calling about my appointment on Friday.”",
+"“你好，我打来是关于周五的预约。”",
+"I'm ringing about…：我打来是为了……\nIt's regarding…：是关于……\nI have a question about…：我有个关于……的问题"
+],
+"I'd like to change my appointment.": [
+"需要改预约时间。",
+"“I'd like to change my appointment to next week, if possible.”",
+"“可以的话，我想把预约改到下周。”",
+"Can I reschedule?：能改时间吗\nDo you have anything later?：有晚一点的吗\nCan I move it to…?：能改到……吗"
+],
+"I'd like to cancel my booking.": [
+"取消预订：餐厅、酒店、预约。",
+"“I'd like to cancel my booking for Saturday night.”",
+"“我想取消周六晚上的预订。”",
+"I need to cancel.：我要取消\nIs there a cancellation fee?：有取消费吗\nSomething's come up.：临时有事"
+],
+"Is Thursday OK for you?": [
+"约时间时问对方某天方便吗。",
+"“Is Thursday OK for you?” “Thursday's perfect.”",
+"“周四你方便吗？”“周四正好。”",
+"Does Thursday suit you?：周四方便吗\nHow's Thursday?：周四怎么样\nAre you free on Thursday?：周四有空吗"
+],
+"That works for me.": [
+"约时间时表示你可以。",
+"“How about 10 am Saturday?” “That works for me.”",
+"“周六上午十点怎么样？”“我可以。”",
+"That suits me.：我方便\nPerfect.：太好了\nSounds good.：好的"
+],
+"Can we make it a bit later?": [
+"约的时间太早，请求晚一点。",
+"“Can we make it a bit later? Say, eleven?”",
+"“能晚一点吗？比如十一点？”",
+"Can we push it back?：能推迟一点吗\nCould we do…instead?：改成……行吗\nEarlier would be better.：早点更好"
+],
+"I'm on hold.": [
+"打客服电话在等接通，告诉身边人。",
+"“I've been on hold with Centrelink for 40 minutes.”",
+"“我打 Centrelink 已经等了 40 分钟。”",
+"I'm waiting to be connected.：在等接通\nThey put me on hold.：他们让我等\nYour call is important to us.：您的来电对我们很重要（等待录音）"
+],
+"Press one for English.": [
+"自动语音菜单常听到，按数字选服务。",
+"“For English, press one. For Mandarin, press two.”",
+"“英语请按 1，普通话请按 2。”",
+"Please hold.：请稍候\nPress the hash key.：按 # 键\nSay \"operator\".：说“人工”可转人工"
+],
+"Please leave a message after the tone.": [
+"打电话没人接，听到留言提示。",
+"“Please leave a message after the tone.” — “Hi, it's Li. Call me back, thanks.”",
+"“请在提示音后留言。”——“你好，我是小李，请回电，谢谢。”",
+"voicemail：语音信箱\nbeep：提示音\nLeave your name and number.：留下名字和号码"
+],
+"My phone's about to die.": [
+"手机快没电了，可能随时断线。",
+"“My phone's about to die. I'll call you from home.”",
+"“我手机快没电了，回家再打给你。”",
+"My battery's low.：电量低\nMy phone's flat.：手机没电了（澳洲）\nDo you have a charger?：有充电器吗"
+],
+"My phone's on silent.": [
+"解释为什么没接到电话。",
+"“Sorry, my phone's on silent. I didn't hear it ring.”",
+"“抱歉我手机静音了，没听见响。”",
+"It was on vibrate.：开的振动\nI didn't hear it.：我没听见\nDo not disturb：勿扰模式"
+],
+"I'll get back to you.": [
+"需要时间考虑或查一下，稍后再答复。",
+"“Can you come on Saturday?” “I'll get back to you tonight.”",
+"“你周六能来吗？”“我今晚回复你。”",
+"Let me think about it.：我想想\nI'll let you know.：我告诉你\nI'll confirm later.：晚点确认"
+],
+"Just checking in.": [
+"发消息问候或者跟进一件事的开场白。",
+"“Hi Mum, just checking in. How was the doctor?”",
+"“妈，问问情况，看医生怎么样？”",
+"Just wanted to see how you are.：就想问问你好不好\nFollowing up on…：跟进一下……\nAny news?：有消息吗"
+],
+"Thanks for getting back to me.": [
+"感谢对方回复你的信息、电话。",
+"“Thanks for getting back to me so quickly.”",
+"“谢谢你这么快回复我。”",
+"Thanks for your reply.：谢谢回复\nThanks for calling back.：谢谢回电\nAppreciate the quick reply.：感谢及时回复"
+],
+"Sorry for the late reply.": [
+"回复信息晚了，先道歉。",
+"“Sorry for the late reply. I've been flat out.”",
+"“抱歉回复晚了，最近忙死了。”",
+"Sorry, I only just saw this.：抱歉，刚看到\nApologies for the delay.：抱歉延迟（正式）\nBetter late than never!：晚回总比不回好"
+],
+"Talk soon!": [
+"结束电话或消息时说“回聊”。",
+"“OK, I'll see you Saturday. Talk soon!”",
+"“好，周六见，回聊！”",
+"Speak soon!：再聊\nCatch you later!：回头见\nBye for now!：先这样"
+],
+"What time do you start?": [
+"问别人几点上班、几点开始。",
+"“What time do you start tomorrow?” “Seven. Early shift.”",
+"“你明天几点上班？”“七点，早班。”",
+"What are your hours?：你上班时间是\nWhen do you finish?：几点下班\nAre you on early or late?：早班还是晚班"
+],
+"I start at nine and finish at five.": [
+"说自己的上下班时间。",
+"“What are your hours?” “I start at nine and finish at five.”",
+"“你的上班时间是？”“九点上班，五点下班。”",
+"nine to five：朝九晚五\nI knock off at five.：五点下班（澳洲口语）\nI work part-time.：我做兼职"
+],
+"Can I swap shifts with you?": [
+"有事想和同事换班。",
+"“Can I swap shifts with you on Saturday? I've got a wedding.”",
+"“周六能跟你换个班吗？我要参加婚礼。”",
+"Could you cover my shift?：能替我的班吗\nI'll take your Monday.：我替你周一\nLet me check the roster.：我看一下排班表"
+],
+"I'm on the roster this weekend.": [
+"说自己周末被排了班。",
+"“Coming to the barbie?” “Can't. I'm on the roster this weekend.”",
+"“来烧烤吗？”“来不了，这周末排了班。”",
+"I'm rostered on.：我排了班\nI'm working Saturday.：我周六上班\nI've got the weekend off.：我周末休息"
+],
+"Can I have Friday off?": [
+"向老板请一天假。",
+"“Can I have Friday off? My daughter's graduating.”",
+"“周五能请假吗？我女儿毕业。”",
+"Can I take a day off?：能请一天假吗\nI'd like to apply for leave.：我想请假（正式）\nI need Friday off.：我周五要请假"
+],
+"I'm calling in sick today.": [
+"打电话告诉公司今天病了不来。",
+"“Hi, it's Lee. I'm calling in sick today. I've got a fever.”",
+"“你好，我是 Lee，今天请病假，我发烧了。”",
+"I'm off sick.：我请病假\nI won't be in today.：我今天不来了\nI'll send a certificate.：我会交病假条"
+],
+"I'll be a bit late this morning.": [
+"提前告诉老板或同事你会晚到。",
+"“I'll be a bit late this morning. The car won't start.”",
+"“我今早会晚点到，车打不着火。”",
+"I'm running late.：我要迟到了\nI'll be in by ten.：我十点前到\nSorry for the short notice.：抱歉临时通知"
+],
+"Could you show me how to do this?": [
+"工作中遇到不会的事，请同事教你。",
+"“Could you show me how to do this? I'm new to the system.”",
+"“能教我怎么弄吗？这个系统我刚用。”",
+"How do I…?：我怎么……\nCan you walk me through it?：能一步步教我吗\nI'm not sure how to…：我不太会……"
+],
+"Is this the right way to do it?": [
+"做完后请别人确认做法对不对。",
+"“Is this the right way to do it, or should I start again?”",
+"“这样做对吗，还是要重来？”",
+"Am I doing this right?：我做得对吗\nDoes this look OK?：这样行吗\nCan you check this?：能帮我检查吗"
+],
+"I'll get it done by Friday.": [
+"答应在某个期限前完成。",
+"“When can you finish the report?” “I'll get it done by Friday.”",
+"“报告什么时候能完成？”“周五前做完。”",
+"It'll be ready by…：……前会好\nI'll have it finished…：……前完成\nNo later than Friday.：最迟周五"
+],
+"Can I give you a hand?": [
+"主动提出帮同事或别人。",
+"“Can I give you a hand with those boxes?”",
+"“要我帮你搬箱子吗？”",
+"Need a hand?：要帮忙吗\nWant some help?：要帮忙吗\nLet me help.：我来帮忙"
+],
+"I'm snowed under.": [
+"说手头工作多得做不完。",
+"“Can you help with this?” “Sorry, I'm snowed under today.”",
+"“能帮一下这个吗？”“抱歉，我今天活堆成山了。”",
+"I'm flat out.：我忙死了（澳洲）\nI've got a lot on.：我事很多\nI'm swamped.：我忙不过来"
+],
+"Let's catch up after lunch.": [
+"约同事午饭后碰一下、聊工作。",
+"“I've got some questions about the project.” “Let's catch up after lunch.”",
+"“我对项目有些问题。”“午饭后碰一下吧。”",
+"Let's have a chat.：聊一下\nCan we meet at two?：两点碰一下\nLet's touch base.：碰个头"
+],
+"Do you have a minute?": [
+"找人说事前礼貌地问对方有没有空。",
+"“Do you have a minute? I need to ask you something.”",
+"“你有空吗？我想问你点事。”",
+"Got a sec?：有空吗（随意）\nIs now a good time?：现在方便吗\nCan I borrow you for a minute?：能占用你一分钟吗"
+],
+"Can we talk about this later?": [
+"现在不方便谈，约以后再说。",
+"“Can we talk about this later? I'm about to go into a meeting.”",
+"“这个晚点再谈好吗？我马上要开会。”",
+"Let's discuss it later.：晚点再说\nNow's not a good time.：现在不方便\nCan it wait?：能等一下吗"
+],
+"I'll look into it.": [
+"答应去调查、了解一下问题。",
+"“My payment hasn't come through.” “I'll look into it.”",
+"“我的款还没到。”“我去查一下。”",
+"I'll check.：我查一下\nI'll find out.：我去了解\nLet me investigate.：我调查一下（正式）"
+],
+"Leave it with me.": [
+"让对方把事交给你处理。",
+"“The printer's jammed again.” “Leave it with me.”",
+"“打印机又卡纸了。”“交给我吧。”",
+"I'll handle it.：我来处理\nI'll sort it out.：我搞定\nConsider it done.：就当办好了"
+],
+"Good work today.": [
+"下班时表扬同事或员工今天干得好。",
+"“Good work today, everyone. See you tomorrow.”",
+"“今天大家干得好，明天见。”",
+"Well done today.：今天辛苦了\nGreat effort.：干得好\nThanks for all your hard work.：谢谢大家的努力"
+],
+"When is payday?": [
+"问什么时候发工资。澳洲很多公司两周发一次。",
+"“When is payday?” “Every second Thursday.”",
+"“哪天发工资？”“每隔一周的周四。”",
+"When do we get paid?：什么时候发工资\nAre we paid weekly or fortnightly?：每周还是两周发\npay cycle：发薪周期"
+],
+"I didn't get my payslip.": [
+"告诉人事或老板你没收到工资单。",
+"“I didn't get my payslip this fortnight.”",
+"“我这两周没收到工资单。”",
+"My pay hasn't come through.：工资还没到\nThere's a mistake in my pay.：工资算错了\nCan you resend it?：能重发吗"
+],
+"How much annual leave do I have?": [
+"问自己还剩多少天年假。",
+"“How much annual leave do I have left?” “About eight days.”",
+"“我还有多少年假？”“大概八天。”",
+"leave balance：假期余额\nsick leave：病假\nlong service leave：长期服务假（澳洲）"
+],
+"I'm taking a few days off.": [
+"告诉别人你要休几天假。",
+"“I'm taking a few days off next week to visit my sister.”",
+"“我下周休几天假去看我妹妹。”",
+"I'm on leave.：我在休假\nI'll be away.：我不在\nI'm having a break.：我休息一下"
+],
+"Who's in charge here?": [
+"在店里、工地、活动上找负责人。",
+"“Who's in charge here? I'd like to make a complaint.”",
+"“这里谁负责？我要投诉。”",
+"Who's the manager?：经理是谁\nWho do I speak to about…?：……找谁\nWho's running this?：谁负责这个"
+],
+"Sorry, that's not my area.": [
+"别人问的事不归你管，礼貌地说明。",
+"“Can you help with my refund?” “Sorry, that's not my area. Let me find someone.”",
+"“能帮我退款吗？”“抱歉，这不归我管，我帮你找人。”",
+"That's not my department.：不是我部门的事\nI'm not the right person.：我不是负责人\nLet me transfer you.：我给您转过去"
+],
+"Let me double-check.": [
+"不太确定，再核对一下。",
+"“Is the meeting at two?” “Let me double-check… yes, two o'clock.”",
+"“会是两点吗？”“我再核对一下……是的，两点。”",
+"Let me make sure.：我确认一下\nI'll check again.：我再查\nJust to be sure.：保险起见"
 ]
 });
 })(window);
