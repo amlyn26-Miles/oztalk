@@ -36,8 +36,8 @@ const P66 = fs.readFileSync('/home/user/core/p66.txt', 'utf8').trim().split('\n'
   const r2 = await page.evaluate(() => { const w = Items.all().filter(x => x.kind === 'word'); const noMem = w.filter(x => !(x.mem && x.mem.length >= 2)).map(x => x.en);
     const m = []; LIB.must.forEach(g => g.items.forEach(x => m.push(x))); const first = m.filter(x => !x.scene || !x.alt || !x.ex).map(x => x.en);
     return { noMem: noMem.slice(0, 5), nNoMem: noMem.length, first }; });
-  const r3 = await page.evaluate(() => Items.all().filter(x => /^(d|y|f|k):/.test(x.id) && x.kind !== 'word' && /^[A-Z].* .*[.!?…]$/.test(x.en) && !(x.scene && x.alt)).map(x => x.id + ' ' + x.en));
-  ok('plain, patterns, cards, TAFE sentences have scene + alternatives ' + tag, !r3.length, r3.length + ' ' + r3.join(' / '));
+  const r3 = await page.evaluate(() => Items.all().filter(x => x.kind !== 'word' && /^[A-Z].* .*[.!?…]$/.test(x.en) && !(x.scene && x.alt)).map(x => x.id + ' ' + x.en));
+  ok('every full sentence in the app has scene + alternatives ' + tag, !r3.length, r3.length + ' ' + r3.join(' / '));
   ok('every word has 2+ memory methods ' + tag, !r2.nNoMem, r2.nNoMem + ' ' + r2.noMem.join(','));
   ok('first 300 must sentences have scene/example/alternatives ' + tag, !r2.first.length, r2.first.slice(0, 5).join(' / '));
   const noIpa = await page.evaluate(() => Items.all().filter(x => x.kind === 'word' && !x.ipa && !/[A-Z]{2}|\//.test(x.en)).map(x => x.en));

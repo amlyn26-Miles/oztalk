@@ -1,5 +1,1043 @@
 /* OzTalk 其他模块句子详解（原创）：什么时候说、小对话、同类说法。格式同 rich.js。 */
 (function (G) { G.LIB.rich = Object.assign(G.LIB.rich || {}, {
+"How are you going?": [
+"澳洲最常用的问候，相当于 How are you?，熟人、店员都会说。回答 Good, thanks 就行。",
+"“Morning! How are you going?” “Good, thanks. How are you?”",
+"“早上好！最近怎么样？”“挺好，谢谢，你呢？”",
+"How are you?：你好吗（通用）\nHow's it going?：怎么样（随意）\nG'day!：你好（澳洲）"
+],
+"Good, thanks. How are you?": [
+"回答别人的问候，并礼貌地反问。",
+"“How are you going?” “Good, thanks. How are you?”",
+"“最近怎么样？”“挺好，谢谢，你呢？”",
+"Not bad, thanks.：还不错\nPretty good.：挺好\nAnd you?：你呢"
+],
+"I'm from China.": [
+"自我介绍时说自己来自哪里。",
+"“Where are you from?” “I'm from China. And you?”",
+"“你是哪里人？”“我来自中国，你呢？”",
+"I come from…：我来自……\nI was born in…：我出生在……\nI'm originally from…：我老家是……"
+],
+"I just moved here.": [
+"跟新邻居、同事说你刚搬来。",
+"“I haven't seen you before.” “I just moved here last week.”",
+"“以前没见过你。”“我上周刚搬来。”",
+"I'm new here.：我是新来的\nWe've just moved in.：我们刚搬进来\nI'm still settling in.：我还在适应"
+],
+"Excuse me, where can I find the rice?": [
+"在超市找不到东西时问店员。",
+"“Excuse me, where can I find the rice?” “Aisle 5, with the pasta.”",
+"“打扰一下，米在哪？”“5 号通道，和意面一起。”",
+"Which aisle is…in?：……在哪个通道\nDo you sell…?：你们卖……吗\nI'm looking for…：我在找……"
+],
+"How much are the avocados?": [
+"在超市、市场问价格。",
+"“How much are the avocados?” “Two for five dollars.”",
+"“牛油果多少钱？”“两个五块。”",
+"How much is this?：这个多少钱\nWhat's the price?：价格是\nAre they per kilo?：是按公斤算吗"
+],
+"It's on special.": [
+"店员告诉你某样东西在打折，黄色价签就是 special。",
+"“Why is it cheaper?” “It's on special this week.”",
+"“怎么便宜了？”“这周打特价。”",
+"It's on sale.：在打折\nhalf price：半价\nbuy one get one free：买一送一"
+],
+"No, I'm right, thanks.": [
+"澳洲口语，店员问要不要帮忙、要不要袋子时婉拒。",
+"“Do you need a hand?” “No, I'm right, thanks.”",
+"“要帮忙吗？”“不用了，谢谢。”",
+"I'm good, thanks.：不用了\nNo thanks.：不用\nI'm fine.：我没事"
+],
+"What can I get for you?": [
+"咖啡馆店员招呼你点单。",
+"“Hi! What can I get for you?” “A flat white, please.”",
+"“你好！要点什么？”“一杯澳白。”",
+"What would you like?：您要什么\nWhat'll it be?：要什么\nReady to order?：可以点了吗"
+],
+"Can I get a large flat white, please?": [
+"在咖啡馆点咖啡。",
+"“Can I get a large flat white, please?” “Sure. Name?”",
+"“我要一杯大杯澳白。”“好的，名字？”",
+"I'll have…：我要……\nCould I have…?：能给我……吗\nA … please.：一杯……"
+],
+"Could I have it with oat milk?": [
+"点咖啡时要换成燕麦奶、豆奶等。",
+"“Could I have it with oat milk?” “Sure, that's 80 cents extra.”",
+"“能换燕麦奶吗？”“可以，加 8 毛。”",
+"soy / almond / lactose-free：豆奶／杏仁奶／无乳糖\nextra shot：加一份浓缩\ndecaf：低咖啡因"
+],
+"Having it here or takeaway?": [
+"店员问你在店里喝还是带走。",
+"“Having it here or takeaway?” “Takeaway, thanks.”",
+"“堂食还是带走？”“带走，谢谢。”",
+"Dine in or take away?：堂食还是外带\nFor here or to go?：这里吃还是带走（美式）\nEat in?：在这吃吗"
+],
+"That's thirteen fifty.": [
+"收银员告诉你总价。澳洲说价钱常省掉 dollars。",
+"“That's thirteen fifty.” “Can I tap?” “Sure.”",
+"“一共 13 块 5。”“能拍卡吗？”“可以。”",
+"That'll be…：一共……\nYour total is…：总共……\nCard or cash?：刷卡还是现金"
+],
+"Are you a new patient?": [
+"诊所前台问你是不是第一次来。",
+"“Are you a new patient?” “Yes, I'd like to register.”",
+"“您是新病人吗？”“是，我想登记。”",
+"Have you been here before?：来过吗\nPlease fill in this form.：请填表\nMedicare card, please.：请出示医保卡"
+],
+"Do you bulk bill?": [
+"问诊所是否全额用 Medicare 支付，不用自己掏钱。",
+"“Do you bulk bill?” “Only for children and pensioners.”",
+"“你们直接医保结算吗？”“只对儿童和领养老金的。”",
+"Is there a gap fee?：有差额费吗\nHow much is a consultation?：看诊多少钱\nIs it free with Medicare?：有医保免费吗"
+],
+"What seems to be the problem?": [
+"医生问你哪里不舒服。",
+"“What seems to be the problem?” “I've got a bad cough.”",
+"“哪里不舒服？”“我咳得厉害。”",
+"What brings you in today?：今天来看什么\nHow can I help?：有什么能帮你\nWhat's wrong?：怎么了"
+],
+"I've had a sore throat for three days.": [
+"告诉医生症状和持续时间。have had … for 表示持续到现在。",
+"“I've had a sore throat for three days and now I've got a fever.”",
+"“我嗓子疼三天了，现在还发烧。”",
+"since Monday：从周一开始\nIt started…：从……开始\non and off：断断续续"
+],
+"I'll write you a script.": [
+"医生说给你开处方。script 是 prescription 的澳洲口语。",
+"“I'll write you a script for antibiotics. Take them all.”",
+"“我给你开抗生素处方，要全部吃完。”",
+"e-script：电子处方\nprescription：处方\nTake it to the chemist.：拿去药房"
+],
+"This is Lei Wang.": [
+"打电话时自报姓名。",
+"“Hello, this is Lei Wang. I have an appointment tomorrow.”",
+"“你好，我是王磊，我明天有预约。”",
+"It's Lei speaking.：我是王磊\nMy name is…：我叫……\nHi, it's Lei.：你好，我是磊（熟人）"
+],
+"Could you spell that for me?": [
+"对方说名字、地址、邮箱时请他拼出来。",
+"“My email is at Bigpond.” “Could you spell that for me?”",
+"“我的邮箱是 Bigpond 的。”“能拼一下吗？”",
+"How do you spell that?：怎么拼\nIs that with a C or a K?：是 C 还是 K\nLetter by letter, please.：请一个字母一个字母说"
+],
+"Could you say that a bit more slowly?": [
+"对方说太快，请他慢一点。",
+"“Could you say that a bit more slowly? I'm writing it down.”",
+"“能说慢一点吗？我在记。”",
+"Slow down, please.：请慢点\nOne more time?：再一遍\nCould you repeat the number?：能再说一遍号码吗"
+],
+"Can I leave a message?": [
+"找的人不在，想留言。",
+"“She's in a meeting.” “Can I leave a message?”",
+"“她在开会。”“我能留个言吗？”",
+"Could you pass on a message?：能转达吗\nPlease tell her I called.：请告诉她我打过电话\nCould she call me back?：能让她回电吗"
+],
+"Can you call me back?": [
+"请对方稍后回电。",
+"“I'm on the bus. Can you call me back in ten minutes?”",
+"“我在公交上，你十分钟后回电行吗？”",
+"Call me back.：回电给我\nRing me later.：晚点打给我\nI'll call you back.：我回电给你（反过来）"
+],
+"How's Mia going in class?": [
+"家长问老师孩子在班上的表现。How's … going 是澳洲常用问法。",
+"“How's Mia going in class?” “She's doing really well in maths.”",
+"“Mia 在班上表现怎样？”“她数学很好。”",
+"How's she doing?：她怎么样\nIs she keeping up?：她跟得上吗\nAny concerns?：有什么问题吗"
+],
+"She's doing really well.": [
+"老师告诉家长孩子表现很好。",
+"“She's doing really well. She's very helpful in class.”",
+"“她表现很好，在班上很乐于助人。”",
+"She's making good progress.：进步很大\nShe's a pleasure to teach.：教她很愉快\nShe's struggling a bit.：她有点吃力（反义）"
+],
+"Can I ask something?": [
+"想问问题前先礼貌问一下。",
+"“Can I ask something? When is the next excursion?”",
+"“我能问个事吗？下次出去参观是什么时候？”",
+"Can I ask you a question?：能问个问题吗\nQuick question…：问个小问题\nI was wondering…：我想问……"
+],
+"Can she leave early on Friday?": [
+"家长问学校孩子能不能早退。",
+"“Can she leave early on Friday? She has a dentist appointment.”",
+"“她周五能早走吗？她约了牙医。”",
+"early pick-up：提早接\nWill she miss anything?：会错过什么吗\nDo I need a note?：需要写条子吗"
+],
+"Just let the front office know.": [
+"学校告诉家长有事去前台办公室登记。",
+"“Can I pick him up early?” “Sure. Just let the front office know.”",
+"“我能早点接他吗？”“可以，跟前台说一声就行。”",
+"Sign him out at the office.：在办公室签字接走\nCall the school.：打电话给学校\nSend a note.：写个条子"
+],
+"What does she need for the excursion?": [
+"问孩子出去参观要准备什么。",
+"“What does she need for the excursion?” “A hat, lunch and a water bottle.”",
+"“出去参观要带什么？”“帽子、午饭和水瓶。”",
+"What should she bring?：要带什么\nIs there a cost?：要交钱吗\npermission form：同意书"
+],
+"How do I get to Central Station?": [
+"问去火车站的路。",
+"“How do I get to Central Station?” “Walk two blocks and turn left.”",
+"“去中央站怎么走？”“走两个街区然后左转。”",
+"Which way to…?：……往哪走\nIs it far?：远吗\nCan I walk there?：能走过去吗"
+],
+"It's just over the road.": [
+"说目的地就在马路对面，很近。",
+"“Where's the bus stop?” “It's just over the road.”",
+"“公交站在哪？”“就在马路对面。”",
+"across the road：马路对面\nopposite：对面\naround the corner：拐角处"
+],
+"Don't forget to tap on.": [
+"上公交、火车前提醒别人刷卡。",
+"“Don't forget to tap on. The reader's by the door.”",
+"“别忘了上车拍卡，读卡器在门边。”",
+"tap off：下车刷卡\ngo card：交通卡\nOpal card：悉尼交通卡"
+],
+"Which platform does it leave from?": [
+"问火车从哪个站台发车。",
+"“Which platform does it leave from?” “Platform 3.”",
+"“从哪个站台发车？”“3 号站台。”",
+"What platform?：几号站台\nIs it this platform?：是这个站台吗\nCheck the screen.：看屏幕"
+],
+"I'm calling about a problem in the unit.": [
+"租房遇到问题，打电话给中介或房东。unit 是澳洲对公寓的叫法。",
+"“Hi, I'm calling about a problem in the unit. The toilet's leaking.”",
+"“你好，我打电话说一下屋里的问题，马桶漏水。”",
+"I need to report a repair.：我要报修\nThere's an issue with…：……有问题\nSomething's broken.：东西坏了"
+],
+"The hot water isn't working.": [
+"报修热水器坏了。",
+"“The hot water isn't working. We've had cold showers all week.”",
+"“热水坏了，我们洗了一周冷水澡。”",
+"There's no hot water.：没热水\nThe hot water system's broken.：热水器坏了\nIt's only lukewarm.：只有温水"
+],
+"It's been cold since Sunday.": [
+"说问题从什么时候开始的。have been + since 表示从过去到现在。",
+"“When did it stop working?” “It's been cold since Sunday.”",
+"“什么时候坏的？”“从周日起一直是冷的。”",
+"It stopped on Sunday.：周日坏的\nfor three days：三天了\nIt's been like this since…：从……起一直这样"
+],
+"Would tomorrow work for you?": [
+"约维修、见面时间时问对方方便吗。",
+"“The plumber can come. Would tomorrow work for you?”",
+"“水管工能来，明天你方便吗？”",
+"Does tomorrow suit you?：明天方便吗\nAre you free tomorrow?：明天有空吗\nHow's tomorrow?：明天怎么样"
+],
+"That works.": [
+"同意对方提出的时间或安排。",
+"“How about 10 am?” “That works.”",
+"“上午十点怎么样？”“可以。”",
+"That suits me.：我方便\nPerfect.：太好了\nSounds good.：好的"
+],
+"Could they have a look at the tap?": [
+"维修工来的时候顺便请他看另一个问题。",
+"“While the plumber's here, could they have a look at the tap?”",
+"“水管工来的时候，能顺便看看水龙头吗？”",
+"While they're here…：他们来的时候……\nCould you check…?：能检查一下……吗\nIt's dripping too.：它也在滴水"
+],
+"Could I ask you a favour?": [
+"请同事、朋友帮忙前先问。",
+"“Could I ask you a favour? Could you cover my shift?”",
+"“能请你帮个忙吗？能替我上个班吗？”",
+"Can I ask a favour?：能帮个忙吗\nWould you mind…?：你介意……吗\nI need a hand.：我需要帮忙"
+],
+"Could I swap my shift on Friday?": [
+"向经理或同事请求换班。",
+"“Could I swap my shift on Friday? I have a family event.”",
+"“我周五能换班吗？我有家庭活动。”",
+"Could someone cover…?：有人能替……吗\nI'll take your Monday.：我替你周一\nIs that OK with the roster?：排班可以吗"
+],
+"I might be ten minutes late.": [
+"提前告诉别人你可能晚到。",
+"“The train's delayed. I might be ten minutes late.”",
+"“火车延误了，我可能晚到十分钟。”",
+"I'm running late.：我要迟到了\nI'll be there by…：我……前到\nSorry for the delay.：抱歉耽误了"
+],
+"Thanks for letting me know.": [
+"别人提前通知你某事时感谢他。",
+"“I'll be late tomorrow.” “Thanks for letting me know.”",
+"“我明天会晚到。”“谢谢你告诉我。”",
+"Thanks for the heads-up.：谢谢提醒\nGood to know.：知道了\nAppreciate it.：感谢"
+],
+"Lovely day, isn't it?": [
+"和陌生人、邻居闲聊的开场白，聊天气最安全。",
+"“Lovely day, isn't it?” “Beautiful! Perfect for a walk.”",
+"“天气真好，是吧？”“很好！正适合散步。”",
+"Nice weather today.：今天天气不错\nHot enough for you?：够热了吧（开玩笑）\nBeautiful morning!：好美的早晨"
+],
+"Would you like to come?": [
+"邀请别人参加你们的活动。",
+"“We're having a barbie on Saturday. Would you like to come?”",
+"“我们周六烧烤，你想来吗？”",
+"Do you want to come?：想来吗（随意）\nCome along!：一起来\nYou're welcome to join.：欢迎加入"
+],
+"I'd love to, thanks!": [
+"热情地接受邀请。",
+"“Would you like to come?” “I'd love to, thanks!”",
+"“你想来吗？”“很乐意，谢谢！”",
+"Sounds great!：太好了\nCount me in!：算我一个\nI'll be there.：我会去"
+],
+"What should I bring?": [
+"接受邀请后问要带什么。澳洲聚会常带一道菜或饮料。",
+"“What should I bring?” “Just a salad or some drinks.”",
+"“我该带什么？”“带个沙拉或饮料就行。”",
+"Can I bring anything?：要带什么吗\nIs it BYO?：自带酒水吗\nShall I bring dessert?：我带甜点好吗"
+],
+"Just bring a plate.": [
+"澳洲聚会说法，意思是带一道菜来分享，不是空盘子。",
+"“What should I bring?” “Just bring a plate.”",
+"“我该带什么？”“带一道菜就行。”",
+"Bring something to share.：带点分享的\npotluck：百家宴\nJust bring yourself.：人来就行"
+],
+"Sounds great.": [
+"对提议表示赞同。",
+"“Let's meet at the park at noon.” “Sounds great.”",
+"“中午在公园见。”“听起来不错。”",
+"Sounds good.：好的\nPerfect.：完美\nGreat idea.：好主意"
+],
+"Are there any monthly fees?": [
+"开银行账户、签手机套餐前问月费。",
+"“Are there any monthly fees?” “No, not if you deposit $1,000 a month.”",
+"“有月费吗？”“每月存一千就没有。”",
+"Is there an account fee?：有账户费吗\nAny hidden costs?：有隐藏费用吗\nIs it free?：免费吗"
+],
+"My pay goes in every fortnight.": [
+"说工资两周发一次，银行或 Centrelink 常问。",
+"“How often do you get paid?” “My pay goes in every fortnight.”",
+"“你多久发一次工资？”“每两周到账。”",
+"I get paid weekly.：我每周发薪\nfortnightly：每两周\nmonthly：每月"
+],
+"Can I set up PayID?": [
+"问银行能不能设置 PayID，用手机号或邮箱收转账。",
+"“Can I set up PayID?” “Yes, in the app under Settings.”",
+"“我能设置 PayID 吗？”“能，在 App 设置里。”",
+"Osko：即时转账\nBSB and account number：银行代码和账号\ntransfer money：转账"
+],
+"I think my card's been stolen.": [
+"卡被偷了，马上告诉银行冻结。",
+"“I think my card's been stolen. Can you block it?”",
+"“我的卡好像被偷了，能冻结吗？”",
+"I've lost my card.：我卡丢了\nPlease cancel my card.：请注销\nlock my card：锁卡"
+],
+"There's a transaction I don't recognise.": [
+"发现不认识的扣款，向银行提出。",
+"“There's a transaction I don't recognise, $89 at a shop in Perth.”",
+"“有一笔我不认识的交易，珀斯一家店 89 块。”",
+"I didn't make this payment.：这不是我付的\nunauthorised：未授权\ndispute：申诉"
+],
+"What would you recommend?": [
+"在药房、餐厅请对方推荐。",
+"“I've got a cold. What would you recommend?”",
+"“我感冒了，你推荐什么药？”",
+"What's good for…?：什么对……好\nAny suggestions?：有建议吗\nWhat do most people get?：大多数人买什么"
+],
+"I've got a blocked nose.": [
+"告诉药剂师或医生鼻塞。",
+"“I've got a blocked nose and I can't sleep.”",
+"“我鼻塞，睡不着。”",
+"runny nose：流鼻涕\nstuffy nose：鼻塞\nsneezing：打喷嚏"
+],
+"Are you taking any other medication?": [
+"药剂师或医生确认你是否在吃别的药，避免冲突。",
+"“Are you taking any other medication?” “Just blood pressure tablets.”",
+"“你在吃别的药吗？”“只有降压药。”",
+"Any other medicines?：还有别的药吗\nWhat else are you on?：你还在吃什么\nAny vitamins?：吃维生素吗"
+],
+"Will this make me drowsy?": [
+"问药会不会让人犯困，尤其要开车时。",
+"“Will this make me drowsy? I have to drive to work.”",
+"“这药会让我犯困吗？我要开车上班。”",
+"Is it non-drowsy?：是不犯困的吗\nAny side effects?：有副作用吗\nCan I drink alcohol with it?：能喝酒吗"
+],
+"How many should I take?": [
+"问药的用量。",
+"“How many should I take?” “Two tablets every six hours.”",
+"“我该吃几片？”“每六小时两片。”",
+"How often?：多久一次\nWhat's the dose?：剂量多少\nWith food?：随餐吗"
+],
+"I'm here to pick up a prescription.": [
+"去药房取药时对药剂师说。",
+"“I'm here to pick up a prescription. The name is Chen.”",
+"“我来取处方药，名字是陈。”",
+"I've got an e-script.：我有电子处方\ncollect my medication：取药\nIs it ready?：准备好了吗"
+],
+"We've got a booking for four.": [
+"到餐厅告诉服务员你们订了几人位。",
+"“Hi, we've got a booking for four under Li.”",
+"“你好，我们订了四人位，姓李。”",
+"We have a reservation.：我们有预订\nTable for four.：四位\nUnder the name…：以……的名字"
+],
+"Tap water's fine, thanks.": [
+"服务员问要什么水时，说自来水就行（澳洲餐厅免费）。",
+"“Still or sparkling?” “Tap water's fine, thanks.”",
+"“普通水还是气泡水？”“自来水就行，谢谢。”",
+"Just tap, please.：自来水就好\nA jug of water.：一壶水\nNo ice, thanks.：不要冰"
+],
+"Are you ready to order?": [
+"服务员问能不能点菜了。",
+"“Are you ready to order?” “Could we have a few more minutes?”",
+"“可以点菜了吗？”“能再等几分钟吗？”",
+"What can I get you?：要点什么\nHave you decided?：决定了吗\nStill looking?：还在看吗"
+],
+"I'm allergic to peanuts.": [
+"点菜时告诉服务员你的过敏，非常重要。",
+"“I'm allergic to peanuts. Is this dish safe?”",
+"“我对花生过敏，这道菜可以吗？”",
+"nut allergy：坚果过敏\nDoes this contain…?：有……吗\nCan you check with the chef?：能问下厨师吗"
+],
+"Could we split the bill?": [
+"朋友聚餐问能不能分开付。",
+"“Could we split the bill? Two ways, please.”",
+"“能分开付吗？分两份。”",
+"Separate bills, please.：分开结\nWe'll pay separately.：我们分开付\nLet's go halves.：一人一半"
+],
+"Could I get this to take home?": [
+"吃不完想打包。",
+"“Could I get this to take home? It's too good to waste.”",
+"“这个能打包吗？太好吃了不想浪费。”",
+"Can I get a box?：能给个盒子吗\nDoggy bag, please.：打包\nCould you wrap it up?：能包起来吗"
+],
+"It's stopped working.": [
+"去店里说买的东西坏了。",
+"“I bought this kettle last week and it's stopped working.”",
+"“我上周买的水壶坏了。”",
+"It's broken.：坏了\nIt doesn't turn on.：开不了\nIt's faulty.：有质量问题"
+],
+"I'd like a refund, please.": [
+"要求退款。澳洲消费者法保障有问题的商品可退。",
+"“It's faulty. I'd like a refund, please.”",
+"“有质量问题，我想退款。”",
+"Can I get my money back?：能退钱吗\nCan I exchange it?：能换吗\nHere's the receipt.：这是收据"
+],
+"I'd prefer a refund.": [
+"店家提出换货或店内额度，你坚持要退款。",
+"“We can give you store credit.” “I'd prefer a refund.”",
+"“我们可以给你店内额度。”“我更想要退款。”",
+"I'd rather have my money back.：我宁愿退钱\nNot store credit, thanks.：不要店内额度\nUnder consumer law…：根据消费者法……"
+],
+"Could I speak to the manager?": [
+"店员解决不了问题，要求找经理。",
+"“Could I speak to the manager, please?”",
+"“我能和经理谈谈吗？”",
+"Is there a supervisor?：有主管吗\nWho's in charge?：谁负责\nI'd like to escalate this.：我想升级处理"
+],
+"Thanks for sorting that out.": [
+"问题解决后感谢对方。sort out 是澳洲常用的“处理好”。",
+"“Your refund's done.” “Thanks for sorting that out.”",
+"“退款办好了。”“谢谢你帮忙处理。”",
+"Thanks for your help.：谢谢帮忙\nI appreciate it.：感谢\nThat's great, thanks.：太好了，谢谢"
+],
+"I don't want a contract.": [
+"办手机套餐时说不想签长期合约。",
+"“I don't want a contract. Do you have month-to-month plans?”",
+"“我不想签合约，有按月的套餐吗？”",
+"prepaid：预付费\nno lock-in：不绑定\nmonth-to-month：按月"
+],
+"Does that include international calls?": [
+"问套餐包不包括国际电话。",
+"“Does that include international calls to China?”",
+"“包括打中国的国际电话吗？”",
+"Is … included?：包括……吗\nHow much extra?：额外多少\ninternational add-on：国际附加包"
+],
+"Can I keep my current number?": [
+"换运营商时问能不能保留号码。",
+"“Can I keep my current number?” “Yes, we can port it over.”",
+"“我能保留现在的号码吗？”“能，可以转网。”",
+"port my number：转号\ntransfer my number：转移号码\nWill I lose service?：会断网吗"
+],
+"I'll go with that one.": [
+"比较后决定选某个。",
+"“The $35 plan has 40 GB.” “I'll go with that one.”",
+"“35 块的套餐有 40G。”“我就选这个。”",
+"I'll take that.：我要这个\nThat one, please.：就这个\nLet's do that.：就这么办"
+],
+"My internet keeps dropping out.": [
+"打电话给网络公司说网络老掉线。",
+"“My internet keeps dropping out, especially at night.”",
+"“我的网一直掉线，尤其晚上。”",
+"It keeps disconnecting.：一直断开\nThe connection's slow.：网速慢\nIt's down.：断网了"
+],
+"Have you tried restarting the modem?": [
+"技术支持常问的第一个问题。",
+"“Have you tried restarting the modem?” “Yes, twice.”",
+"“你试过重启路由器吗？”“试了两次。”",
+"Turn it off and on again.：关了再开\nCheck the cables.：检查线\nReset it.：重置"
+],
+"A bit shorter on the sides.": [
+"告诉理发师两边剪短一点。",
+"“How would you like it?” “A bit shorter on the sides, please.”",
+"“想怎么剪？”“两边短一点。”",
+"Short back and sides.：后面和两边剪短\nNumber 2 on the sides.：两边推 2 号\nJust a trim.：修一下"
+],
+"Keep the length on top.": [
+"告诉理发师头顶别剪短。",
+"“Keep the length on top, just tidy it up.”",
+"“上面保留长度，修整一下就行。”",
+"Not too short on top.：上面别太短\nLeave the top.：上面别动\nTake a little off the top.：上面剪一点"
+],
+"How much do I owe you?": [
+"理发、修理、请人帮忙买东西后问要付多少。",
+"“How much do I owe you?” “Thirty-five, thanks.”",
+"“我该付多少？”“35，谢谢。”",
+"What do I owe you?：我欠你多少\nHow much is that?：多少钱\nWhat's the damage?：多少钱（开玩笑）"
+],
+"Can I book in for next month?": [
+"预约下次理发、看病等。book in 是澳洲常用说法。",
+"“Can I book in for next month? Same time?”",
+"“能约下个月吗？同一时间？”",
+"Can I make a booking?：能预约吗\nSame time next month?：下个月同一时间\nDo you have anything on the 5th?：5 号有空吗"
+],
+"Do you have anything available this week?": [
+"问这周有没有空的预约时间。",
+"“Do you have anything available this week?” “Thursday at 3.”",
+"“这周有空位吗？”“周四三点。”",
+"Any openings this week?：这周有空档吗\nWhat's your next available?：最近的空位是\nAny cancellations?：有人取消吗"
+],
+"Ambulance, please.": [
+"拨打 000 后接线员问要哪项服务，马上说。",
+"“Triple zero, police, fire or ambulance?” “Ambulance, please.”",
+"“000，警察、消防还是救护车？”“救护车。”",
+"Police, please.：警察\nFire, please.：消防\nIt's an emergency.：紧急情况"
+],
+"The nearest cross street is Main Road.": [
+"告诉 000 你的位置时说最近的交叉路，帮助救护车找到你。",
+"“What's the nearest cross street?” “The nearest cross street is Main Road.”",
+"“最近的交叉路是哪条？”“Main 路。”",
+"I'm outside number…：我在……号外面\nnear the park：在公园附近\nEmergency+ app：显示定位的 App"
+],
+"She's breathing, but she's not responding.": [
+"告诉接线员病人的状况。",
+"“She's breathing, but she's not responding to me.”",
+"“她有呼吸，但对我没反应。”",
+"She's unconscious.：她失去意识\nShe's not breathing.：她没呼吸\nShe's awake.：她醒着"
+],
+"Please hurry!": [
+"紧急情况下请求快点。",
+"“He's bleeding a lot. Please hurry!”",
+"“他流了很多血，请快点！”",
+"Come quickly!：快来\nIt's urgent!：很急\nAs fast as you can!：越快越好"
+],
+"I need an interpreter.": [
+"在医院、警察局、政府部门需要翻译时说。",
+"“I need an interpreter. Mandarin, please.”",
+"“我需要翻译，普通话。”",
+"Can you get an interpreter?：能找翻译吗\nTIS National 131 450：免费口译\nI don't understand.：我听不懂"
+],
+"I'd like to report a theft.": [
+"报案东西被偷。非紧急打 Policelink 131 444。",
+"“I'd like to report a theft. My bike was taken from the station.”",
+"“我要报失窃，我的自行车在车站被偷了。”",
+"Someone stole my…：有人偷了我的……\nI've been robbed.：我被抢了\npolice report number：报案编号"
+],
+"Can you tell me a bit about yourself?": [
+"面试开场问题。",
+"“Can you tell me a bit about yourself?” “Sure. I've worked in aged care for five years.”",
+"“介绍一下你自己。”“好的，我在养老护理行业工作五年了。”",
+"Tell me about yourself.：介绍一下自己\nWhat's your background?：你的背景\nWalk me through your resume.：讲讲你的简历"
+],
+"I've got three years' experience in...": [
+"面试时说自己在某领域的工作经验。",
+"“I've got three years' experience in hospitality.”",
+"“我有三年餐饮服务经验。”",
+"I've worked in … for…：我在……做了……\nI have a background in…：我有……背景\nI'm experienced in…：我有……经验"
+],
+"I'm a quick learner.": [
+"面试时说自己学东西快，没经验时特别有用。",
+"“I haven't used this system, but I'm a quick learner.”",
+"“我没用过这个系统，但我学得很快。”",
+"I pick things up fast.：我上手快\nI'm keen to learn.：我很乐意学\nI adapt quickly.：我适应快"
+],
+"I'm happy to work weekends.": [
+"面试时表示工作时间灵活。",
+"“What hours can you do?” “I'm happy to work weekends.”",
+"“你能做什么时间？”“我愿意周末上班。”",
+"I'm flexible.：我时间灵活\nI'm available…：我……有空\nI can do nights.：我能上夜班"
+],
+"Do you have any questions for us?": [
+"面试结束时面试官问你有没有问题，最好准备一两个。",
+"“Do you have any questions for us?” “Yes, what does training look like?”",
+"“你有问题要问我们吗？”“有，培训是怎样的？”",
+"Anything you'd like to ask?：有什么想问的\nWhat's the team like?：团队怎么样（你问）\nWhat are the next steps?：下一步是（你问）"
+],
+"When would the role start?": [
+"面试时问工作什么时候开始。",
+"“When would the role start?” “Ideally in two weeks.”",
+"“什么时候开始上班？”“最好两周后。”",
+"What's the start date?：开始日期是\nWhen can I start?：我什么时候能开始\nWhat are the hours?：工作时间是"
+],
+"I got a letter about my payment.": [
+"打电话给 Centrelink 说收到了关于补助的信。",
+"“Hi, I got a letter about my payment. It says it's been reduced.”",
+"“你好，我收到一封关于补助的信，说减少了。”",
+"I received a letter.：我收到一封信\nIt's about my…：是关于我的……\nreference number：参考编号"
+],
+"I'm not sure what that means.": [
+"看不懂信或听不懂解释时说。",
+"“I'm not sure what that means. Could you explain it simply?”",
+"“我不太明白那是什么意思，能简单解释吗？”",
+"I don't understand.：我不懂\nWhat does that mean for me?：对我意味着什么\nCan you clarify?：能澄清吗"
+],
+"Could you explain that?": [
+"请对方解释。",
+"“You need to report your income. Could you explain that?”",
+"“你需要申报收入。”“能解释一下吗？”",
+"What do you mean?：什么意思\nIn simple terms?：简单说\nCould you give an example?：能举例吗"
+],
+"Can I do that online?": [
+"问能不能在网上办，不用去办公室。",
+"“Can I do that online?” “Yes, through myGov.”",
+"“能在网上办吗？”“能，通过 myGov。”",
+"Is there an app?：有 App 吗\nDo I need to come in?：要过去吗\nCan I do it by phone?：能电话办吗"
+],
+"Could you send me that in writing?": [
+"请对方把重要信息书面发给你。",
+"“Could you send me that in writing? I want to check it with my son.”",
+"“能书面发给我吗？我想跟儿子核对。”",
+"Can you email it?：能发邮件吗\nCan I get a letter?：能给我一封信吗\nPut it in writing.：写成书面"
+],
+"I'd like to update my details.": [
+"搬家、换电话后更新资料。",
+"“I'd like to update my details. I have a new phone number.”",
+"“我想更新信息，我换了新号码。”",
+"change my address：改地址\nupdate my bank details：更新银行信息\nnew contact number：新联系电话"
+],
+"Is everyone okay?": [
+"车祸或意外后先确认大家是否安全。",
+"“Is everyone okay? Anyone hurt?”",
+"“大家都没事吧？有人受伤吗？”",
+"Are you alright?：你还好吗\nIs anyone injured?：有人受伤吗\nStay in the car.：待在车里"
+],
+"Let's swap details.": [
+"小车祸后和对方交换姓名、电话、车牌、保险信息。",
+"“No one's hurt. Let's swap details for insurance.”",
+"“没人受伤，我们交换一下信息办保险。”",
+"exchange details：交换信息\nCan I see your licence?：能看你驾照吗\nWhat's your insurer?：你保险公司是"
+],
+"I'll take a few photos for the claim.": [
+"车祸后拍照，用于保险理赔。",
+"“I'll take a few photos for the claim before we move the cars.”",
+"“挪车前我拍几张照片用于理赔。”",
+"get evidence：留证据\nthe damage：损坏处\nnumber plate：车牌"
+],
+"My car's making a weird noise.": [
+"告诉修车师傅车有怪声。",
+"“My car's making a weird noise when I brake.”",
+"“我的车刹车时有奇怪的声音。”",
+"a squeaking noise：吱吱声\na grinding noise：摩擦声\nIt rattles.：咔咔响"
+],
+"I'd like to book my car in for a service.": [
+"打电话给修车厂预约保养。",
+"“I'd like to book my car in for a service next week.”",
+"“我想预约下周车辆保养。”",
+"logbook service：按手册保养\nHow long will it take?：要多久\nCan I wait?：能等吗"
+],
+"The warning light's come on.": [
+"仪表盘警示灯亮了。",
+"“The warning light's come on. Is it safe to drive?”",
+"“警示灯亮了，还能开吗？”",
+"check engine light：发动机灯\noil light：机油灯\nbattery light：电池灯"
+],
+"Is the rent negotiable?": [
+"问房租能不能谈。",
+"“Is the rent negotiable? I can sign for 12 months.”",
+"“租金能商量吗？我可以签 12 个月。”",
+"Is there any flexibility?：有灵活空间吗\nWould they take less?：能少点吗\nThe price is fixed.：价格固定（回答）"
+],
+"Does it come with a car space?": [
+"问房子带不带车位。",
+"“Does it come with a car space?” “Yes, one undercover.”",
+"“带车位吗？”“带，一个有顶的。”",
+"parking：停车\ngarage：车库\nstreet parking：路边停车"
+],
+"When would it be available?": [
+"问房子什么时候能入住。",
+"“When would it be available?” “From the 1st of next month.”",
+"“什么时候能入住？”“下个月 1 号。”",
+"When can I move in?：什么时候能搬进\nIs it available now?：现在能住吗\nmove-in date：入住日期"
+],
+"I'd like to give notice.": [
+"通知房东或中介你要退租。",
+"“I'd like to give notice. I'll be moving out in four weeks.”",
+"“我想通知退租，四周后搬走。”",
+"notice to leave：退租通知\nend my lease：结束租约\nin writing：书面"
+],
+"Are you checking any bags?": [
+"机场值机时问你要不要托运行李。",
+"“Are you checking any bags?” “Just this one.”",
+"“要托运行李吗？”“就这一个。”",
+"checked luggage：托运行李\ncarry-on only：只带手提\nPut it on the scale.：放秤上"
+],
+"Is it over the limit?": [
+"问行李有没有超重。",
+"“Is it over the limit?” “It's 24 kilos, so just one over.”",
+"“超重了吗？”“24 公斤，超了一公斤。”",
+"overweight：超重\nbaggage allowance：行李额度\nexcess fee：超重费"
+],
+"An aisle seat, please.": [
+"值机时要靠过道的座位。",
+"“Window or aisle?” “An aisle seat, please.”",
+"“靠窗还是过道？”“靠过道。”",
+"window seat：靠窗\nCan we sit together?：能坐一起吗\nextra legroom：腿部空间大的座位"
+],
+"Is the flight on time?": [
+"问航班是否准时。",
+"“Is the flight on time?” “Yes, boarding at 2:40.”",
+"“航班准时吗？”“准时，2 点 40 登机。”",
+"Is it delayed?：延误了吗\nWhat time is boarding?：几点登机\nHas the gate changed?：登机口变了吗"
+],
+"I have some food to declare.": [
+"入境澳洲时向海关申报食物，不申报会被罚款。",
+"“I have some food to declare. It's dried mushrooms.”",
+"“我有食物要申报，是干香菇。”",
+"Anything to declare?：有申报的吗\nI'm not sure if I need to declare this.：不确定要不要申报\nbiosecurity：生物安全"
+],
+"I'd like to check in, please.": [
+"到酒店前台办入住。",
+"“Hi, I'd like to check in, please. The name's Zhou.”",
+"“你好，我要办入住，姓周。”",
+"I have a booking.：我有预订\ncheck out：退房\nIs breakfast included?：含早餐吗"
+],
+"Did you catch the footy?": [
+"周一和同事聊周末球赛。catch 这里是“看到”。",
+"“Did you catch the footy on the weekend?” “Yeah, great game!”",
+"“你周末看球赛了吗？”“看了，好比赛！”",
+"Did you see the game?：看比赛了吗\nWho won?：谁赢了\nfooty：橄榄球／澳式足球"
+],
+"They got smashed.": [
+"说某队输得很惨。smashed 很口语。",
+"“How did the Broncos go?” “They got smashed. 40 to 6.”",
+"“野马队怎么样？”“被打惨了，40 比 6。”",
+"They lost badly.：输得很惨\nThey got thrashed.：被痛击\nThey won easily.：轻松赢了（反义）"
+],
+"I don't really get the rules.": [
+"坦白说自己不懂某项运动规则。",
+"“I don't really get the rules of cricket. Can you explain?”",
+"“我不太懂板球规则，能解释吗？”",
+"I don't understand…：我不懂……\nHow does it work?：怎么玩的\nWhat's the point of…?：……是什么意思"
+],
+"Always swim between the flags.": [
+"澳洲海滩安全第一条：只在救生员插的红黄旗之间游泳。",
+"“Always swim between the flags. The lifeguards are watching there.”",
+"“一定要在旗子之间游泳，救生员看着那里。”",
+"red and yellow flags：红黄旗\nlifeguard：救生员\nrip：离岸流"
+],
+"Got any plans for Christmas?": [
+"年底和同事、邻居闲聊。",
+"“Got any plans for Christmas?” “Just a family lunch.”",
+"“圣诞节有安排吗？”“就家庭午餐。”",
+"What are you doing for Christmas?：圣诞做什么\nGoing away?：出去吗\nAny holiday plans?：有假期安排吗"
+],
+"What do Aussies usually do?": [
+"问澳洲人的习俗。",
+"“What do Aussies usually do at Christmas?” “Seafood, backyard cricket and the beach.”",
+"“澳洲人圣诞一般做什么？”“吃海鲜、后院板球和去海滩。”",
+"What's the tradition?：传统是什么\nHow do people celebrate?：大家怎么庆祝\nIs it a big deal here?：这里很重视吗"
+],
+"We celebrate Lunar New Year.": [
+"介绍自己文化的节日。",
+"“Do you celebrate Christmas?” “A little, but we celebrate Lunar New Year more.”",
+"“你们过圣诞吗？”“过一点，但我们更重视春节。”",
+"Chinese New Year：春节\nMid-Autumn Festival：中秋节\nWe have dumplings.：我们吃饺子"
+],
+"You should come to ours.": [
+"邀请别人来你家过节或吃饭。ours 指我们家。",
+"“You're alone for Christmas? You should come to ours.”",
+"“你圣诞一个人？来我们家吧。”",
+"Come over to our place.：来我们家\nJoin us.：和我们一起\nYou're welcome to come.：欢迎你来"
+],
+"That's really kind.": [
+"别人邀请你或帮你时感谢他的好意。",
+"“You should come to ours.” “That's really kind. Thank you.”",
+"“来我们家吧。”“你真好，谢谢。”",
+"That's so nice of you.：你真好\nHow thoughtful.：真贴心\nThanks so much.：非常感谢"
+],
+"Have a safe and happy holiday!": [
+"年底假期前祝福同事、邻居。",
+"“See you next year. Have a safe and happy holiday!”",
+"“明年见，假期平安快乐！”",
+"Merry Christmas!：圣诞快乐\nHappy holidays!：节日快乐\nEnjoy the break!：好好休息"
+],
+"I don't think we've met.": [
+"聚会或工作中主动向不认识的人自我介绍的开场。",
+"“Hi, I don't think we've met. I'm Wei.”",
+"“你好，我们好像没见过，我是伟。”",
+"I'm…, by the way.：对了，我是……\nNice to meet you.：很高兴认识你\nHave we met before?：我们见过吗"
+],
+"I'm originally from Shanghai.": [
+"介绍自己原籍，现在住别处。",
+"“I'm originally from Shanghai, but I've been in Brisbane for ten years.”",
+"“我原籍上海，但在布里斯班十年了。”",
+"I grew up in…：我在……长大\nI was born in…：我出生在……\noriginally：原本"
+],
+"Back home, I spent eight years working on...": [
+"讲在原来国家的工作经历。back home 指老家。",
+"“Back home, I spent eight years working on bridge projects.”",
+"“在国内，我花了八年做桥梁项目。”",
+"In China, I worked as…：在中国我做……\nBefore I came here…：来这里之前……\noverseas experience：海外经验"
+],
+"I've had my qualifications recognised.": [
+"说你的海外学历或资格已在澳洲获得认可。",
+"“I've had my qualifications recognised by Engineers Australia.”",
+"“我的学历已获澳洲工程师协会认可。”",
+"skills assessment：技能评估\nMy degree is recognised.：我的学位被认可\nequivalent：相当于"
+],
+"Ideally, I'm looking for a permanent role.": [
+"社交或面试时说明理想的工作类型。",
+"“Ideally, I'm looking for a permanent role, but I'm open to contracts.”",
+"“理想的是长期职位，但合同工也可以。”",
+"full-time：全职\npart-time：兼职\nI'm open to…：我也接受……"
+],
+"I'd really appreciate it if you could keep me in mind.": [
+"请人脉在有机会时想着你，礼貌又不强求。",
+"“If anything comes up, I'd really appreciate it if you could keep me in mind.”",
+"“如果有机会，你能想着我，我会非常感激。”",
+"Let me know if you hear of anything.：有消息告诉我\nHere's my card.：这是我的名片\nCould you pass on my details?：能帮我转信息吗"
+],
+"I see where you're coming from, but...": [
+"辩论或讨论时先表示理解对方的出发点，再提不同意见。",
+"“I see where you're coming from, but it's too risky.”",
+"“我明白你的出发点，但风险太大。”",
+"I understand your point, but…：我理解，但……\nThat makes sense, but…：有道理，但……\nI hear you, but…：我懂你，但……"
+],
+"I'm not sure I agree.": [
+"礼貌地表示不同意。",
+"“We should cut the library hours.” “I'm not sure I agree.”",
+"“我们应该缩短图书馆开放时间。”“我不太同意。”",
+"I'm not convinced.：我不太信服\nI see it differently.：我看法不同\nI disagree.：我不同意（更直接）"
+],
+"That's a fair point, but...": [
+"承认对方有道理，但你有补充或反对。",
+"“That's a fair point, but we also need to think about cost.”",
+"“这点有道理，但我们还得考虑成本。”",
+"True, but…：确实，但……\nGood point, however…：说得好，不过……\nI agree to a point.：我部分同意"
+],
+"In my experience, ...": [
+"用自己的经历支持观点。",
+"“In my experience, older learners need more practice time.”",
+"“就我的经验，年长学习者需要更多练习时间。”",
+"From what I've seen…：据我所见……\nPersonally…：就我个人……\nWhen I was…：我……的时候"
+],
+"Perhaps the answer is..., rather than...": [
+"提出折中或更好的解决方案。",
+"“Perhaps the answer is more buses, rather than more roads.”",
+"“也许办法是多开公交，而不是多修路。”",
+"Maybe we could…instead of…：也许可以……而不是……\nA better option might be…：更好的选择可能是……\nWhat about…?：……怎么样"
+],
+"Could I just jump in here?": [
+"会议中想插话时礼貌地说。",
+"“Could I just jump in here? I have some numbers on that.”",
+"“我能插一句吗？我有这方面的数据。”",
+"Can I add something?：我能补充吗\nSorry to interrupt…：抱歉打断\nIf I may…：如果可以的话……"
+],
+"Looking at the data, ...": [
+"会议中用数据支持观点。",
+"“Looking at the data, sales drop every June.”",
+"“从数据来看，每年六月销量都下降。”",
+"The numbers show…：数字显示……\nAccording to…：根据……\nBased on the figures…：根据数据……"
+],
+"I'd like to suggest that we...": [
+"会议中正式提出建议。",
+"“I'd like to suggest that we trial it for three months.”",
+"“我建议我们试行三个月。”",
+"What if we…?：如果我们……\nI propose…：我提议……\nHow about…?：……怎么样"
+],
+"What would that involve?": [
+"问某个方案具体要做什么。",
+"“We could move to a new system.” “What would that involve?”",
+"“我们可以换个新系统。”“那需要做些什么？”",
+"What's required?：需要什么\nHow much work is that?：工作量多大\nWhat are the steps?：步骤是什么"
+],
+"I could put together a proposal by Friday.": [
+"主动承担任务并给出时间。",
+"“I could put together a proposal by Friday if that helps.”",
+"“如果有帮助，我可以周五前写一份方案。”",
+"I'll draft something.：我起个草\nI'll get back to you by…：我……前回复\nLeave it with me.：交给我"
+],
+"Just to recap, ...": [
+"会议结束前总结要点。",
+"“Just to recap, Sam's booking the venue and I'm doing the budget.”",
+"“总结一下，Sam 订场地，我做预算。”",
+"To sum up…：总结一下\nSo, in short…：简而言之\nLet's go over the action items.：过一下待办事项"
+],
+"I'd like to discuss my salary.": [
+"向老板提出谈薪水。",
+"“Have you got a minute? I'd like to discuss my salary.”",
+"“有空吗？我想谈谈我的薪水。”",
+"Can we talk about my pay?：能谈谈工资吗\nI'd like a pay review.：我想做薪资评估\nI'd like to ask for a raise.：我想申请加薪"
+],
+"Over the past year, I've taken on...": [
+"谈加薪时列举你承担的额外工作。",
+"“Over the past year, I've taken on training all the new staff.”",
+"“过去一年，我承担了培训所有新员工的工作。”",
+"I've been responsible for…：我负责了……\nI've achieved…：我完成了……\nMy role has grown.：我的职责增加了"
+],
+"Based on that, I think... would be fair.": [
+"谈薪时根据你的贡献提出合理数字。",
+"“Based on that, I think $75,000 would be fair.”",
+"“基于这些，我认为 7.5 万是合理的。”",
+"I'm looking for…：我希望……\nIn line with the market…：参考市场……\nI believe … is reasonable.：我认为……合理"
+],
+"Would you be open to a review in six months?": [
+"老板暂时不能加薪时，争取之后再评估。",
+"“If not now, would you be open to a review in six months?”",
+"“如果现在不行，你愿意六个月后再评估吗？”",
+"Could we revisit this later?：以后能再谈吗\nCan we set some goals?：能设定目标吗\nWhat would I need to achieve?：我需要做到什么"
+],
+"That would make a real difference.": [
+"表示某个安排对你帮助很大。",
+"“We can offer two work-from-home days.” “That would make a real difference.”",
+"“我们可以给你两天居家办公。”“那对我帮助很大。”",
+"That would help a lot.：帮助很大\nI'd really appreciate that.：非常感谢\nThat means a lot.：意义重大"
+],
+"Could we put that in writing?": [
+"谈妥条件后要求书面确认。",
+"“Great. Could we put that in writing?”",
+"“太好了，可以书面确认吗？”",
+"Could you email me the details?：能把细节发邮件给我吗\nI'd like it confirmed in writing.：希望书面确认\nWill I get a letter?：会有信吗"
+],
+"I'm sorry, but I don't accept that.": [
+"维权时礼貌而坚定地表示不接受对方说法。",
+"“We'll keep $500 of your bond.” “I'm sorry, but I don't accept that.”",
+"“我们要扣你 500 块押金。”“抱歉，我不接受。”",
+"I disagree with that.：我不同意\nThat's not fair.：这不公平\nI'd like to dispute this.：我要申诉"
+],
+"It's noted in the condition report.": [
+"用房屋状况报告证明损坏原来就有。",
+"“The stain was already there. It's noted in the condition report.”",
+"“污渍原来就有，入住报告里有记录。”",
+"It's on the report.：报告里有\nHere's the photo.：这是照片\nIt was there when I moved in.：我搬来时就有"
+],
+"Under the tenancy rules, ...": [
+"引用租赁法规维护自己的权利。",
+"“Under the tenancy rules, you need to give me two months' notice.”",
+"“根据租赁规定，你需要提前两个月通知我。”",
+"According to the law…：根据法律……\nRTA：租赁管理局\nMy rights are…：我的权利是……"
+],
+"I'm not responsible for...": [
+"说明某损坏或费用不该由你承担。",
+"“I'm not responsible for the broken fence. It was the storm.”",
+"“围栏坏了不是我的责任，是风暴弄的。”",
+"That's not my fault.：不是我的错\nThat's fair wear and tear.：正常磨损\nThe owner should pay.：房东该付"
+],
+"I'd like a response in writing within seven days.": [
+"维权时要求对方在期限内书面答复。",
+"“I'd like a response in writing within seven days.”",
+"“我希望七天内收到书面答复。”",
+"Please reply by…：请在……前回复\nI look forward to your reply.：期待回复\nby email：通过邮件"
+],
+"Otherwise, I'll escalate this.": [
+"表示如果问题不解决会向上级或仲裁机构投诉。",
+"“Please fix it this week. Otherwise, I'll escalate this to QCAT.”",
+"“请这周修好，否则我会上报 QCAT。”",
+"take it further：进一步处理\nlodge a complaint：正式投诉\nOmbudsman：申诉专员"
+],
+"I'll keep this short.": [
+"致辞、发言开头说会长话短说。",
+"“Thanks, everyone. I'll keep this short.”",
+"“谢谢大家，我长话短说。”",
+"I won't take long.：不会太久\nJust a few words.：就说几句\nI'll be brief.：我简短说"
+],
+"When I joined this team three years ago, ...": [
+"欢送、颁奖致辞时讲回忆的开头。",
+"“When I joined this team three years ago, Tom was the first to help me.”",
+"“三年前我加入这个团队时，Tom 是第一个帮我的人。”",
+"I remember when…：我记得……\nBack when I started…：我刚开始时……\nThree years ago…：三年前……"
+],
+"That's something I'll never forget.": [
+"致辞中讲感动的事。",
+"“He drove me to hospital at midnight. That's something I'll never forget.”",
+"“他半夜开车送我去医院，我永远不会忘。”",
+"I'll always remember that.：我会永远记得\nThat meant so much.：意义重大\nIt stayed with me.：一直记在心里"
+],
+"I know I'm not the only one he's helped.": [
+"致辞中表示对方帮助了很多人。",
+"“I know I'm not the only one he's helped. Look around this room.”",
+"“我知道他帮过的人不止我一个，看看这屋里。”",
+"He's helped so many of us.：他帮过我们很多人\nWe've all benefited.：我们都受益\nHe's made a difference.：他影响了很多人"
+],
+"You've earned this.": [
+"颁奖、退休时说这是对方应得的。",
+"“Congratulations on your retirement. You've earned this.”",
+"“恭喜退休，这是你应得的。”",
+"You deserve it.：你应得的\nWell deserved.：实至名归\nEnjoy it!：好好享受"
+],
+"Could everyone please raise a glass?": [
+"致辞结尾请大家举杯。",
+"“Could everyone please raise a glass? To Tom!”",
+"“请大家举杯，敬 Tom！”",
+"Let's raise a glass to…：为……举杯\nCheers!：干杯\nA toast to…!：敬……"
+],
+"I'd like to raise some concerns about...": [
+"在社区会议上正式提出担忧。",
+"“I'd like to raise some concerns about the new development.”",
+"“我想就新开发项目提出一些担忧。”",
+"I'm worried about…：我担心……\nI have some concerns.：我有些顾虑\nI'd like to object to…：我反对……"
+],
+"The impact would be significant.": [
+"说某个决定影响很大。",
+"“If the bus route closes, the impact would be significant for seniors.”",
+"“如果公交线路取消，对老年人影响很大。”",
+"It would affect many people.：影响很多人\nIt's a big deal.：事关重大\nIt would hurt…：会伤害……"
+],
+"I understand the council needs to..., but...": [
+"先理解对方难处，再提出反对。",
+"“I understand the council needs to save money, but the library is vital.”",
+"“我理解市政需要省钱，但图书馆很重要。”",
+"I appreciate that…, but…：我理解……，但……\nWhile I understand…：虽然我理解……\nI know it's hard, but…：我知道很难，但……"
+],
+"I'd urge the council to consider...": [
+"正式恳请决策者考虑某事。",
+"“I'd urge the council to consider a smaller building.”",
+"“我恳请市政考虑建小一点的楼。”",
+"Please consider…：请考虑……\nI ask that…：我请求……\nI strongly recommend…：我强烈建议……"
+],
+"We've started a petition.": [
+"告诉别人你们发起了请愿收集签名。",
+"“We've started a petition. We've got 500 signatures so far.”",
+"“我们发起了请愿，目前有 500 个签名。”",
+"Sign our petition.：请签请愿\nonline petition：网上请愿\nWe're collecting signatures.：我们在收集签名"
+],
+"Please take it into account.": [
+"请决策者把某因素纳入考虑。",
+"“Many residents are elderly. Please take it into account.”",
+"“很多居民是老人，请纳入考虑。”",
+"Please keep it in mind.：请记住这一点\nPlease consider it.：请考虑\nBear that in mind.：记住这个"
+],
+"It's a tough one.": [
+"被问到很难回答的问题时先这样说，给自己思考时间。",
+"“Should the pension age go up?” “It's a tough one.”",
+"“退休年龄该提高吗？”“这个问题不好说。”",
+"That's a hard question.：这问题难\nGood question.：好问题\nLet me think.：我想想"
+],
+"On the one hand, ... On the other hand, ...": [
+"讨论时从两方面分析。",
+"“On the one hand, it's convenient. On the other hand, it's expensive.”",
+"“一方面很方便，另一方面很贵。”",
+"The pros are…, the cons are…：好处是……坏处是……\nBut then again…：但话说回来……\nHowever…：然而……"
+],
+"To some extent, yes.": [
+"部分同意。",
+"“Is technology making us lonely?” “To some extent, yes.”",
+"“科技让我们更孤独吗？”“某种程度上是的。”",
+"Partly.：部分是\nIn some ways.：在某些方面\nUp to a point.：在一定程度上"
+],
+"What it really comes down to is...": [
+"讨论中指出问题的核心。",
+"“What it really comes down to is money.”",
+"“归根结底是钱的问题。”",
+"The key issue is…：关键是……\nAt the end of the day…：说到底……\nBasically…：基本上……"
+],
+"If I were in charge, I'd...": [
+"讨论中假设你是决策者会怎么做。",
+"“If I were in charge, I'd make public transport free for seniors.”",
+"“如果我说了算，我会让老人坐公交免费。”",
+"If it were up to me…：如果由我决定……\nI'd personally…：我个人会……\nMy solution would be…：我的方案是……"
+],
+"That's an interesting way to look at it.": [
+"对别人的独特观点表示认可，不一定同意。",
+"“Maybe traffic jams give people time to think.” “That's an interesting way to look at it.”",
+"“也许堵车让人有时间思考。”“这个角度很有意思。”",
+"I hadn't thought of that.：我没想到\nInteresting point.：有意思的观点\nFair enough.：有道理"
+],
 "Always have, always will.": [
 "对家人、爱人或老朋友表示感情从没变过，以后也不会变。常用来回答 Do you still love me? 或 Are you still on my side?",
 "“Do you still support the Broncos?” “Always have, always will.”",
@@ -3239,6 +4277,4434 @@
 "“It's sunny. Put your hat on before you go out.”",
 "“太阳很大，出门前戴上帽子。”",
 "Wear your hat.：戴帽子（也可以）\nTake your hat off.：把帽子摘了（反义）\nDon't forget your hat.：别忘了帽子"
+],
+"I think it's come up wrong.": [
+"收银时发现价格扫错了，礼貌地指出。come up 指在屏幕上显示。",
+"“These are on special for $3, but I think it's come up wrong.”",
+"“这个特价 3 块，但我觉得扫出来的价格不对。”",
+"That's not the right price.：价格不对\nIt scanned at…：扫出来是……\nCould you check the price?：能查一下价格吗"
+],
+"I've brought my own bag.": [
+"收银员问要不要袋子时说自己带了。",
+"“Do you need a bag?” “No thanks, I've brought my own bag.”",
+"“要袋子吗？”“不用，我自己带了。”",
+"I've got a bag.：我有袋子\nI'm right for bags.：袋子够了（澳洲）\nNo bag, thanks.：不要袋子"
+],
+"Can I pay with my phone?": [
+"问能不能用手机支付。",
+"“Can I pay with my phone?” “Sure, just tap it here.”",
+"“能用手机付吗？”“可以，在这里拍一下。”",
+"Can I tap?：能拍卡吗\nDo you take Apple Pay?：收苹果支付吗\nCard or phone?：刷卡还是手机"
+],
+"There are a few problems with my order.": [
+"网上订单出问题，联系客服时开门见山。",
+"“Hi, there are a few problems with my order. Some things are missing.”",
+"“你好，我的订单有几个问题，少了一些东西。”",
+"Something's wrong with my order.：订单有问题\nMy order number is…：订单号是……\nI'd like to make a complaint.：我想投诉"
+],
+"Three items are missing.": [
+"订单少了东西，说清楚少了几样。",
+"“Three items are missing: the milk, eggs and bread.”",
+"“少了三样：牛奶、鸡蛋和面包。”",
+"I didn't get…：我没收到……\nIt wasn't in the bag.：袋子里没有\nYou left out…：你漏了……"
+],
+"I haven't received a refund yet.": [
+"说答应的退款还没到账。",
+"“It's been a week and I haven't received a refund yet.”",
+"“已经一周了，我还没收到退款。”",
+"The refund hasn't come through.：退款没到\nWhen will I get my money back?：什么时候退钱\nCan you check the refund?：能查一下退款吗"
+],
+"It can take three to five business days.": [
+"客服说明退款、转账需要几个工作日。",
+"“When will I see the money?” “It can take three to five business days.”",
+"“什么时候到账？”“可能要三到五个工作日。”",
+"working days：工作日\nIt should arrive by…：应该……前到\nPlease allow…：请预留……"
+],
+"Could you send me an email to confirm?": [
+"请对方发邮件确认处理结果，留作凭证。",
+"“Could you send me an email to confirm the refund?”",
+"“能发邮件确认退款吗？”",
+"Can I get that in writing?：能书面给我吗\nPlease email me.：请发邮件\nCan I have a confirmation?：能给我确认吗"
+],
+"I've got a big order. Is that OK?": [
+"在咖啡馆一次点很多杯，先提醒店员。",
+"“I've got a big order. Is that OK? Eight coffees.”",
+"“我点的比较多，可以吗？八杯咖啡。”",
+"It's a big order.：订单比较大\nCan you handle eight?：八杯可以吗\nSorry, it's a lot.：抱歉有点多"
+],
+"Could you write the names on the cups?": [
+"帮同事买多杯咖啡时请店员在杯子上写名字。",
+"“Could you write the names on the cups? So I know whose is whose.”",
+"“能在杯子上写名字吗？好知道哪杯是谁的。”",
+"Could you label them?：能标一下吗\nMark which is which.：标出哪杯是哪杯\nCould you write 'soy' on that one?：那杯能写上豆奶吗"
+],
+"I asked for oat milk.": [
+"咖啡做错了，礼貌地指出。",
+"“Sorry, I asked for oat milk, but this tastes like regular.”",
+"“抱歉，我要的是燕麦奶，这个像普通牛奶。”",
+"I think this is the wrong milk.：奶好像不对\nThis isn't what I ordered.：不是我点的\nCould you remake it?：能重做吗"
+],
+"I appreciate it.": [
+"感谢别人额外帮忙，比 thanks 更真诚。",
+"“I'll remake it for you.” “Thanks, I appreciate it.”",
+"“我给你重做。”“谢谢，非常感谢。”",
+"Thanks a lot.：多谢\nThat's really kind.：你真好\nCheers.：谢啦"
+],
+"Could I grab a tray?": [
+"端多杯咖啡时要个托盘。grab 表示拿。",
+"“Could I grab a tray? I've got six coffees.”",
+"“能给我个托盘吗？我有六杯咖啡。”",
+"Could I get a carry tray?：能给个杯托吗\nDo you have a holder?：有杯托吗\nCan I have a bag?：能给个袋子吗"
+],
+"He has a severe peanut allergy.": [
+"在餐厅替孩子或家人说明严重过敏。",
+"“He has a severe peanut allergy. Even a trace is dangerous.”",
+"“他花生严重过敏，一点点都很危险。”",
+"He's allergic to nuts.：他坚果过敏\nanaphylaxis：严重过敏反应\nHe carries an EpiPen.：他带着肾上腺素笔"
+],
+"Can the kitchen handle that?": [
+"问厨房能否保证不混入过敏原。",
+"“He has a nut allergy. Can the kitchen handle that?”",
+"“他坚果过敏，厨房能处理吗？”",
+"Is it safe for him?：对他安全吗\nCan you avoid cross-contamination?：能避免交叉污染吗\nPlease check with the chef.：请问下厨师"
+],
+"Could he have a salad instead of chips?": [
+"点餐时要求换配菜。",
+"“Could he have a salad instead of chips?” “Sure, no problem.”",
+"“他能把薯条换成沙拉吗？”“可以，没问题。”",
+"Can I swap…for…?：能把……换成……吗\ninstead of：代替\nIs there an extra charge?：要加钱吗"
+],
+"Sorry to be fussy.": [
+"提了很多要求时客气地说一句。",
+"“No onion, sauce on the side. Sorry to be fussy.”",
+"“不要洋葱，酱放旁边。抱歉这么挑。”",
+"Sorry to be a pain.：抱歉麻烦你\nI know it's a lot.：我知道要求多\nThanks for your patience.：谢谢耐心"
+],
+"I've had a cough for two weeks.": [
+"看医生说明症状持续的时间。",
+"“I've had a cough for two weeks and it's not getting better.”",
+"“我咳嗽两周了，一直没好。”",
+"It's been going on for…：持续了……\nsince last week：从上周开始\nIt won't go away.：一直不好"
+],
+"It's worse at night.": [
+"告诉医生症状在什么时候更严重。",
+"“It's worse at night. I can't sleep.”",
+"“晚上更严重，我睡不着。”",
+"It's bad in the morning.：早上严重\nIt comes and goes.：时好时坏\nIt's getting worse.：越来越严重"
+],
+"I get a bit puffed on the stairs.": [
+"澳洲口语，puffed 指喘不过气。告诉医生爬楼梯会喘。",
+"“I get a bit puffed on the stairs these days.”",
+"“最近我爬楼梯有点喘。”",
+"I'm out of breath.：喘不上气\nshort of breath：气短\nI get tired quickly.：容易累"
+],
+"I take blood pressure tablets.": [
+"告诉医生、药剂师你在吃的药。",
+"“Are you on any medication?” “I take blood pressure tablets.”",
+"“你在吃什么药吗？”“我吃降压药。”",
+"I'm on…：我在吃……\nI take … every day.：我每天吃……\nHere's my medication list.：这是我的药单"
+],
+"Can I just walk in?": [
+"问诊所、理发店能不能不预约直接去。",
+"“Can I just walk in?” “Yes, but you might have to wait.”",
+"“能直接去吗？”“可以，但可能要等。”",
+"Do you take walk-ins?：接受不预约的吗\nDo I need an appointment?：需要预约吗\nIs it first come, first served?：先到先得吗"
+],
+"My GP has given me a referral.": [
+"打电话给专科医生预约，说明家庭医生开了转诊信。",
+"“My GP has given me a referral to see a skin specialist.”",
+"“我的家庭医生给我开了看皮肤科的转诊信。”",
+"I've got a referral.：我有转诊信\nreferral letter：转诊信\nspecialist：专科医生"
+],
+"Is there a cancellation list?": [
+"专科排期太久时，问有没有候补名单。",
+"“The first spot is in March? Is there a cancellation list?”",
+"“最早三月？有候补名单吗？”",
+"Can I go on the waitlist?：能排候补吗\nCall me if something comes up.：有空位打给我\nAny earlier spots?：有更早的吗"
+],
+"What's the out-of-pocket cost?": [
+"问除去医保报销后自己要付多少钱。",
+"“What's the out-of-pocket cost after Medicare?”",
+"“医保报销后自己要付多少？”",
+"What's the gap?：差额多少\nHow much will I pay?：我要付多少\nHow much is the rebate?：能报多少"
+],
+"Is that charged separately?": [
+"问某项检查、费用是否另算。",
+"“The scan — is that charged separately?”",
+"“扫描是另外收费吗？”",
+"Is it extra?：另收费吗\nIs it included?：包含吗\nWhat's the total?：总共多少"
+],
+"Could you text me the details?": [
+"请对方把预约时间地址发短信给你，免得记错。",
+"“Could you text me the details? I'll forget otherwise.”",
+"“能把详情发短信给我吗？不然我会忘。”",
+"Can you send me a reminder?：能发提醒吗\nEmail me the details.：发邮件给我\nCan I get it in writing?：能写下来吗"
+],
+"Could you speak a bit more slowly?": [
+"对方说太快时礼貌地请他慢点。",
+"“Could you speak a bit more slowly? English is my second language.”",
+"“能说慢一点吗？英语是我的第二语言。”",
+"Slow down, please.：请慢点\nCould you repeat that?：能重复吗\nSorry, I didn't catch that.：抱歉没听清"
+],
+"Sorry, a what?": [
+"没听清对方说的某个名词时追问。",
+"“You'll need a reference number.” “Sorry, a what?”",
+"“你需要一个参考编号。”“抱歉，一个什么？”",
+"Sorry?：什么\nPardon?：请再说一遍\nWhat was that word?：那个词是什么"
+],
+"Let me check I've got that right.": [
+"复述一遍以确认没听错。",
+"“Let me check I've got that right. Tuesday at 2:30?”",
+"“我确认一下，周二 2 点半对吗？”",
+"Just to confirm…：确认一下……\nSo that's…?：那就是……\nDid I get that right?：我说对了吗"
+],
+"English is my second language.": [
+"说明英语不是母语，请对方耐心。",
+"“Sorry, English is my second language. Could you explain?”",
+"“抱歉，英语是我的第二语言，能解释一下吗？”",
+"I'm still learning English.：我还在学英语\nMy English isn't perfect.：我英语不太好\nI need an interpreter.：我需要翻译"
+],
+"I've already been transferred twice.": [
+"打客服电话被转来转去，表达不满。",
+"“I've already been transferred twice. Can you help me?”",
+"“我已经被转了两次了，你能帮我吗？”",
+"I keep getting passed around.：一直被推来推去\nI've been on hold for ages.：等了好久\nPlease don't transfer me.：请别再转了"
+],
+"It's affecting my job.": [
+"投诉时说明问题影响了你的工作，让对方重视。",
+"“My internet's been down for a week. It's affecting my job.”",
+"“我的网断了一周，影响到我的工作了。”",
+"It's causing problems.：造成问题\nI work from home.：我在家办公\nIt's urgent.：很急"
+],
+"When do you expect it to be fixed?": [
+"问问题预计什么时候能解决。",
+"“When do you expect it to be fixed?” “Within 48 hours.”",
+"“预计什么时候修好？”“48 小时内。”",
+"How long will it take?：要多久\nIs there a time frame?：有时间表吗\nBy when?：到什么时候"
+],
+"I'd like a credit on my bill.": [
+"服务中断后要求账单减免。",
+"“I had no service for a week. I'd like a credit on my bill.”",
+"“我一周没服务，想要账单减免。”",
+"compensation：补偿\na discount：折扣\nCan you take it off my bill?：能从账单扣吗"
+],
+"Could I have a reference number?": [
+"投诉或报修后要编号，方便跟进。",
+"“Could I have a reference number in case I need to call back?”",
+"“能给我一个参考编号吗？以防我要再打来。”",
+"case number：案件编号\nticket number：工单号\nclaim number：理赔编号"
+],
+"Some kids have been teasing her.": [
+"家长告诉老师孩子被取笑。",
+"“Some kids have been teasing her at lunchtime.”",
+"“有些孩子在午饭时间取笑她。”",
+"picking on her：欺负她\nbullying：霸凌\nbeing mean to her：对她不友好"
+],
+"They make fun of her accent.": [
+"说孩子因口音被取笑。",
+"“They make fun of her accent, and now she won't speak in class.”",
+"“他们取笑她的口音，现在她在课上不说话了。”",
+"They laugh at…：他们笑……\nThey tease her about…：他们拿……取笑她\nThey copy how she talks.：他们学她说话"
+],
+"What will the school do about it?": [
+"问学校会采取什么措施。",
+"“What will the school do about it?” “We'll speak to the students.”",
+"“学校会怎么处理？”“我们会找学生谈。”",
+"How will you handle it?：你们怎么处理\nWhat's the next step?：下一步是\nIs there a policy?：有规定吗"
+],
+"Could you keep an eye on her?": [
+"请老师或邻居多留意孩子。",
+"“Could you keep an eye on her at recess?”",
+"“课间你能多留意她吗？”",
+"Watch out for her.：多照顾她\nCheck on her.：看看她\nLet me know if anything happens.：有事告诉我"
+],
+"Let's check in again next week.": [
+"约定下周再沟通进展。",
+"“Let's check in again next week and see how she's going.”",
+"“我们下周再沟通一下，看她怎么样。”",
+"Let's follow up.：我们跟进一下\nLet's touch base.：再联系\nI'll call you next week.：我下周打给你"
+],
+"He's falling behind in maths.": [
+"家长或老师说孩子某科跟不上。",
+"“He's falling behind in maths. He gets upset with homework.”",
+"“他数学跟不上了，做作业就难过。”",
+"He's struggling with…：他……很吃力\nHe's behind.：他落后了\nHe needs help with…：他……需要帮助"
+],
+"Is it a particular topic?": [
+"问问题是不是集中在某个部分。",
+"“He's struggling in maths.” “Is it a particular topic?”",
+"“他数学吃力。”“是某个部分吗？”",
+"Which part?：哪部分\nIs it fractions?：是分数吗\nIs it everything?：是全部吗"
+],
+"I think part of the problem is…": [
+"说出你认为的原因之一。",
+"“I think part of the problem is the English in the word problems.”",
+"“我觉得部分原因是应用题里的英语。”",
+"One reason might be…：一个原因可能是……\nThe main issue is…：主要问题是……\nMaybe it's because…：也许是因为……"
+],
+"Is there any extra support available?": [
+"问学校有没有额外辅导或帮助。",
+"“Is there any extra support available, like tutoring?”",
+"“有额外的支持吗，比如辅导？”",
+"Is there a homework club?：有作业班吗\nEAL/D support：英语辅助支持\nCan he get help?：他能得到帮助吗"
+],
+"Would it be possible to…?": [
+"非常礼貌地提出请求。",
+"“Would it be possible to meet with his teacher?”",
+"“能和他的老师见个面吗？”",
+"Could I…?：我能……吗\nIs it OK if…?：……可以吗\nWould you mind if…?：你介意……吗"
+],
+"The trains aren't running today.": [
+"告诉别人今天火车停运。",
+"“The trains aren't running today. There are buses instead.”",
+"“今天火车停运，有公交替代。”",
+"There's no train service.：火车停运\ntrackwork：轨道维修\nrail replacement buses：替代公交"
+],
+"Just tap on and off as usual.": [
+"告诉乘客替代巴士也要照常刷卡。",
+"“Just tap on and off as usual. The fare's the same.”",
+"“照常上下车刷卡，票价一样。”",
+"Use your card as normal.：照常用卡\nDon't forget to tap off.：别忘了下车刷卡\nsame fare：票价一样"
+],
+"Allow an extra forty minutes.": [
+"提醒路上多留时间。",
+"“With the buses, allow an extra forty minutes.”",
+"“坐替代巴士的话，多留四十分钟。”",
+"Leave earlier.：早点出发\nIt'll take longer.：会更久\nGive yourself plenty of time.：留足时间"
+],
+"Is there a faster way?": [
+"问有没有更快的路线或方法。",
+"“Is there a faster way to get to the airport?”",
+"“去机场有更快的方法吗？”",
+"What's the quickest way?：最快的方法\nIs there a shortcut?：有捷径吗\nShould I get a taxi?：该打车吗"
+],
+"I believe it's a mistake.": [
+"礼貌而肯定地说对方弄错了，比如罚单。",
+"“I got a fine for not tapping on. I believe it's a mistake.”",
+"“我收到没刷卡的罚单，我相信是弄错了。”",
+"I think there's been an error.：应该出错了\nThat's not right.：不对\nI'd like to dispute it.：我要申诉"
+],
+"The reader beeped.": [
+"说明你刷过卡，读卡器响了。",
+"“I did tap on. The reader beeped.”",
+"“我刷卡了，读卡器响了。”",
+"It showed green.：显示绿色\nI heard the beep.：我听到了滴声\nI definitely tapped.：我确定刷了"
+],
+"I've checked my travel history.": [
+"用交通卡记录作为证据。",
+"“I've checked my travel history and the trip is there.”",
+"“我查了乘车记录，那次行程在上面。”",
+"My card history shows…：卡记录显示……\nI have a screenshot.：我有截图\nHere's the record.：这是记录"
+],
+"What evidence should I include?": [
+"申诉时问要提供什么证据。",
+"“I want to appeal. What evidence should I include?”",
+"“我想申诉，要附上什么证据？”",
+"What do I need to send?：要寄什么\nDo I need photos?：要照片吗\nsupporting documents：证明文件"
+],
+"I reported it two weeks ago.": [
+"说明你早就报修了，对方还没处理。",
+"“The leak is still there. I reported it two weeks ago.”",
+"“还在漏水，我两周前就报修了。”",
+"I already told you.：我已经说过了\nI've been waiting since…：我从……等到现在\nThis is my second call.：这是我第二次打来"
+],
+"Could you give me a specific day and time?": [
+"对方说“很快”时要求具体时间。",
+"“'Soon' doesn't help. Could you give me a specific day and time?”",
+"“‘很快’没用，能给我具体哪天几点吗？”",
+"When exactly?：具体什么时候\nCan you confirm a time?：能确认时间吗\nWhich day?：哪天"
+],
+"Could you confirm it in writing?": [
+"请对方书面确认。",
+"“Could you confirm it in writing? Email's fine.”",
+"“能书面确认吗？邮件就行。”",
+"Put it in writing.：写下来\nEmail me, please.：请发邮件\nI'd like a record.：我想留记录"
+],
+"I don't want to be blamed for it.": [
+"租房时怕损坏算在你头上，提前说明。",
+"“It wasn't me who broke it. I don't want to be blamed for it.”",
+"“不是我弄坏的，我不想被怪罪。”",
+"It's not my fault.：不是我的错\nI want it on record.：我要留记录\nI'm not responsible.：我不负责"
+],
+"I'm surprised to hear that.": [
+"听到意外或不公平的说法时委婉表达不满。",
+"“We're keeping your bond.” “I'm surprised to hear that.”",
+"“我们要扣你的押金。”“听到这个我很意外。”",
+"That's unexpected.：出乎意料\nReally?：真的吗\nI don't understand why.：我不明白为什么"
+],
+"I have the receipt.": [
+"有收据作为证明。",
+"“I paid for the cleaning. I have the receipt.”",
+"“我付了清洁费，我有收据。”",
+"Here's the receipt.：这是收据\nproof of purchase：购买凭证\nI kept the invoice.：我留了发票"
+],
+"It's in the entry condition report.": [
+"入住时的房屋状况报告证明某损坏早已存在。",
+"“That mark was already there. It's in the entry condition report.”",
+"“那个痕迹原来就有，入住报告里写了。”",
+"It was noted when I moved in.：入住时就记录了\nI have photos from day one.：我有第一天的照片\nIt was pre-existing.：原来就有"
+],
+"Some wear and tear is normal.": [
+"说明正常磨损不该由租客赔偿。",
+"“The carpet's a bit worn, but some wear and tear is normal.”",
+"“地毯有点旧，但正常磨损是正常的。”",
+"fair wear and tear：正常磨损\nThat's just age.：那只是旧了\nIt's not damage.：不算损坏"
+],
+"I'll apply for dispute resolution.": [
+"说你会向租赁管理局申请调解。",
+"“If we can't agree, I'll apply for dispute resolution with the RTA.”",
+"“如果谈不拢，我会向 RTA 申请调解。”",
+"I'll go to QCAT.：我会去仲裁庭\nmediation：调解\nlodge a dispute：提出争议"
+],
+"Just so you know, …": [
+"提前告诉对方一个信息，语气随意。",
+"“Just so you know, I'll be leaving at three today.”",
+"“提前说一声，我今天三点走。”",
+"Just a heads-up…：提醒一下……\nFYI…：供你参考……\nI wanted to let you know…：想告诉你……"
+],
+"Which one would you like me to do first?": [
+"任务太多时请上司排优先级。",
+"“I've got three reports. Which one would you like me to do first?”",
+"“我有三份报告，你想让我先做哪份？”",
+"What's the priority?：哪个优先\nWhat's most urgent?：哪个最急\nShould I start with…?：我先做……吗"
+],
+"It can wait until tomorrow.": [
+"说某件事不急，可以明天再做。",
+"“Do you need this now?” “No, it can wait until tomorrow.”",
+"“你现在要吗？”“不用，明天也行。”",
+"It's not urgent.：不急\nNo rush.：不着急\nWhenever you can.：有空再做"
+],
+"It has to be finished today.": [
+"说明某事今天必须完成。",
+"“The client needs it. It has to be finished today.”",
+"“客户要，今天必须完成。”",
+"It's due today.：今天截止\nIt's urgent.：很急\nWe need it by five.：五点前要"
+],
+"Have you got a minute?": [
+"想和同事或上司谈话时先问对方有没有空。",
+"“Have you got a minute? I'd like to talk about the project.”",
+"“有空吗？我想谈谈项目。”",
+"Got a sec?：有空吗\nCan I have a quick word?：能说几句吗\nIs now a good time?：现在方便吗"
+],
+"I didn't mean to take credit.": [
+"同事不满你抢功劳时解释。",
+"“I didn't mean to take credit. I should have mentioned you.”",
+"“我不是故意抢功，应该提到你的。”",
+"That wasn't my intention.：我不是那个意思\nI'm sorry it came across that way.：抱歉让你这么觉得\nYou deserve credit too.：你也有功劳"
+],
+"I came up with the plan.": [
+"说明某个点子是你想出来的。",
+"“Actually, I came up with the plan. Jo helped with the numbers.”",
+"“其实计划是我想的，Jo 帮忙算数字。”",
+"It was my idea.：是我的主意\nI suggested it.：是我提的\nI put it together.：我做的"
+],
+"Thanks for understanding.": [
+"对方体谅你时致谢。",
+"“I have to leave early today. Thanks for understanding.”",
+"“我今天得早走，谢谢理解。”",
+"I appreciate that.：感谢\nThanks for being flexible.：谢谢通融\nThanks for your patience.：谢谢耐心"
+],
+"Let's agree on who does what.": [
+"团队合作时明确分工，避免冲突。",
+"“To avoid confusion, let's agree on who does what.”",
+"“为了避免混乱，我们定一下分工。”",
+"Let's divide the tasks.：分工吧\nWho's doing…?：谁做……\nLet's split it up.：分一下"
+],
+"Please lock my card.": [
+"打电话给银行要求立刻锁卡。",
+"“I can't find my wallet. Please lock my card.”",
+"“我找不到钱包了，请锁住我的卡。”",
+"Block my card.：冻结我的卡\nCancel my card.：注销我的卡\nI'll lock it in the app.：我在 App 里锁"
+],
+"Was that a scam?": [
+"收到可疑短信、电话后问别人是不是诈骗。",
+"“Someone called saying they're from my bank. Was that a scam?”",
+"“有人打电话说是我的银行，是诈骗吗？”",
+"Is this legit?：这是真的吗\nIt looks dodgy.：看起来可疑\nScamwatch：防诈骗网站"
+],
+"Will I get my money back?": [
+"被骗或被盗刷后问能不能拿回钱。",
+"“Will I get my money back?” “We'll investigate first.”",
+"“我能拿回钱吗？”“我们先调查。”",
+"Can you refund it?：能退吗\nHow long will it take?：要多久\nIs it covered?：能赔吗"
+],
+"How much could we borrow?": [
+"买房前问银行能贷多少钱。",
+"“We both work full-time. How much could we borrow?”",
+"“我们都全职工作，能贷多少？”",
+"borrowing capacity：贷款能力\nWhat's our limit?：额度多少\ndeposit：首付"
+],
+"What other fees should we expect?": [
+"问除了贷款利息还有什么费用。",
+"“What other fees should we expect, like stamp duty?”",
+"“还有什么其他费用，比如印花税？”",
+"hidden costs：隐藏费用\nestablishment fee：开户费\nIs there a monthly fee?：有月费吗"
+],
+"Could we get pre-approval?": [
+"看房前先申请贷款预批。",
+"“Could we get pre-approval before we start looking?”",
+"“开始看房前能先预批吗？”",
+"conditional approval：有条件批准\nHow long does it take?：要多久\nWhat do you need from us?：需要我们提供什么"
+],
+"Can you recommend something?": [
+"请药剂师或店员推荐产品。",
+"“I've got a dry cough. Can you recommend something?”",
+"“我干咳，能推荐点什么吗？”",
+"What's good for…?：什么对……好\nWhat would you suggest?：你建议什么\nWhich one's best?：哪个最好"
+],
+"Is that a problem?": [
+"问某种情况（如同时吃别的药）有没有问题。",
+"“I also take blood thinners. Is that a problem?”",
+"“我也在吃抗凝药，这有问题吗？”",
+"Is that OK?：可以吗\nWill it interact?：会有冲突吗\nShould I be worried?：要担心吗"
+],
+"How often should I take it?": [
+"问吃药的频率。",
+"“How often should I take it?” “Every four to six hours.”",
+"“多久吃一次？”“每四到六小时。”",
+"How many a day?：一天几次\nBefore or after food?：饭前饭后\nWhat's the maximum?：最多吃多少"
+],
+"Is there anything that can help?": [
+"问有没有办法或服务能帮到家人。",
+"“Dad keeps forgetting his tablets. Is there anything that can help?”",
+"“爸爸老忘吃药，有什么办法吗？”",
+"What are the options?：有什么选择\nAre there any services?：有服务吗\nWhat do you suggest?：你建议什么"
+],
+"What does that involve?": [
+"问某个服务或程序具体包括什么。",
+"“We can do a medication review.” “What does that involve?”",
+"“我们可以做个用药评估。”“具体是做什么？”",
+"What happens?：会怎样\nHow does it work?：怎么进行\nHow long does it take?：要多久"
+],
+"He might be eligible for…": [
+"说明某人可能有资格获得某种服务或补助。",
+"“He might be eligible for a Webster-pak. It's free for some people.”",
+"“他可能有资格用分装药盒，有些人免费。”",
+"He could qualify for…：他可能符合……\nYou may be entitled to…：你可能有权享受……\nCheck if you're eligible.：查一下资格"
+],
+"How do we keep track of that?": [
+"问怎么记录、跟踪药物、账单等。",
+"“He takes six tablets a day. How do we keep track of that?”",
+"“他一天吃六种药，我们怎么记录？”",
+"Is there an app?：有 App 吗\nShould we write it down?：要写下来吗\na chart：图表"
+],
+"I can't find the receipt.": [
+"退货时说找不到收据。",
+"“I can't find the receipt, but I paid by card.”",
+"“我找不到收据，但我是刷卡付的。”",
+"I lost the receipt.：收据丢了\nHere's my bank statement.：这是银行记录\nproof of purchase：购买凭证"
+],
+"You're entitled to a refund.": [
+"说明按消费者法对方有权退款。",
+"“If it's faulty, you're entitled to a refund.”",
+"“如果有质量问题，你有权退款。”",
+"You have the right to…：你有权……\nunder Australian Consumer Law：根据澳洲消费者法\nIt's your right.：这是你的权利"
+],
+"It should last more than…": [
+"说商品应该能用更久，不该这么快坏。",
+"“It's only a year old. It should last more than that.”",
+"“才用一年，应该能用更久的。”",
+"It shouldn't break so soon.：不该这么快坏\nreasonable lifespan：合理寿命\nacceptable quality：可接受质量"
+],
+"That's our policy, I'm afraid.": [
+"店员用公司规定拒绝你的要求。",
+"“No refunds after 30 days. That's our policy, I'm afraid.”",
+"“超过 30 天不退，恐怕这是我们的规定。”",
+"Those are the rules.：这是规定\nI can't do that.：我做不了\nIt's store policy.：店里规定"
+],
+"If I don't hear back by Friday, …": [
+"给对方设定期限，否则采取下一步。",
+"“If I don't hear back by Friday, I'll contact Fair Trading.”",
+"“如果周五前没回复，我会联系公平交易局。”",
+"If there's no reply…：如果没回复……\nOtherwise…：否则……\nI'll take it further.：我会进一步处理"
+],
+"It's more than usual.": [
+"账单比平时高时说。",
+"“This bill is $400. It's more than usual.”",
+"“这张账单 400 块，比平时多。”",
+"It's much higher.：高了很多\nIt's doubled.：翻倍了\nThat can't be right.：不可能"
+],
+"Could you explain why?": [
+"请对方解释原因。",
+"“My bill went up. Could you explain why?”",
+"“我的账单涨了，能解释原因吗？”",
+"Why is that?：为什么\nWhat's the reason?：原因是\nCan you break it down?：能细分一下吗"
+],
+"I've never signed up for that.": [
+"账单上有你没订的服务时说。",
+"“What's this $10 charge? I've never signed up for that.”",
+"“这 10 块是什么？我从没订过这个。”",
+"I didn't order it.：我没订\nI didn't agree to this.：我没同意\nPlease remove it.：请去掉"
+],
+"I didn't agree to any subscription.": [
+"否认自己同意过订阅服务。",
+"“I didn't agree to any subscription. Please refund it.”",
+"“我没同意任何订阅，请退款。”",
+"I never subscribed.：我从没订阅\ncancel the subscription：取消订阅\nunauthorised charge：未授权收费"
+],
+"Please block premium services.": [
+"请手机公司屏蔽高价短信服务，防止乱扣费。",
+"“Please block premium services on my number.”",
+"“请在我的号码上屏蔽付费服务。”",
+"Block premium SMS.：屏蔽付费短信\nthird-party charges：第三方收费\nCan you add a block?：能加屏蔽吗"
+],
+"The coverage is really poor.": [
+"投诉手机信号很差。",
+"“The coverage is really poor at my house. I keep dropping calls.”",
+"“我家信号很差，电话老断。”",
+"The signal's bad.：信号差\nno reception：没信号\nblack spot：信号盲区"
+],
+"I'm paying for a service I can't use.": [
+"说明你付了钱却用不上，要求解决。",
+"“I'm paying for a service I can't use. That's not fair.”",
+"“我付钱却用不了服务，这不公平。”",
+"I'm not getting what I pay for.：物不所值\nIt doesn't work.：用不了\nI want to cancel.：我要取消"
+],
+"Thanks for the offer, but…": [
+"礼貌地拒绝对方的提议。",
+"“Thanks for the offer, but I'd rather cancel the contract.”",
+"“谢谢你的提议，但我还是想取消合约。”",
+"That's kind, but…：你好意，但……\nI appreciate it, but…：谢谢，但……\nNo thanks.：不用了"
+],
+"I'm originally from…": [
+"介绍自己原籍。",
+"“I'm originally from Guangzhou, but I live in Brisbane now.”",
+"“我老家是广州，现在住布里斯班。”",
+"I come from…：我来自……\nI grew up in…：我在……长大\nI was born in…：我出生在……"
+],
+"I've been in Brisbane for two years.": [
+"说自己在某地住了多久。have been … for 表示持续到现在。",
+"“I've been in Brisbane for two years. I love the weather.”",
+"“我在布里斯班两年了，很喜欢这里的天气。”",
+"I moved here in…：我……年搬来\nI've lived here since…：我从……住在这\nI'm new here.：我刚来"
+],
+"I work part-time in a bakery.": [
+"介绍自己的工作。",
+"“I work part-time in a bakery. I start at 5 am.”",
+"“我在面包店做兼职，早上五点开工。”",
+"I'm a … at…：我在……做……\nfull-time：全职\ncasual：临时工"
+],
+"I can get by in English.": [
+"说自己英语能应付日常。get by 表示勉强应付。",
+"“I can get by in English, but phone calls are hard.”",
+"“我的英语能应付日常，但打电话很难。”",
+"My English is OK.：我英语还行\nI know the basics.：我懂基础\nI'm getting better.：我在进步"
+],
+"I'd like to speak more confidently.": [
+"说出学习英语的目标。",
+"“I'd like to speak more confidently at work.”",
+"“我想在工作中说得更自信。”",
+"I want to improve my speaking.：我想提高口语\nI'd like to be more fluent.：想更流利\nMy goal is…：我的目标是……"
+],
+"I thought I'd give it a go.": [
+"澳洲口语，表示决定试一试。",
+"“I saw the class online and thought I'd give it a go.”",
+"“我在网上看到这个班，就想试试。”",
+"I thought I'd try it.：想试试\nWhy not?：为什么不呢\nHave a go!：试试吧"
+],
+"I was hoping to pick up some tips.": [
+"说明参加活动是想学点技巧。pick up 表示学到。",
+"“I was hoping to pick up some tips on job interviews.”",
+"“我希望学点面试技巧。”",
+"learn a few things：学点东西\nget some advice：得到建议\nimprove my…：提高我的……"
+],
+"How long have you been coming here?": [
+"在课堂、活动中和别人闲聊。",
+"“How long have you been coming here?” “About a year.”",
+"“你来这里多久了？”“大约一年。”",
+"Are you a regular?：你常来吗\nIs this your first time?：第一次来吗\nHow did you find out about it?：你怎么知道的"
+],
+"Would you mind if I got your number?": [
+"礼貌地问对方要电话号码。",
+"“It was great chatting. Would you mind if I got your number?”",
+"“聊得很开心，介意给我你的电话吗？”",
+"Can I get your number?：能要你号码吗\nLet's swap numbers.：交换号码吧\nAre you on WhatsApp?：你用 WhatsApp 吗"
+],
+"It's just that…": [
+"委婉地解释原因或难处。",
+"“I'd love to help. It's just that I work nights.”",
+"“我很想帮忙，只是我上夜班。”",
+"The thing is…：问题是……\nThe problem is…：问题在于……\nI'm afraid…：恐怕……"
+],
+"I work night shifts.": [
+"说明你上夜班，白天需要休息。",
+"“Could you keep it down in the morning? I work night shifts.”",
+"“早上能小声点吗？我上夜班。”",
+"I'm on nights.：我上夜班\nI sleep during the day.：我白天睡觉\nshift work：轮班"
+],
+"I can see why you'd like that.": [
+"表示理解对方的想法，再表达不同意见。",
+"“I can see why you'd like that, but it's not possible for me.”",
+"“我理解你为什么想那样，但我做不到。”",
+"I understand.：我理解\nThat makes sense.：有道理\nI get it.：我明白"
+],
+"That's more than I can afford.": [
+"说价格超出你的承受能力。",
+"“The new fence costs $3,000? That's more than I can afford.”",
+"“新围栏要 3000？我负担不起。”",
+"It's too expensive.：太贵了\nIt's out of my budget.：超预算\nI can't pay that much.：付不起那么多"
+],
+"You could pay the difference.": [
+"建议对方付差价。",
+"“I'll pay for a basic fence. You could pay the difference.”",
+"“我付基础围栏的钱，差价你来付。”",
+"split the cost：平摊\ncover the extra：付额外部分\ngo halves：一人一半"
+],
+"Let's put it in writing.": [
+"达成协议后建议写下来。",
+"“Great, we agree. Let's put it in writing.”",
+"“好，我们达成一致了，写下来吧。”",
+"Let's write it down.：写下来\nLet's sign something.：签个字\nEmail me to confirm.：发邮件确认"
+],
+"We have a booking under the name Chen.": [
+"到餐厅或酒店说预订人姓名。",
+"“Hi, we have a booking under the name Chen, for six.”",
+"“你好，我们订了位，姓陈，六位。”",
+"It's under…：用……的名字订的\nI made a reservation.：我订了位\nTable for six.：六位"
+],
+"Here's the confirmation email.": [
+"出示预订确认邮件。",
+"“You can't find it? Here's the confirmation email.”",
+"“你找不到？这是确认邮件。”",
+"Here's my booking number.：这是预订号\nI have a screenshot.：我有截图\nIt was confirmed.：已确认"
+],
+"I think this is the wrong dish.": [
+"上错菜时礼貌地说。",
+"“Excuse me, I think this is the wrong dish. I ordered the fish.”",
+"“打扰一下，好像上错菜了，我点的是鱼。”",
+"This isn't what I ordered.：不是我点的\nI ordered…：我点的是……\nCould you check?：能查一下吗"
+],
+"We've been charged for two bottles.": [
+"账单多收了，指出错误。",
+"“We've been charged for two bottles, but we only had one.”",
+"“账单收了两瓶，我们只喝了一瓶。”",
+"There's a mistake on the bill.：账单有错\nWe didn't order this.：我们没点这个\nCould you fix it?：能改吗"
+],
+"I'd like a trim.": [
+"理发时说只修一修。",
+"“I'd like a trim. Just tidy it up.”",
+"“我想修一下，整理整理就行。”",
+"Just a tidy-up.：整理一下\nNot too much off.：别剪太多\nJust the ends.：只剪发尾"
+],
+"Not too short.": [
+"提醒理发师别剪太短。",
+"“Not too short, please. I'm growing it out.”",
+"“请别剪太短，我在留长。”",
+"Leave some length.：留点长度\nKeep it long.：保持长\nA little shorter.：稍微短一点"
+],
+"Take about two centimetres off.": [
+"告诉理发师剪掉多少。",
+"“Take about two centimetres off the bottom.”",
+"“下面剪掉大概两厘米。”",
+"Just an inch off.：剪一英寸\nTake a bit off.：剪一点\nShoulder length.：齐肩"
+],
+"Just tidy up the fringe.": [
+"让理发师修一下刘海。fringe 是澳洲、英国说法，美式说 bangs。",
+"“Just tidy up the fringe, it's in my eyes.”",
+"“修一下刘海，挡眼睛了。”",
+"Trim my fringe.：剪刘海\nbangs：刘海（美式）\nNot too short at the front.：前面别太短"
+],
+"Just the cut, thanks.": [
+"理发店问要不要洗、吹等额外服务时说只剪。",
+"“Wash and blow-dry?” “Just the cut, thanks.”",
+"“要洗吹吗？”“只剪就好，谢谢。”",
+"No wash, thanks.：不洗\nDry cut, please.：干剪\nNothing else.：不要别的"
+],
+"Can I speak to the manager?": [
+"问题解决不了时要求找经理。",
+"“It's much shorter than I asked for. Can I speak to the manager?”",
+"“比我要求的短很多，我能找经理吗？”",
+"Is the owner here?：老板在吗\nWho's in charge?：谁负责\nI'd like to make a complaint.：我要投诉"
+],
+"It's much shorter than I asked for.": [
+"投诉头发剪得太短。",
+"“It's much shorter than I asked for. I said two centimetres.”",
+"“比我要求的短很多，我说的是两厘米。”",
+"That's not what I asked for.：不是我要的\nIt's too short.：太短了\nYou took too much off.：剪太多了"
+],
+"The left side is longer than the right.": [
+"指出剪得不对称。",
+"“The left side is longer than the right. Could you fix it?”",
+"“左边比右边长，能修一下吗？”",
+"It's uneven.：不齐\nIt's not even.：不平衡\nCould you even it up?：能修齐吗"
+],
+"That's fair.": [
+"接受对方合理的处理方案。",
+"“We'll fix it now and there's no charge.” “That's fair.”",
+"“我们现在修，不收钱。”“这样合理。”",
+"Fair enough.：说得过去\nThat's reasonable.：合理\nOK, thanks.：好，谢谢"
+],
+"My father has fallen and hit his head.": [
+"打 000 或求助时说明家人摔倒撞到头。",
+"“My father has fallen and hit his head. He's 80.”",
+"“我爸爸摔倒撞到头了，他 80 岁。”",
+"He had a fall.：他摔倒了\nHe's bleeding.：他在流血\nHe hit his head on…：他头撞到……"
+],
+"He's awake and breathing.": [
+"告诉接线员病人清醒有呼吸。",
+"“Is he conscious?” “He's awake and breathing.”",
+"“他有意识吗？”“他醒着，有呼吸。”",
+"He's conscious.：有意识\nHe's talking.：他能说话\nHe's not breathing.：没呼吸（紧急）"
+],
+"He seems confused.": [
+"告诉医护人员病人意识有点混乱。",
+"“He seems confused. He doesn't know where he is.”",
+"“他好像有点糊涂，不知道自己在哪。”",
+"He's disoriented.：他迷糊了\nHe's not making sense.：他说话不清楚\nHe's drowsy.：他昏昏欲睡"
+],
+"He takes blood thinners.": [
+"告诉医护人员病人吃抗凝药，出血风险高。",
+"“He takes blood thinners, so the bleeding might be worse.”",
+"“他吃抗凝药，出血可能会更严重。”",
+"He's on warfarin.：他吃华法林\nHe's on medication.：他在吃药\nHere's his list.：这是他的药单"
+],
+"Do we need to leave now?": [
+"紧急情况下问是否要马上离开，比如去医院或撤离。",
+"“The ambulance is ten minutes away. Do we need to leave now?”",
+"“救护车还有十分钟，我们需要现在走吗？”",
+"Should we go now?：现在走吗\nShould we wait?：要等吗\nHow urgent is it?：有多急"
+],
+"She lives alone and doesn't drive.": [
+"向医护或社工说明老人独居且不开车，需要帮助。",
+"“Mum lives alone and doesn't drive. Who will take her home?”",
+"“妈妈独居，不开车，谁送她回家？”",
+"She has no one to help.：没人帮她\nShe can't get there herself.：她自己去不了\nShe needs transport.：她需要交通"
+],
+"Is now a good time to talk?": [
+"打电话时先确认对方方便说话。",
+"“Hi, it's Li from the job ad. Is now a good time to talk?”",
+"“你好，我是看到招聘广告的李，现在方便说话吗？”",
+"Have you got a minute?：有空吗\nAm I catching you at a bad time?：打扰你了吗\nCan I call later?：晚点打吗"
+],
+"I'm available Sunday to Thursday.": [
+"说明你能上班的时间。",
+"“What days can you work?” “I'm available Sunday to Thursday.”",
+"“你哪几天能上班？”“周日到周四都可以。”",
+"I can work…：我能上……\nI'm free on…：我……有空\nI'm flexible.：时间灵活"
+],
+"Is there any training at the start?": [
+"问新工作有没有入职培训。",
+"“Is there any training at the start?” “Yes, two buddy shifts.”",
+"“开始有培训吗？”“有，两个带班的班次。”",
+"induction：入职培训\nWill someone show me?：有人带我吗\non-the-job training：在岗培训"
+],
+"Can you tell me about a time…?": [
+"面试官要求你讲一次具体经历（行为面试题）。",
+"“Can you tell me about a time you solved a problem at work?”",
+"“讲讲你在工作中解决问题的一次经历？”",
+"Give me an example of…：举个……的例子\nDescribe a situation where…：描述一个……的情况\nSTAR method：情境-任务-行动-结果"
+],
+"My job was to…": [
+"回答面试题时说明你当时的任务。",
+"“My job was to calm the customer down and find a solution.”",
+"“我的任务是让顾客冷静并找到解决办法。”",
+"I was responsible for…：我负责……\nMy role was…：我的角色是……\nI had to…：我得……"
+],
+"I listened without interrupting.": [
+"讲述你处理冲突时采取的行动。",
+"“The customer was angry, so I listened without interrupting.”",
+"“顾客很生气，所以我没打断，一直听他说。”",
+"I stayed calm.：我保持冷静\nI let him finish.：让他说完\nI acknowledged his concern.：我承认他的担忧"
+],
+"And what was the result?": [
+"面试官追问结果，你也可以用来问别人。",
+"“And what was the result?” “He came back the next week.”",
+"“结果怎样？”“他下周又来了。”",
+"How did it turn out?：结果如何\nWhat happened in the end?：最后怎样\nThe outcome was…：结果是……"
+],
+"What would you do differently?": [
+"面试官问你反思，回答时说学到了什么。",
+"“What would you do differently?” “I'd ask my manager sooner.”",
+"“你会怎么改进？”“我会更早请示经理。”",
+"What did you learn?：你学到什么\nNext time, I'd…：下次我会……\nLooking back…：回想起来……"
+],
+"I need to provide more documents.": [
+"向政府部门说明需要补交材料。",
+"“I got a letter saying I need to provide more documents.”",
+"“我收到信说需要补交材料。”",
+"They asked for more information.：他们要更多信息\nupload documents：上传材料\nproof of…：……证明"
+],
+"What counts as…?": [
+"问某个词在规定里具体包括什么。",
+"“What counts as income? Do gifts count?”",
+"“什么算收入？礼物算吗？”",
+"Does … count?：……算吗\nWhat's included?：包括什么\nWhat do you mean by…?：你说的……指什么"
+],
+"I'm not good with computers.": [
+"说明自己电脑不熟，请求其他方式或帮助。",
+"“I'm not good with computers. Can I do it over the phone?”",
+"“我不太会用电脑，能电话办吗？”",
+"I'm not tech-savvy.：我不懂技术\nCan someone help me online?：有人能帮我上网办吗\nBe Connected：免费数字技能课"
+],
+"Can I get an extension?": [
+"请求延长期限。",
+"“I'm waiting on a letter from my bank. Can I get an extension?”",
+"“我在等银行的信，能延期吗？”",
+"Can I have more time?：能多给点时间吗\nextend the deadline：延期\nBy when?：到什么时候"
+],
+"I don't think it's correct.": [
+"质疑某个决定、账单或数字。",
+"“You've said I owe $800. I don't think it's correct.”",
+"“你说我欠 800，我觉得不对。”",
+"That doesn't seem right.：好像不对\nThere's a mistake.：有错\nCould you check again?：能再查吗"
+],
+"It's been counted twice.": [
+"指出同一笔钱或项目被重复计算。",
+"“My income's been counted twice. That's why it's so high.”",
+"“我的收入被算了两次，所以才这么高。”",
+"It's doubled up.：重复了\nduplicate：重复\ncounted once：只算一次"
+],
+"The brake pads are worn down.": [
+"修车师傅说刹车片磨损了。",
+"“The brake pads are worn down. They need replacing soon.”",
+"“刹车片磨损了，很快就需要换。”",
+"They need replacing.：需要换\nThe tyres are bald.：轮胎磨平了\nworn out：磨坏了"
+],
+"Which are urgent, and which can wait?": [
+"修车师傅列出很多问题时，问哪些紧急。",
+"“That's a long list. Which are urgent, and which can wait?”",
+"“单子好长，哪些紧急，哪些可以等？”",
+"What needs doing now?：什么现在必须做\nWhat's the priority?：哪个优先\nIs it safe to drive?：还能开吗"
+],
+"It's a safety issue.": [
+"说明某问题关系安全，不能拖。",
+"“You need to fix the brakes now. It's a safety issue.”",
+"“刹车要马上修，这关系安全。”",
+"It's dangerous.：危险\nIt's not roadworthy.：不符合上路标准\nDon't put it off.：别拖"
+],
+"Could you give me a written quote?": [
+"请对方提供书面报价再决定。",
+"“Could you give me a written quote before you start?”",
+"“开始前能给我书面报价吗？”",
+"How much will it cost?：多少钱\nan estimate：估价\nitemised quote：分项报价"
+],
+"I'd like to make a claim.": [
+"打电话给保险公司提出理赔。",
+"“Hi, I'd like to make a claim. My car was hit yesterday.”",
+"“你好，我要理赔，我的车昨天被撞了。”",
+"lodge a claim：提出理赔\nMy policy number is…：保单号是……\nHow do I claim?：怎么理赔"
+],
+"Someone drove into the back of my car.": [
+"说明被追尾。",
+"“I was stopped at the lights and someone drove into the back of my car.”",
+"“我在红灯停着，有人追尾了我。”",
+"I was rear-ended.：我被追尾\nHe hit me.：他撞了我\nIt wasn't my fault.：不是我的错"
+],
+"We exchanged details.": [
+"说明你和对方已交换联系方式和保险信息。",
+"“No one was hurt. We exchanged details.”",
+"“没人受伤，我们交换了信息。”",
+"I got his licence number.：我记了他驾照号\nI have his phone number.：我有他电话\nhis insurer：他的保险公司"
+],
+"He admitted it was his fault.": [
+"说明对方承认是他的责任。",
+"“He admitted it was his fault. I have it in a text.”",
+"“他承认是他的错，短信里有。”",
+"He said sorry.：他道歉了\nHe accepted liability.：他承担责任\nat fault：有过错"
+],
+"Will I get a hire car?": [
+"问理赔期间能不能租车代步。",
+"“I need a car for work. Will I get a hire car?”",
+"“我上班需要车，能给我租车吗？”",
+"replacement car：替代车\nIs it covered?：保险包吗\ncourtesy car：代步车"
+],
+"Could I ask a few quick questions?": [
+"看房或打电话时先问能不能问几个问题。",
+"“Could I ask a few quick questions about the unit?”",
+"“能问几个关于房子的小问题吗？”",
+"Do you mind if I ask…?：介意我问……吗\nJust a couple of questions.：就几个问题\nQuick question.：问个小问题"
+],
+"Does the rent include water?": [
+"问租金包不包括水费。",
+"“Does the rent include water?” “Water usage is extra.”",
+"“租金包括水费吗？”“用水另算。”",
+"Is electricity included?：包括电吗\nWhat bills do I pay?：我要付哪些账单\nAre there any other costs?：还有其他费用吗"
+],
+"Will that be fixed before we move in?": [
+"看房时发现问题，问入住前会不会修好。",
+"“The oven door's broken. Will that be fixed before we move in?”",
+"“烤箱门坏了，入住前能修好吗？”",
+"Can you get that repaired?：能修吗\nWho fixes that?：谁修\nPlease note it on the report.：请记在报告里"
+],
+"When will you make a decision?": [
+"申请租房或工作后问什么时候有结果。",
+"“When will you make a decision?” “By the end of the week.”",
+"“什么时候决定？”“周末前。”",
+"When will I hear back?：什么时候有消息\nHow long does it take?：要多久\nWill you call me?：会打电话给我吗"
+],
+"Is there anything I could improve?": [
+"申请被拒后问怎么改进，显得积极。",
+"“I understand. Is there anything I could improve for next time?”",
+"“我明白，下次有什么可以改进的吗？”",
+"Any feedback?：有反馈吗\nWhat could I do better?：我能做得更好吗\nWhy wasn't I successful?：为什么没成功"
+],
+"I'm flexible.": [
+"表示你在时间、条件上灵活。",
+"“When can you move in?” “I'm flexible. Any time this month.”",
+"“什么时候能入住？”“我都行，这个月随时。”",
+"Any time suits me.：随时都行\nI'm easy.：我都可以\nWhatever works for you.：你方便就行"
+],
+"I've always paid on time.": [
+"租房申请时说明自己从不拖欠租金。",
+"“I've always paid on time. You can check my rental history.”",
+"“我一直按时付款，可以查我的租房记录。”",
+"I've never missed a payment.：从没欠过\ngood rental history：良好租房记录\nreliable tenant：可靠租客"
+],
+"My agent can give a reference.": [
+"说明原中介可以为你提供推荐。",
+"“My agent can give a reference. Here's her number.”",
+"“我的中介可以提供推荐，这是她的电话。”",
+"referee：推荐人\nreference letter：推荐信\nYou can call my landlord.：可以打给我房东"
+],
+"My flight has been cancelled.": [
+"在机场柜台说航班取消了。",
+"“My flight has been cancelled. I need to get to Sydney today.”",
+"“我的航班取消了，我今天要去悉尼。”",
+"My flight's delayed.：航班延误\nI missed my connection.：我错过了转机\nrebook：改签"
+],
+"What are my options?": [
+"出问题时问有哪些选择。",
+"“My flight's cancelled. What are my options?”",
+"“航班取消了，我有哪些选择？”",
+"What can I do?：我能怎么办\nIs there another flight?：有别的航班吗\nCan I get a refund?：能退款吗"
+],
+"How long is the stopover?": [
+"问转机中途停留多久。",
+"“How long is the stopover in Singapore?” “Three hours.”",
+"“在新加坡转机停多久？”“三个小时。”",
+"layover：转机停留\nconnecting flight：转机航班\nDo I need to collect my bags?：要取行李吗"
+],
+"Will you provide accommodation?": [
+"航班取消要过夜时问航空公司管不管住宿。",
+"“The next flight is tomorrow. Will you provide accommodation?”",
+"“下一班是明天，你们提供住宿吗？”",
+"Is there a hotel voucher?：有酒店券吗\nWill you pay for meals?：包饭吗\nWho covers the cost?：谁承担费用"
+],
+"My suitcase didn't come out.": [
+"行李没从转盘出来，去行李柜台说。",
+"“My suitcase didn't come out. It's a black one with a red ribbon.”",
+"“我的行李箱没出来，是黑色系红丝带的。”",
+"My bag is missing.：我的包丢了\nlost luggage：行李遗失\nbaggage claim：行李提取处"
+],
+"Can I be reimbursed?": [
+"问自己垫付的费用能不能报销。",
+"“I had to buy clothes. Can I be reimbursed?”",
+"“我不得不买衣服，能报销吗？”",
+"Can I claim it back?：能报销吗\nWill you pay me back?：会还钱吗\nreimbursement：报销"
+],
+"Keep all your receipts.": [
+"提醒别人保留所有收据，方便报销或退税。",
+"“Keep all your receipts. You'll need them for the claim.”",
+"“把所有收据留好，理赔要用。”",
+"Hang on to the receipts.：留好收据\nproof of payment：付款凭证\nTake photos of them.：拍照留存"
+],
+"I'm calling about registration.": [
+"打电话给体育俱乐部问报名。registration 这里指报名注册。",
+"“Hi, I'm calling about registration for the under-10s soccer.”",
+"“你好，我想问 10 岁以下足球的报名。”",
+"I'd like to sign up.：我想报名\nHow do I register?：怎么报名\nIs it still open?：还开放吗"
+],
+"The season runs from April to August.": [
+"说明赛季或课程的时间段。",
+"“The season runs from April to August, with games on Saturdays.”",
+"“赛季从四月到八月，周六比赛。”",
+"It starts in… and ends in…：……开始……结束\nterm：学期\nevery Saturday：每周六"
+],
+"What's a…?": [
+"听到不认识的名词时直接问。",
+"“You'll need shin pads.” “What's a shin pad?”",
+"“你需要护腿板。”“护腿板是什么？”",
+"What does … mean?：……是什么意思\nI don't know that word.：我不认识这个词\nCan you show me?：能给我看看吗"
+],
+"There's a kid in trouble out there.": [
+"在海滩发现有孩子遇险，马上告诉救生员。",
+"“There's a kid in trouble out there, near the rocks!”",
+"“那边有个孩子有危险，在礁石附近！”",
+"Someone's drowning!：有人溺水\nHe needs help!：他需要帮助\nCall the lifeguard!：叫救生员"
+],
+"He's going under.": [
+"说某人正在往下沉，情况紧急。",
+"“Quick! He's going under!”",
+"“快！他在往下沉！”",
+"He's struggling.：他在挣扎\nHe can't swim.：他不会游泳\nHe's waving for help.：他在挥手求救"
+],
+"We'd love to!": [
+"热情接受邀请。",
+"“Would you like to come for dinner on Sunday?” “We'd love to!”",
+"“周日来吃晚饭吗？”“我们很乐意！”",
+"That sounds lovely.：听起来很好\nCount us in.：算我们一份\nThanks, we'll be there.：谢谢，我们会去"
+],
+"Thanks for thinking of us.": [
+"感谢别人邀请或想到你们。",
+"“Thanks for thinking of us. We'd love to come.”",
+"“谢谢你想着我们，我们很乐意来。”",
+"That's so kind.：你真好\nHow thoughtful.：真贴心\nWe appreciate it.：感谢"
+],
+"Should we bring anything?": [
+"受邀后问要带什么。",
+"“Should we bring anything?” “Maybe a dessert?”",
+"“我们要带什么吗？”“带个甜点吧？”",
+"Can we bring something?：我们带点什么吧\nWhat can we bring?：能带什么\nIs it BYO?：要自带酒水吗"
+],
+"We're really looking forward to it.": [
+"表示很期待活动。",
+"“See you Saturday!” “We're really looking forward to it.”",
+"“周六见！”“我们很期待。”",
+"Can't wait!：等不及了\nSee you then!：到时见\nIt'll be great.：一定很棒"
+],
+"It's a bit like Christmas here.": [
+"向澳洲朋友解释春节等节日时类比。",
+"“Lunar New Year? It's a bit like Christmas here. Everyone goes home.”",
+"“春节？有点像这里的圣诞节，大家都回家。”",
+"It's similar to…：类似……\nIt's our biggest holiday.：是我们最大的节日\nIt's like…：就像……"
+],
+"They stand for wealth.": [
+"解释某个象征代表什么。stand for 表示代表。",
+"“Why oranges?” “They stand for wealth and good luck.”",
+"“为什么是橘子？”“它们代表财富和好运。”",
+"They represent…：它们代表……\nIt means…：意思是……\nIt's a symbol of…：是……的象征"
+],
+"It sounds like the word for…": [
+"解释中文谐音的文化习俗。",
+"“Why fish? It sounds like the word for 'surplus'.”",
+"“为什么吃鱼？因为听起来像‘余’。”",
+"It's a pun.：是双关\nIt rhymes with…：和……押韵\nIt's a play on words.：文字游戏"
+],
+"You're welcome to join us.": [
+"邀请别人一起参加你们的活动。",
+"“We're having dumplings on Saturday. You're welcome to join us.”",
+"“我们周六包饺子，欢迎你来。”",
+"Come along!：来吧\nFeel free to come.：随便来\nThe more the merrier.：人越多越热闹"
+],
+"I've just moved over from…": [
+"新同事介绍自己刚从别的部门或地方调来。",
+"“Hi, I'm Wen. I've just moved over from the Sydney office.”",
+"“你好，我是文，刚从悉尼办公室调过来。”",
+"I've transferred from…：我从……调来\nI used to work in…：我以前在……\nI'm new to the team.：我是团队新人"
+],
+"I looked after payroll.": [
+"介绍以前负责的工作。look after 表示负责。",
+"“In my last job, I looked after payroll for 200 staff.”",
+"“上份工作我负责 200 名员工的工资。”",
+"I was in charge of…：我负责……\nI handled…：我处理……\nI managed…：我管理……"
+],
+"I'll be handling…": [
+"告诉新同事你接下来负责什么。",
+"“I'll be handling all the supplier invoices from now on.”",
+"“从现在起我负责所有供应商发票。”",
+"I'm looking after…：我负责……\nI'm taking over…：我接手……\nSend … to me.：……发给我"
+],
+"Please bear with me.": [
+"刚上手或出问题时请别人耐心。",
+"“I'm still learning the system, so please bear with me.”",
+"“我还在学这个系统，请多包涵。”",
+"Thanks for your patience.：谢谢耐心\nGive me a moment.：给我一点时间\nI'm still new.：我还是新人"
+],
+"Just flag it with me.": [
+"告诉同事有问题就告诉你。flag 表示提出、标记。",
+"“If anything looks wrong, just flag it with me.”",
+"“如果有什么不对，就告诉我。”",
+"Let me know.：告诉我\nGive me a shout.：叫我一声\nBring it to my attention.：提醒我"
+],
+"I'm an experienced…": [
+"面试或自我介绍时说自己是有经验的某职业。",
+"“I'm an experienced aged care worker with a Cert III.”",
+"“我是有经验的养老护理员，有三级证书。”",
+"I've worked as a … for years.：我做……多年\nI'm qualified in…：我有……资格\na seasoned…：老练的……"
+],
+"One thing I'm proud of is…": [
+"面试时讲自己的成就。",
+"“One thing I'm proud of is training ten new staff.”",
+"“我很自豪的一件事是培训了十名新员工。”",
+"My biggest achievement was…：最大成就是……\nI'm really proud that…：我很自豪……\nA highlight was…：亮点是……"
+],
+"I reduced … by thirty per cent.": [
+"用数字说明工作成果。",
+"“I reduced waste by thirty per cent in six months.”",
+"“我六个月内把浪费减少了 30%。”",
+"I increased … by…：我把……提高了……\nI saved…：我节省了……\nI cut costs.：我降低了成本"
+],
+"I work well under pressure.": [
+"面试时说自己压力下也能做好。",
+"“I work well under pressure. Christmas rush was my busiest time.”",
+"“我抗压能力强，圣诞高峰是我最忙的时候。”",
+"I stay calm in a crisis.：危机中保持冷静\nI handle stress well.：我能应对压力\nI meet deadlines.：我能按时完成"
+],
+"I'm happy to do extra training.": [
+"面试时表示愿意接受培训。",
+"“I haven't used that software, but I'm happy to do extra training.”",
+"“我没用过那个软件，但我愿意接受额外培训。”",
+"I'm keen to learn.：我乐于学习\nI'll pick it up quickly.：我会很快上手\nI can do a course.：我可以上课"
+],
+"I can see where you're coming from.": [
+"讨论时先表示理解对方立场。",
+"“I can see where you're coming from, but I see it differently.”",
+"“我理解你的出发点，但我看法不同。”",
+"I understand your point.：我理解你的观点\nI hear you.：我明白\nThat makes sense.：有道理"
+],
+"I'm not sure that's the best answer.": [
+"委婉地反对对方的方案。",
+"“Cutting staff? I'm not sure that's the best answer.”",
+"“裁员？我不确定那是最好的办法。”",
+"I have my doubts.：我有疑虑\nMaybe there's another way.：也许有别的办法\nI'm not convinced.：我不太信服"
+],
+"What if we tried…?": [
+"提出替代方案。",
+"“What if we tried a four-day week instead?”",
+"“如果我们试试四天工作制呢？”",
+"How about…?：……怎么样\nCould we try…?：我们能试……吗\nAnother option is…：另一个选择是……"
+],
+"That's a fair point.": [
+"承认对方说得有道理。",
+"“It'll cost more at first.” “That's a fair point.”",
+"“一开始会花更多钱。”“说得有道理。”",
+"Good point.：好观点\nTrue.：确实\nYou're right.：你说得对"
+],
+"Maybe the first step is…": [
+"建议先从某一步开始。",
+"“Maybe the first step is to talk to the team.”",
+"“也许第一步是和团队谈谈。”",
+"Let's start with…：先从……开始\nFirst, we could…：首先可以……\nTo begin with…：首先……"
+],
+"I want the best for her, and so do I.": [
+"家庭讨论中强调双方目标一致。（对话中两人接话：一人说“我想给她最好的”，另一人说“我也是”。）",
+"“I want the best for her.” “And so do I. We just disagree on how.”",
+"“我想给她最好的。”“我也是，我们只是方法不同。”",
+"We both want…：我们都想……\nWe're on the same side.：我们是一边的\nSame here.：我也是"
+],
+"Let's look at the whole picture.": [
+"讨论时提议全面考虑。",
+"“Before we decide, let's look at the whole picture.”",
+"“决定之前，我们全面看一下。”",
+"Let's see the big picture.：看大局\nLet's consider everything.：全面考虑\nall the pros and cons：所有利弊"
+],
+"It's an investment in her future.": [
+"说某笔开支是为未来投资，比如学费。",
+"“Tutoring is expensive, but it's an investment in her future.”",
+"“补习很贵，但这是对她未来的投资。”",
+"It'll pay off.：会有回报的\nIt's worth it.：值得\nlong-term benefit：长期好处"
+],
+"On average, yes. But…": [
+"承认普遍情况，再指出例外。",
+"“Uni grads earn more?” “On average, yes. But trades pay well too.”",
+"“大学毕业赚得多？”“平均来说是，但技工也赚得不错。”",
+"Generally, yes, but…：一般是，但……\nUsually, but…：通常，但……\nIn most cases…：大多数情况……"
+],
+"Let's decide together.": [
+"家庭或团队中提议一起做决定。",
+"“It's her life too. Let's decide together with her.”",
+"“这也是她的人生，我们和她一起决定吧。”",
+"Let's talk it through.：一起商量\nWe'll agree as a family.：全家一起定\nLet's make a joint decision.：共同决定"
+],
+"Can I just jump in there?": [
+"会议中礼貌地插话。",
+"“Can I just jump in there? I think the date's wrong.”",
+"“我能插一句吗？我觉得日期错了。”",
+"Sorry to interrupt.：抱歉打断\nCan I add something?：能补充吗\nIf I may…：如果可以……"
+],
+"When you say …, does that include…?": [
+"澄清对方说的范围。",
+"“When you say 'staff', does that include casuals?”",
+"“你说‘员工’，包括临时工吗？”",
+"Does that cover…?：包括……吗\nJust to clarify…：澄清一下……\nWhat exactly do you mean by…?：……具体指什么"
+],
+"Just to make sure I've got it…": [
+"复述确认理解正确。",
+"“Just to make sure I've got it, the deadline is now the 15th?”",
+"“确认一下我理解对了，截止日期改成 15 号？”",
+"So what you're saying is…：你是说……\nLet me check…：我确认一下……\nIf I understand correctly…：如果我理解对的话……"
+],
+"Can I add something?": [
+"会议中想补充观点。",
+"“Can I add something? We should also tell the clients.”",
+"“我能补充一点吗？我们也应该通知客户。”",
+"I'd like to add…：我想补充……\nOne more thing…：还有一点……\nJust to build on that…：接着说……"
+],
+"Let's add that to the action items.": [
+"把讨论出的任务加到待办清单。",
+"“Good idea. Let's add that to the action items.”",
+"“好主意，加到待办事项里。”",
+"Let's note that down.：记下来\nWho's taking that on?：谁负责\nto-do list：待办清单"
+],
+"I'd like to propose…": [
+"会议中正式提出建议。",
+"“I'd like to propose a three-month trial.”",
+"“我提议试行三个月。”",
+"I suggest…：我建议……\nMy proposal is…：我的提议是……\nWhat if we…?：如果我们……"
+],
+"What's the reasoning behind it?": [
+"问某个决定的理由。",
+"“We're changing the roster.” “What's the reasoning behind it?”",
+"“我们要改排班。”“背后的理由是什么？”",
+"Why is that?：为什么\nWhat's the reason?：原因是\nCan you explain the thinking?：能解释一下思路吗"
+],
+"That's a valid concern.": [
+"承认对方的担忧合理。",
+"“It might affect safety.” “That's a valid concern.”",
+"“可能影响安全。”“这个担忧合理。”",
+"Fair point.：有道理\nI understand your worry.：我理解你的担心\nGood question.：好问题"
+],
+"If there's any increase, we stop the trial.": [
+"提出保障条件，让对方放心。",
+"“We'll track complaints. If there's any increase, we stop the trial.”",
+"“我们会跟踪投诉，如果有增加就停止试行。”",
+"We'll pull the plug if…：如果……就叫停\nWe'll review it.：我们会评估\nThere's a safety net.：有保障"
+],
+"I'll report back at the end of each month.": [
+"承诺定期汇报进展。",
+"“I'll report back at the end of each month with the numbers.”",
+"“我每月底汇报数据。”",
+"I'll keep you updated.：我会随时更新\nI'll send a monthly update.：每月发更新\nI'll let you know how it goes.：告诉你进展"
+],
+"I wanted to talk about my hours.": [
+"和上司谈工作时间。",
+"“Have you got a minute? I wanted to talk about my hours.”",
+"“有空吗？我想谈谈我的工作时间。”",
+"Can we discuss my roster?：能谈排班吗\nI'd like to change my hours.：想改工作时间\nAbout my shifts…：关于我的班……"
+],
+"Would it be possible for me to…?": [
+"非常礼貌地提出请求。",
+"“Would it be possible for me to start at 9:30 on Mondays?”",
+"“周一我能九点半开始吗？”",
+"Could I…?：我能……吗\nIs there any chance…?：有可能……吗\nWould you consider…?：你会考虑……吗"
+],
+"Let's try it and see how it goes.": [
+"同意试行某安排。",
+"“OK, let's try it and see how it goes for a month.”",
+"“好，先试一个月看看。”",
+"Let's give it a go.：试试吧\nWe'll review it later.：以后再评估\nLet's trial it.：试行"
+],
+"Thanks for being flexible.": [
+"感谢上司或同事通融。",
+"“Thanks for being flexible. It really helps with the kids.”",
+"“谢谢你通融，对带孩子帮助很大。”",
+"Thanks for understanding.：谢谢理解\nI appreciate it.：感谢\nThat means a lot.：意义很大"
+],
+"I wanted to be upfront with you.": [
+"坦诚相告一件敏感的事。upfront 表示坦率。",
+"“I wanted to be upfront with you. I've been offered another job.”",
+"“我想坦白告诉你，有人给我提供了另一份工作。”",
+"To be honest…：说实话……\nI'll be straight with you.：我直说\nI didn't want to hide it.：我不想瞒你"
+],
+"I've received a job offer.": [
+"告诉现任老板你收到别家的工作邀请。",
+"“I've received a job offer with a higher salary.”",
+"“我收到了一份薪水更高的工作邀请。”",
+"I've been offered a job.：有人给我工作\nAnother company approached me.：另一家公司找我\nI'm considering it.：我在考虑"
+],
+"My role has grown quite a bit.": [
+"谈加薪时说明职责增加了很多。",
+"“Since I started, my role has grown quite a bit.”",
+"“从我入职到现在，我的职责增加了很多。”",
+"I'm doing more than before.：比以前做得多\nI've taken on more.：承担更多\nMy responsibilities have increased.：责任增加了"
+],
+"What would it take for you to stay?": [
+"老板挽留员工时问。",
+"“We don't want to lose you. What would it take for you to stay?”",
+"“我们不想失去你，怎样你才愿意留下？”",
+"How can we keep you?：怎么留住你\nIs there anything we can do?：我们能做什么\nCan we match the offer?：我们能给一样的吗"
+],
+"I'd really appreciate hearing back.": [
+"礼貌地请对方尽快答复。",
+"“I need to answer by Friday, so I'd really appreciate hearing back.”",
+"“我得周五前答复，所以很希望能收到你的回复。”",
+"Please let me know by…：请在……前告诉我\nI look forward to your reply.：期待回复\nWhen can you let me know?：什么时候能告诉我"
+],
+"There's a mistake on my payslip.": [
+"发现工资单有错，告诉工资部门。",
+"“There's a mistake on my payslip. My overtime isn't there.”",
+"“我的工资单有错，加班费没算。”",
+"I've been underpaid.：少付了我\nSomething's missing.：少了东西\nCould you check it?：能查一下吗"
+],
+"I was paid the normal rate.": [
+"说明本该按加班或节假日费率，却按普通费率付。",
+"“I worked Sunday, but I was paid the normal rate.”",
+"“我周日上班了，但只按普通费率付。”",
+"penalty rates：加班／节假日费率\ntime and a half：1.5 倍工资\npublic holiday rate：公众假期费率"
+],
+"My boss cut my hours.": [
+"说老板削减了你的工时。",
+"“My boss cut my hours from 30 to 10 without warning.”",
+"“我老板没通知就把我工时从 30 减到 10。”",
+"I've lost shifts.：班被砍了\nreduced hours：工时减少\nI'm not getting enough work.：活不够"
+],
+"I asked about my unpaid super.": [
+"说你询问过未缴的养老金。super 是澳洲强制养老金。",
+"“I asked about my unpaid super, and then my hours were cut.”",
+"“我问了没缴的养老金，之后我的工时就被砍了。”",
+"superannuation：养老金\nMy super hasn't been paid.：养老金没缴\nCheck on myGov.：在 myGov 查"
+],
+"My contract says a minimum of 25 hours.": [
+"用合同条款维护自己的权利。",
+"“My contract says a minimum of 25 hours a week.”",
+"“我的合同写着每周最少 25 小时。”",
+"It's in my contract.：合同里写了\nguaranteed hours：保证工时\nAccording to my agreement…：根据协议……"
+],
+"Keep your rosters and payslips.": [
+"提醒别人保留排班和工资单作为证据。",
+"“Keep your rosters and payslips. Fair Work may ask for them.”",
+"“保留好排班表和工资单，公平工作委员会可能要。”",
+"Keep records.：留记录\nTake screenshots.：截图\nFair Work Ombudsman：公平工作申诉专员"
+],
+"I'm honoured to say a few words.": [
+"正式场合致辞开场。",
+"“Good evening, everyone. I'm honoured to say a few words tonight.”",
+"“大家晚上好，很荣幸今晚讲几句。”",
+"It's a privilege to…：很荣幸……\nThank you for having me.：谢谢邀请\nI'd like to say a few words.：我想说几句"
+],
+"We've never forgotten that.": [
+"致辞中说某段恩情一直铭记。",
+"“This town welcomed us thirty years ago. We've never forgotten that.”",
+"“这个镇三十年前接纳了我们，我们从未忘记。”",
+"We'll always remember…：永远记得……\nIt stayed with us.：我们一直记着\nWe're forever grateful.：永远感激"
+],
+"Be proud of how far you've come.": [
+"鼓励毕业生、新公民回顾自己的进步。",
+"“To all our graduates: be proud of how far you've come.”",
+"“各位毕业生：为你们走了这么远而自豪吧。”",
+"Look how far you've come.：看你走了多远\nYou should be proud.：你该自豪\nWell done, everyone.：大家做得好"
+],
+"It doesn't mean forgetting where we came from.": [
+"入籍、融入新文化时说不忘根本。",
+"“Becoming Australian doesn't mean forgetting where we came from.”",
+"“成为澳洲人并不意味着忘记我们的根。”",
+"We keep our culture.：保留我们的文化\nWe carry both.：两者兼有\nRemember your roots.：不忘根本"
+],
+"Congratulations to everyone here today.": [
+"典礼致辞结束时祝贺所有人。",
+"“Congratulations to everyone here today. Welcome, new citizens!”",
+"“恭喜今天在场的每一位，欢迎新公民！”",
+"Well done, all.：大家都很棒\nEnjoy the day!：享受今天\nCheers to you all!：敬大家"
+],
+"Thanks for seeing me.": [
+"正式会面开始时感谢对方接见。",
+"“Thanks for seeing me. I know you're busy.”",
+"“谢谢你见我，我知道你很忙。”",
+"Thanks for your time.：谢谢你的时间\nI appreciate the meeting.：感谢会面\nThanks for having me.：谢谢邀请"
+],
+"I'm here about…": [
+"说明来访目的。",
+"“I'm here about the new bus route. It affects our street.”",
+"“我是为新公交线路来的，它影响我们街道。”",
+"I've come to talk about…：我来谈……\nIt's regarding…：是关于……\nThe reason I'm here is…：我来的原因是……"
+],
+"What are you asking for?": [
+"会谈时对方请你直接说出诉求。",
+"“I understand the problem. What are you asking for?”",
+"“我理解问题，你们的诉求是什么？”",
+"What do you want us to do?：你想让我们怎么做\nWhat's your request?：你的请求是\nWhat outcome do you want?：想要什么结果"
+],
+"We're not against development.": [
+"社区会议上说明你们不是一味反对，而是有具体担忧。",
+"“We're not against development. We just want it done safely.”",
+"“我们不反对开发，只是希望安全地进行。”",
+"We're not saying no.：我们不是说不\nWe support growth, but…：我们支持发展，但……\nOur concern is…：我们担心的是……"
+],
+"I'm at my wits' end.": [
+"说自己已经束手无策、快崩溃了。",
+"“He won't put his phone down. I'm at my wits' end.”",
+"“他不肯放下手机，我没办法了。”",
+"I don't know what to do.：我不知道怎么办\nI've tried everything.：什么都试过了\nI'm fed up.：我受够了"
+],
+"I know the feeling.": [
+"表示你也有同样的经历和感受。",
+"“Teenagers are so hard!” “I know the feeling.”",
+"“青少年太难管了！”“我懂那种感觉。”",
+"Same here.：我也是\nTell me about it.：可不是嘛\nI've been there.：我经历过"
+],
+"We agreed on some rules.": [
+"说明家里定了规矩。",
+"“We agreed on some rules: no phones at dinner.”",
+"“我们定了一些规矩：吃饭不看手机。”",
+"We set some rules.：我们定了规矩\nhouse rules：家规\nscreen time limits：屏幕时间限制"
+],
+"Kids copy what we do, not what we say.": [
+"说明以身作则的道理。",
+"“If we're always on our phones, well, kids copy what we do, not what we say.”",
+"“如果我们老看手机，孩子学的是我们做的，不是我们说的。”",
+"Lead by example.：以身作则\nPractise what you preach.：言行一致\nActions speak louder than words.：行动胜于言语"
+],
+"I'm not sure it's that dramatic.": [
+"讨论中委婉地说对方说得太夸张。",
+"“Phones are ruining kids.” “I'm not sure it's that dramatic.”",
+"“手机正在毁掉孩子。”“我不确定有那么严重。”",
+"That's a bit extreme.：有点极端\nIt's not that bad.：没那么糟\nYou're exaggerating a bit.：你有点夸张"
+],
+"Look at what happened with…": [
+"用实例支持论点。",
+"“Look at what happened with the old library. It closed in a year.”",
+"“看看老图书馆的例子，一年就关了。”",
+"Take … for example.：以……为例\nRemember when…?：还记得……吗\nJust like…：就像……"
+],
+"Not exactly.": [
+"部分不同意对方的理解。",
+"“So you want to ban phones?” “Not exactly. Just limit them.”",
+"“所以你想禁手机？”“不完全是，只是限制。”",
+"Not quite.：不太是\nThat's not what I meant.：不是那个意思\nSort of, but…：有点，但……"
+],
+"On the other hand, …": [
+"讨论时提出另一面。",
+"“Phones are distracting. On the other hand, they help with homework.”",
+"“手机让人分心。另一方面，也能帮助做作业。”",
+"However…：然而……\nThen again…：话说回来……\nBut…：但是……"
+],
+"I'd like to report a stolen bike.": [
+"去警察局或打 Policelink 报自行车被偷。",
+"“I'd like to report a stolen bike. It was taken from the station.”",
+"“我要报自行车被偷，在车站被偷的。”",
+"My bike was stolen.：我的自行车被偷了\nPolicelink 131 444：非紧急报警\nreport online：网上报案"
+],
+"It was locked to the bike rack.": [
+"说明车当时锁在车架上。",
+"“It was locked to the bike rack outside the library.”",
+"“它锁在图书馆外面的车架上。”",
+"I locked it up.：我锁好了\nThe lock was cut.：锁被剪了\nIt was chained to…：锁在……上"
+],
+"Can you describe it?": [
+"警察请你描述失物或嫌疑人。",
+"“Can you describe it?” “It's a blue mountain bike with a black seat.”",
+"“能描述一下吗？”“蓝色山地车，黑座垫。”",
+"What does it look like?：长什么样\nAny distinguishing features?：有什么特征\nWhat colour was it?：什么颜色"
+],
+"Can I see your driver's licence?": [
+"警察拦车时要求出示驾照。",
+"“Good afternoon. Can I see your driver's licence, please?”",
+"“下午好，请出示你的驾照。”",
+"Licence, please.：请出示驾照\nDo you know why I stopped you?：知道为什么拦你吗\nStep out of the car.：请下车"
+],
+"Your brake light isn't working.": [
+"警察告诉你车的刹车灯坏了。",
+"“Your brake light isn't working. You'll need to get it fixed.”",
+"“你的刹车灯坏了，要修一下。”",
+"Your tail light is out.：尾灯不亮\ndefect notice：车辆缺陷通知\nGet it fixed within…：……内修好"
+],
+"I'll get it fixed straight away.": [
+"答应马上修好或处理。",
+"“Your brake light's out.” “Sorry, I'll get it fixed straight away.”",
+"“你的刹车灯坏了。”“抱歉，我马上修。”",
+"I'll sort it out today.：今天处理\nI'll take it to a mechanic.：我送去修车厂\nRight away.：马上"
+],
+"He was wearing a grey hoodie.": [
+"向警察描述嫌疑人穿着。hoodie 是连帽卫衣。",
+"“He was tall and he was wearing a grey hoodie.”",
+"“他很高，穿着灰色连帽卫衣。”",
+"He had on…：他穿着……\njeans / a cap：牛仔裤／帽子\nHe was about 20.：他大约 20 岁"
+],
+"It started with five-two-four.": [
+"记得车牌或电话的部分号码时说。",
+"“I didn't get the whole number plate. It started with five-two-four.”",
+"“我没看到完整车牌，开头是 524。”",
+"It began with…：开头是……\nI only saw part of it.：只看到一部分\nI think it was…：我觉得是……"
+],
+"How long can I borrow books for?": [
+"在图书馆问借书期限。",
+"“How long can I borrow books for?” “Three weeks.”",
+"“书能借多久？”“三周。”",
+"What's the loan period?：借期多长\nWhen are they due?：什么时候还\nHow many can I borrow?：能借几本"
+],
+"You can renew them online.": [
+"图书馆员告诉你可以网上续借。",
+"“You can renew them online or in the app.”",
+"“你可以在网上或 App 里续借。”",
+"extend the loan：延长借期\nrenew：续借\nreserve a book：预约书"
+],
+"I'm afraid I've lost one.": [
+"告诉图书馆你丢了一本书。I'm afraid 让坏消息更委婉。",
+"“I'm afraid I've lost one of the books. What should I do?”",
+"“恐怕我丢了一本书，我该怎么办？”",
+"I can't find it.：我找不到\nIt's missing.：不见了\nDo I need to pay?：要赔钱吗"
+],
+"If it doesn't turn up…": [
+"说如果东西最终找不到怎么办。turn up 表示出现。",
+"“If it doesn't turn up in two weeks, you'll need to pay for it.”",
+"“如果两周内还没找到，你要赔。”",
+"If you can't find it…：如果找不到……\nIf it's still missing…：如果还丢着……\nIf it shows up…：如果找到了……"
+],
+"How does printing work here?": [
+"在图书馆问怎么打印。",
+"“How does printing work here?” “Log in, send it, then pay at the machine.”",
+"“这里怎么打印？”“登录、发送，然后在机器上付钱。”",
+"Can I print here?：能打印吗\nHow much per page?：一页多少钱\nIs there a scanner?：有扫描仪吗"
+],
+"I need some documents certified.": [
+"需要有人（如 JP）认证复印件。",
+"“I need some documents certified. Is there a JP here?”",
+"“我有些文件要认证，这里有太平绅士吗？”",
+"certified copy：认证复印件\nJustice of the Peace：太平绅士\nwitness a document：见证文件"
+],
+"Could you add my name to the list?": [
+"活动报名、候补时请对方加上你的名字。",
+"“The class is full? Could you add my name to the list?”",
+"“课满了？能把我名字加到名单上吗？”",
+"Put me on the waitlist.：把我放候补\nSign me up.：帮我报名\nLet me know if a spot opens.：有位置告诉我"
+],
+"I'm calling about the car you've advertised.": [
+"打电话给卖家问广告上的二手车。",
+"“Hi, I'm calling about the car you've advertised on Marketplace.”",
+"“你好，我想问你在网上发布的那辆车。”",
+"I saw your ad.：我看到你的广告\nAbout the Corolla…：关于那辆卡罗拉……\nIs it still for sale?：还卖吗"
+],
+"Is it still available?": [
+"问商品是否还没卖掉。",
+"“Is it still available?” “Yes, a few people have asked.”",
+"“还在吗？”“在，有几个人问过。”",
+"Is it still for sale?：还卖吗\nHas it sold?：卖了吗\nCan I come and see it?：能来看吗"
+],
+"How many kilometres has it done?": [
+"问二手车跑了多少公里。",
+"“How many kilometres has it done?” “About 120,000.”",
+"“跑了多少公里？”“大约 12 万。”",
+"What are the kms?：多少公里\nodometer：里程表\nlow kms：里程少"
+],
+"Has it ever been in an accident?": [
+"问二手车有没有出过事故。",
+"“Has it ever been in an accident?” “Just a small scratch.”",
+"“出过事故吗？”“只有一点划痕。”",
+"Any damage?：有损伤吗\nHas it been repaired?：修过吗\nwritten-off：报废过"
+],
+"Do you mind if I look under the bonnet?": [
+"看车时要求打开引擎盖检查。bonnet 是澳洲说法，美式是 hood。",
+"“Do you mind if I look under the bonnet?”",
+"“介意我看看引擎盖下面吗？”",
+"Can I check the engine?：能看发动机吗\nhood：引擎盖（美式）\nboot：后备箱"
+],
+"Could I take it for a test drive?": [
+"要求试驾。",
+"“Could I take it for a test drive around the block?”",
+"“能在附近试驾一下吗？”",
+"Can I drive it?：能开一下吗\ntest-drive：试驾\nBring your licence.：带驾照"
+],
+"It pulls to the left when I brake.": [
+"试驾发现刹车时车往左偏。",
+"“It pulls to the left when I brake. Is that the alignment?”",
+"“刹车时往左偏，是定位问题吗？”",
+"It vibrates.：车抖\nIt makes a noise.：有异响\nIt feels loose.：感觉松"
+],
+"Is the rego current?": [
+"问二手车的注册是否有效。rego 是 registration 的澳洲简称。",
+"“Is the rego current?” “Yes, until June.”",
+"“注册还有效吗？”“有，到六月。”",
+"registration：车辆注册\nHow long's left on the rego?：注册还剩多久\nroadworthy certificate：车况合格证"
+],
+"I've found a few things.": [
+"检查后说发现了一些问题，为砍价做铺垫。",
+"“I've found a few things. The tyres are worn and there's an oil leak.”",
+"“我发现了几个问题，轮胎磨损，还漏油。”",
+"There are some issues.：有些问题\nIt needs some work.：需要修\nI noticed…：我注意到……"
+],
+"Would you take…?": [
+"砍价时问对方能否接受某个价格。",
+"“Would you take $8,000?” “Make it $8,500.”",
+"“8000 卖吗？”“8500 吧。”",
+"Would you accept…?：……能接受吗\nWhat's your lowest?：最低多少\nIs the price negotiable?：能商量吗"
+],
+"How about…?": [
+"砍价或提议时提出一个数字或方案。",
+"“How about $8,200, cash today?”",
+"“8200 怎么样，今天付现？”",
+"What about…?：……怎么样\nLet's meet in the middle.：折中吧\nI can do…：我能出……"
+],
+"I'd prefer to pay by bank transfer.": [
+"大额交易说想用银行转账，不带现金。",
+"“I'd prefer to pay by bank transfer. It's safer.”",
+"“我更想用银行转账，更安全。”",
+"Can I pay by transfer?：能转账吗\nI don't carry that much cash.：不带那么多现金\nPayID：PayID 转账"
+],
+"I'm interested in doing an English course.": [
+"去 TAFE 或学校咨询英语课程。",
+"“Hi, I'm interested in doing an English course.”",
+"“你好，我想上英语课。”",
+"I'd like to enrol in…：我想报名……\nI want to study English.：我想学英语\nAMEP：成人移民英语项目"
+],
+"Can you tell me about the options?": [
+"请对方介绍可选的课程或方案。",
+"“Can you tell me about the options? Day or evening?”",
+"“能介绍一下选择吗？白天还是晚上？”",
+"What are the choices?：有哪些选择\nWhat do you offer?：你们有什么\nWhat's available?：有什么"
+],
+"You might be eligible for…": [
+"工作人员告诉你可能有资格享受免费或补贴课程。",
+"“You might be eligible for free classes through AMEP.”",
+"“你可能有资格通过 AMEP 上免费课。”",
+"You could qualify for…：你可能符合……\nsubsidised：补贴的\nfee-free：免学费"
+],
+"Are there evening classes?": [
+"上班族问有没有晚上的课。",
+"“I work during the day. Are there evening classes?”",
+"“我白天上班，有晚上的课吗？”",
+"Are there online classes?：有网课吗\nweekend classes：周末课\npart-time study：兼职学习"
+],
+"I don't think I can finish by Friday.": [
+"告诉老师或上司你可能赶不上期限。",
+"“I'm sorry, I don't think I can finish by Friday.”",
+"“抱歉，我觉得周五前完不成。”",
+"I need more time.：需要更多时间\nCould I have an extension?：能延期吗\nI'm running behind.：我进度落后"
+],
+"Could you explain it again?": [
+"没听懂，请对方再解释一次。",
+"“Sorry, could you explain it again? I missed the second part.”",
+"“抱歉，能再解释一遍吗？第二部分我没听懂。”",
+"One more time?：再一次\nI didn't follow.：我没跟上\nCould you go over it again?：能再讲一遍吗"
+],
+"I appreciate you offering, but…": [
+"礼貌地谢绝别人的帮忙提议。",
+"“I appreciate you offering, but I'd like to try it myself first.”",
+"“谢谢你愿意帮忙，但我想先自己试试。”",
+"Thanks, but…：谢谢，但……\nThat's kind, but…：你好意，但……\nI'll let you know if I need help.：需要时告诉你"
+],
+"That's frustrating.": [
+"对别人的困难表示理解。",
+"“The group didn't do their part.” “That's frustrating.”",
+"“小组其他人没做他们的部分。”“真让人沮丧。”",
+"That must be hard.：一定很难\nI can imagine.：我能想象\nHow annoying.：真烦"
+],
+"Let's split it into three parts.": [
+"建议把任务分成几部分。",
+"“It's a big job. Let's split it into three parts.”",
+"“这活很大，我们分成三部分吧。”",
+"Let's divide it up.：分一下\nEach person does one.：每人做一部分\nBreak it down.：拆开"
+],
+"I'd like to book a check-up and clean.": [
+"打电话给牙医预约检查和洗牙。",
+"“Hi, I'd like to book a check-up and clean, please.”",
+"“你好，我想预约检查和洗牙。”",
+"a scale and clean：洗牙\nroutine check-up：常规检查\nIs there anything this week?：这周有空吗"
+],
+"This is my first time.": [
+"第一次来诊所、店里时说明。",
+"“This is my first time here. Do I need to fill in a form?”",
+"“我第一次来，需要填表吗？”",
+"I'm a new patient.：我是新病人\nI haven't been here before.：我没来过\nFirst visit.：第一次来"
+],
+"Can I claim on the spot?": [
+"问能不能当场用私人医保报销。",
+"“I've got private health. Can I claim on the spot?”",
+"“我有私人医保，能当场报销吗？”",
+"Do you have HICAPS?：有医保刷卡机吗\nCan you claim it for me?：能帮我报吗\nWhat's the gap?：差额多少"
+],
+"I've got a really bad toothache.": [
+"打电话给牙医说牙疼得厉害。",
+"“I've got a really bad toothache. I couldn't sleep.”",
+"“我牙疼得厉害，整晚睡不着。”",
+"My tooth is killing me.：牙疼死了\nthrobbing pain：跳痛\nIt's sensitive to cold.：遇冷敏感"
+],
+"My face is swollen.": [
+"告诉牙医或医生脸肿了，这通常要急诊。",
+"“My face is swollen on one side.”",
+"“我一边脸肿了。”",
+"It's puffy.：肿了\nswelling：肿胀\nIt's getting bigger.：越来越大"
+],
+"Do you have any emergency appointments?": [
+"问有没有紧急预约。",
+"“Do you have any emergency appointments today?”",
+"“今天有急诊预约吗？”",
+"Can you fit me in?：能插个空吗\nIt's urgent.：很急\nIs there anything today?：今天有吗"
+],
+"What does it involve?": [
+"问治疗或程序具体包括什么。",
+"“You need a root canal.” “What does it involve?”",
+"“你需要做根管治疗。”“具体要做什么？”",
+"What happens?：会怎样\nWill it hurt?：会疼吗\nHow long does it take?：要多久"
+],
+"How many visits would it take?": [
+"问治疗需要来几次。",
+"“How many visits would it take?” “Usually two or three.”",
+"“要来几次？”“通常两三次。”",
+"How many appointments?：要约几次\nHow long is the treatment?：治疗多久\nCan it be done in one go?：一次能做完吗"
+],
+"What are the other options?": [
+"问有没有别的治疗方案。",
+"“A crown is expensive. What are the other options?”",
+"“牙冠很贵，还有别的方案吗？”",
+"Is there an alternative?：有替代吗\nWhat else can we do?：还能怎么办\nWhat if I do nothing?：不治会怎样"
+],
+"Do you offer payment plans?": [
+"问能否分期付款。",
+"“It's $2,000. Do you offer payment plans?”",
+"“要 2000，你们能分期吗？”",
+"Can I pay in instalments?：能分期吗\nCan I pay it off?：能慢慢付吗\nAfterpay：先买后付"
+],
+"I cut my hand with a kitchen knife.": [
+"在急诊说明受伤原因。",
+"“I cut my hand with a kitchen knife about an hour ago.”",
+"“大概一小时前我被菜刀割伤了手。”",
+"I sliced my finger.：我切到手指\nIt's a deep cut.：伤口很深\nI need stitches.：我需要缝针"
+],
+"It won't stop bleeding.": [
+"说伤口一直止不住血，要优先处理。",
+"“I've pressed it for twenty minutes, but it won't stop bleeding.”",
+"“我按了二十分钟，但血止不住。”",
+"It keeps bleeding.：一直流血\nI've soaked through…：浸透了……\nlots of blood：很多血"
+],
+"I can't move my finger properly.": [
+"说手指活动受限，可能伤到肌腱。",
+"“I can't move my finger properly. It feels numb.”",
+"“我的手指动不了，还发麻。”",
+"It's numb.：麻了\nI can't bend it.：弯不了\nIt feels weak.：没力气"
+],
+"How long will the wait be?": [
+"在急诊问要等多久。",
+"“How long will the wait be?” “About two hours.”",
+"“要等多久？”“大约两小时。”",
+"How long do I have to wait?：要等多久\nAm I next?：下一个是我吗\nIs there a long queue?：排队很长吗"
+],
+"He's had a high fever since this afternoon.": [
+"带孩子看急诊时说明发烧时长。",
+"“He's had a high fever since this afternoon. It's 39.5.”",
+"“他从下午开始发高烧，39.5 度。”",
+"He's burning up.：他烧得厉害\ntemperature：体温\nsince lunchtime：从中午开始"
+],
+"It came down, then went back up.": [
+"说明体温退了又升。",
+"“I gave him Panadol. It came down, then went back up.”",
+"“我给他吃了退烧药，降了又升上去。”",
+"It went up again.：又升了\nIt won't stay down.：降不下来\nIt keeps spiking.：一直反复"
+],
+"He's hardly drinking.": [
+"说孩子几乎不喝水，担心脱水。",
+"“He's hardly drinking and he's only had one wet nappy.”",
+"“他几乎不喝水，只尿湿过一片尿布。”",
+"He won't drink.：他不喝\nHe's not eating.：他不吃\ndehydrated：脱水"
+],
+"That's a relief.": [
+"听到好消息松了一口气。",
+"“It's not serious.” “Oh, that's a relief.”",
+"“不严重。”“哦，那就放心了。”",
+"Thank goodness.：谢天谢地\nPhew!：呼\nI'm so glad.：太好了"
+],
+"We've referred him to a cardiologist.": [
+"医生说已把病人转给心脏专科医生。",
+"“We've referred him to a cardiologist for more tests.”",
+"“我们已把他转给心脏科医生做更多检查。”",
+"a referral：转诊\nspecialist：专科医生\nfollow-up：后续检查"
+],
+"I'd like to send this parcel to China.": [
+"在邮局寄包裹到中国。",
+"“I'd like to send this parcel to China, please.”",
+"“我想把这个包裹寄到中国。”",
+"How much to send…?：寄……多少钱\ninternational post：国际邮寄\ncustoms form：报关单"
+],
+"What's the difference?": [
+"比较两个选项时问区别。",
+"“Express or standard? What's the difference?”",
+"“快递还是普通？有什么区别？”",
+"Which is better?：哪个好\nHow are they different?：有什么不同\nIs one faster?：哪个更快"
+],
+"Just tracking, thanks.": [
+"邮局问要不要加保险等额外服务时说只要追踪。",
+"“Insurance or tracking?” “Just tracking, thanks.”",
+"“要保险还是追踪？”“只要追踪，谢谢。”",
+"No insurance.：不要保险\nsignature on delivery：签收\nJust the basic.：只要基础的"
+],
+"I'd like to collect my parcel.": [
+"凭取件卡去邮局取包裹。",
+"“I'd like to collect my parcel. Here's the card.”",
+"“我来取包裹，这是取件卡。”",
+"I got a card.：我收到取件卡\npick up：取\nDo you need ID?：要身份证吗"
+],
+"It still has my old address.": [
+"说明包裹或账户还是旧地址。",
+"“It still has my old address on it.”",
+"“上面还是我的旧地址。”",
+"It went to my old place.：寄到了我以前的住处\nupdate my address：更新地址\nmail redirection：邮件转寄"
+],
+"Is there a way to stop this from happening again?": [
+"问如何避免问题再次发生。",
+"“Is there a way to stop this from happening again?” “You can set up redirection.”",
+"“有办法避免再发生吗？”“你可以设置转寄。”",
+"How can I prevent this?：怎么预防\nSo it doesn't happen again.：以免再发生\nCan you make a note?：能记一下吗"
+],
+"It says delivered, but I never received it.": [
+"追踪显示已送达但你没收到。",
+"“It says delivered, but I never received it.”",
+"“显示已送达，但我根本没收到。”",
+"It's marked as delivered.：标记为已送达\nNothing was left.：什么都没留\nWhere did it go?：它去哪了"
+],
+"I've checked everywhere.": [
+"说明你已经到处找过了。",
+"“I've checked everywhere, even with my neighbours.”",
+"“我到处找过了，连邻居家都问了。”",
+"I looked all over.：到处找了\nIt's not here.：不在这\nI asked around.：我问了一圈"
+],
+"It was delivered to the wrong address.": [
+"说包裹送错了地址。",
+"“The photo shows a different door. It was delivered to the wrong address.”",
+"“照片上是别的门，送错地址了。”",
+"wrong house：送错房子\nwrong unit：送错单元\nCan you get it back?：能拿回来吗"
+],
+"Could you give me a case number?": [
+"投诉后要案件编号以便跟进。",
+"“Could you give me a case number so I can follow up?”",
+"“能给我案件编号吗？我好跟进。”",
+"reference number：参考编号\nticket number：工单号\nHow do I follow up?：怎么跟进"
+],
+"Someone has broken in.": [
+"报警说家里被人闯入。",
+"“Someone has broken in. The back window's smashed.”",
+"“有人闯进来了，后窗被砸了。”",
+"I've been burgled.：我家被盗了\nbreak-in：入室盗窃\nIs anyone still inside?：里面还有人吗"
+],
+"What's been taken?": [
+"警察问丢了什么。",
+"“What's been taken?” “My laptop and some jewellery.”",
+"“丢了什么？”“我的笔记本电脑和一些首饰。”",
+"What's missing?：少了什么\nAnything stolen?：有东西被偷吗\nMake a list.：列个清单"
+],
+"The back door has been forced open.": [
+"说明门被撬开。",
+"“The back door has been forced open. The lock's broken.”",
+"“后门被撬开了，锁坏了。”",
+"It's been jemmied.：被撬了\nThe lock's damaged.：锁坏了\nDon't touch anything.：什么都别碰"
+],
+"I'm disappointed with that offer.": [
+"对保险公司或对方的赔偿方案表示不满。",
+"“I'm disappointed with that offer. It won't replace what I lost.”",
+"“我对这个赔偿很失望，不够弥补我的损失。”",
+"That's too low.：太低了\nThat's not enough.：不够\nI expected more.：我期望更多"
+],
+"Receipts are not the only proof.": [
+"说明没有收据也能用别的证明，如照片、银行记录。",
+"“Receipts are not the only proof. I have photos and bank statements.”",
+"“收据不是唯一证明，我有照片和银行记录。”",
+"I have other evidence.：我有其他证据\nbank statements：银行记录\nphotos of the items：物品照片"
+],
+"I've got a leak under my kitchen sink.": [
+"打电话给水管工说厨房水槽下漏水。",
+"“I've got a leak under my kitchen sink. It's getting worse.”",
+"“我厨房水槽下漏水了，越来越严重。”",
+"There's water everywhere.：到处是水\nThe pipe's dripping.：管子在滴水\nI need a plumber.：我需要水管工"
+],
+"Could someone come and have a look?": [
+"请维修工上门看看。",
+"“Could someone come and have a look this week?”",
+"“这周能有人来看看吗？”",
+"Can you send someone?：能派人来吗\nWhen can you come?：什么时候能来\nDo you charge a call-out fee?：要上门费吗"
+],
+"I've got a few questions before I decide.": [
+"决定雇用前先问清楚。",
+"“Thanks for the quote. I've got a few questions before I decide.”",
+"“谢谢报价，决定之前我有几个问题。”",
+"Can I ask a few things?：能问几个问题吗\nBefore I go ahead…：在我决定之前……\nI want to be sure.：我想确认"
+],
+"Does your quote include…?": [
+"问报价是否包括某项。",
+"“Does your quote include GST and rubbish removal?”",
+"“报价包括消费税和清理垃圾吗？”",
+"Is … included?：包括……吗\nIs that extra?：要另付吗\nall-inclusive：全包"
+],
+"Are you licensed?": [
+"问维修工有没有执照。昆州可在 QBCC 网站查。",
+"“Are you licensed? Can I have your QBCC number?”",
+"“你有执照吗？能给我 QBCC 编号吗？”",
+"Are you insured?：有保险吗\nlicence number：执照号\nqualified：有资质"
+],
+"Water is leaking into the carpet.": [
+"投诉维修后还是漏水，渗到地毯了。",
+"“Water is leaking into the carpet. The repair didn't work.”",
+"“水渗进地毯了，修了没用。”",
+"It's still leaking.：还在漏\nThe floor's wet.：地板湿了\nIt's getting mouldy.：开始发霉"
+],
+"The tiles aren't level.": [
+"投诉施工质量，瓷砖不平。",
+"“The tiles aren't level. Some are sticking up.”",
+"“瓷砖不平，有几块翘起来了。”",
+"It's uneven.：不平\npoor workmanship：施工质量差\nIt's not finished properly.：没做好"
+],
+"It's urgent for us.": [
+"强调问题很急。",
+"“We have a baby at home. It's urgent for us.”",
+"“家里有婴儿，对我们来说很急。”",
+"We need it fixed now.：现在就要修\nIt can't wait.：不能等\nAs soon as possible.：越快越好"
+],
+"Do you have any vacancies?": [
+"问托儿所、工作或住宿有没有空位。",
+"“Do you have any vacancies for a two-year-old?”",
+"“有两岁孩子的空位吗？”",
+"Is there a spot?：有位置吗\nAny places available?：有空位吗\nwaiting list：候补名单"
+],
+"What are your opening hours?": [
+"问营业或开放时间。",
+"“What are your opening hours?” “6:30 to 6 on weekdays.”",
+"“你们几点开？”“工作日 6 点半到 6 点。”",
+"When do you open and close?：几点开关\nWhat time is pick-up?：几点接\nAre you open on weekends?：周末开吗"
+],
+"Does that include…?": [
+"问费用是否包含某项。",
+"“It's $140 a day.” “Does that include meals and nappies?”",
+"“一天 140。”“包括饭和尿布吗？”",
+"Is … included?：包括……吗\nWhat's extra?：什么另算\nIs there anything else to pay?：还有别的费用吗"
+],
+"Is she OK otherwise?": [
+"孩子出小状况时问其他方面是否正常。",
+"“She bumped her head.” “Is she OK otherwise?”",
+"“她撞到头了。”“其他都还好吗？”",
+"Is she alright?：她还好吗\nAnything else?：还有别的吗\nHow is she now?：她现在怎样"
+],
+"She needs to be picked up.": [
+"托儿所通知家长孩子需要被接走，比如发烧。",
+"“She has a temperature. She needs to be picked up.”",
+"“她发烧了，需要接她回去。”",
+"Can you come and get her?：能来接她吗\nShe has to go home.：她得回家\nWithin an hour.：一小时内"
+],
+"She's on the authorised list.": [
+"说明某人已登记可以接孩子。",
+"“My sister will come. She's on the authorised list.”",
+"“我妹妹会来，她在授权名单上。”",
+"She's allowed to pick her up.：她可以接\nauthorised person：授权人\nBring ID.：带证件"
+],
+"Does it happen at any particular time?": [
+"问孩子的问题行为在什么时候出现。",
+"“Does it happen at any particular time, like drop-off?”",
+"“是在特定时间发生吗，比如送来的时候？”",
+"When does it happen?：什么时候发生\nIs there a pattern?：有规律吗\nHow often?：多经常"
+],
+"Things have changed a lot at home.": [
+"向老师说明家里最近有变化，解释孩子行为。",
+"“Things have changed a lot at home. We've just had a baby.”",
+"“家里最近变化很大，我们刚生了宝宝。”",
+"There's been a big change.：有重大变化\nWe've moved house.：我们搬家了\nIt's been a hard time.：最近不容易"
+],
+"I'd like us to be consistent.": [
+"希望家里和学校做法一致。",
+"“I'd like us to be consistent, at home and at childcare.”",
+"“我希望家里和托儿所做法一致。”",
+"the same approach：同样的方法\non the same page：想法一致\nuse the same rules：用同样规则"
+],
+"I'm calling for my mother.": [
+"替父母打电话办事。",
+"“Hi, I'm calling for my mother. She doesn't speak English.”",
+"“你好，我替我妈妈打电话，她不会说英语。”",
+"on behalf of…：代表……\nI'm her daughter.：我是她女儿\nShe's given permission.：她同意了"
+],
+"Can we use an interpreter?": [
+"要求使用免费口译服务。",
+"“Can we use an interpreter? She speaks Cantonese.”",
+"“能用翻译吗？她说粤语。”",
+"TIS National：全国口译服务\nfree interpreter：免费翻译\nMandarin／Cantonese：普通话／粤语"
+],
+"She's finding it hard to…": [
+"说明老人在某方面有困难。",
+"“She's finding it hard to shower by herself.”",
+"“她自己洗澡有困难了。”",
+"She struggles with…：她……有困难\nShe can't manage…：她应付不了……\nShe needs help with…：她……需要帮助"
+],
+"She's nervous about slipping.": [
+"说明老人担心滑倒。",
+"“She's nervous about slipping in the bathroom.”",
+"“她担心在浴室滑倒。”",
+"She's scared of falling.：她怕摔\ngrab rails：扶手\nnon-slip mat：防滑垫"
+],
+"She had a fall.": [
+"说明老人摔倒过。",
+"“She had a fall last month and broke her wrist.”",
+"“她上个月摔倒，手腕骨折了。”",
+"She fell over.：她摔倒了\nShe tripped.：她绊倒了\nShe's had falls before.：以前也摔过"
+],
+"She sometimes forgets.": [
+"说明老人有时会忘事，比如吃药。",
+"“She sometimes forgets to take her tablets.”",
+"“她有时会忘了吃药。”",
+"Her memory's not great.：记性不好\nShe gets confused.：她会糊涂\nShe needs reminders.：需要提醒"
+],
+"Cooking tires her out.": [
+"说明做饭让老人很累，需要送餐等服务。",
+"“Cooking tires her out, so she skips meals.”",
+"“做饭让她很累，所以她常不吃饭。”",
+"It wears her out.：让她筋疲力尽\nMeals on Wheels：送餐服务\nShe gets tired easily.：她容易累"
+],
+"She can't get there without a lift.": [
+"说明老人不搭别人的车就去不了。lift 是搭车。",
+"“The clinic is far. She can't get there without a lift.”",
+"“诊所很远，没人载她就去不了。”",
+"She needs transport.：她需要交通\ncommunity transport：社区交通\nCan someone drive her?：有人能载她吗"
+],
+"She's supposed to come for two hours.": [
+"投诉护工没按约定时间服务。",
+"“She's supposed to come for two hours, but she leaves after one.”",
+"“她应该来两小时，但一小时就走了。”",
+"We're paying for…：我们付的是……\nShe's meant to…：她本该……\nIt's in the plan.：计划里写了"
+],
+"I'd like the charges adjusted.": [
+"要求按实际服务调整收费。",
+"“The carer only stayed an hour. I'd like the charges adjusted.”",
+"“护工只待了一小时，我希望调整收费。”",
+"Please correct the bill.：请改账单\nI want a refund for…：我要退……的钱\nWe were overcharged.：多收了"
+],
+"She's here for her annual vaccination.": [
+"带宠物看兽医说明来打年度疫苗。",
+"“This is Bella. She's here for her annual vaccination.”",
+"“这是 Bella，来打年度疫苗。”",
+"booster：加强针\ncheck-up：检查\nShe's due for…：她该……了"
+],
+"Nothing's changed.": [
+"兽医或医生问有没有变化时说没有。",
+"“Any changes in her eating?” “No, nothing's changed.”",
+"“她吃东西有变化吗？”“没有，一切照旧。”",
+"Same as usual.：和平时一样\nShe's the same.：没变\nAll normal.：都正常"
+],
+"She's been scratching her ears.": [
+"描述宠物的症状。",
+"“She's been scratching her ears a lot lately.”",
+"“她最近老挠耳朵。”",
+"She keeps licking…：她老舔……\nShe's shaking her head.：她在摇头\nIt smells.：有异味"
+],
+"She's due for a worming tablet.": [
+"说宠物该吃驱虫药了。",
+"“She's also due for a worming tablet.”",
+"“她也该吃驱虫药了。”",
+"flea treatment：除跳蚤\ntick prevention：防蜱虫\nheartworm：心丝虫"
+],
+"Can you check her records?": [
+"请兽医或医生查记录。",
+"“I can't remember. Can you check her records?”",
+"“我不记得了，能查一下她的记录吗？”",
+"Look it up.：查一下\nWhat's on file?：档案里有什么\nWhen was the last one?：上次是什么时候"
+],
+"My dog has just eaten some chocolate.": [
+"急着打电话给兽医说狗吃了巧克力（对狗有毒）。",
+"“My dog has just eaten some chocolate. Is that dangerous?”",
+"“我的狗刚吃了巧克力，危险吗？”",
+"She ate something toxic.：她吃了有毒的东西\nHow much did she eat?：吃了多少\ngrapes, onions：葡萄、洋葱（也有毒）"
+],
+"Please bring her in straight away.": [
+"兽医让你马上带宠物来。",
+"“Please bring her in straight away. Don't wait for symptoms.”",
+"“请马上带她来，别等出现症状。”",
+"Come in now.：现在就来\nIt's an emergency.：这是急诊\nDon't wait.：别等"
+],
+"Bring the wrapper.": [
+"让你带上包装，好知道吃了什么、多少。",
+"“Bring the wrapper so we know what kind it was.”",
+"“带上包装纸，这样我们知道是哪种。”",
+"Bring the packet.：带上包装\nShow us the label.：给我们看标签\nKeep the box.：留着盒子"
+],
+"How serious is it?": [
+"问病情有多严重。",
+"“How serious is it?” “It's treatable, but we need to act now.”",
+"“有多严重？”“能治，但要马上处理。”",
+"Is it bad?：严重吗\nShould I be worried?：需要担心吗\nWhat's the prognosis?：预后怎样"
+],
+"What are her chances?": [
+"问康复可能性。",
+"“What are her chances?” “Good, if we operate today.”",
+"“她的希望有多大？”“今天手术的话很大。”",
+"Will she be OK?：她会好吗\nHow likely is recovery?：康复可能性\nWhat are the odds?：几率多少"
+],
+"What would happen if we didn't…?": [
+"问不做某治疗的后果。",
+"“What would happen if we didn't operate?”",
+"“如果不手术会怎样？”",
+"What if we wait?：如果等呢\nIs there a risk?：有风险吗\nWhat are the alternatives?：有替代吗"
+],
+"I'm moving house next week.": [
+"打电话给电力、网络公司说下周搬家。",
+"“I'm moving house next week. I need to transfer my electricity.”",
+"“我下周搬家，需要转电力账户。”",
+"I'm moving out.：我要搬走\nconnect／disconnect：开通／断开\nnew address：新地址"
+],
+"Your usage has gone up.": [
+"客服解释账单高是因为用量增加。",
+"“Your usage has gone up by 40 per cent this quarter.”",
+"“你这个季度用量增加了 40%。”",
+"You've used more.：你用得多了\nhigher consumption：消耗增加\nCheck your meter.：查电表"
+],
+"I'm not able to pay it in full.": [
+"告诉公司你无法一次付清账单。",
+"“I'm not able to pay it in full this month.”",
+"“这个月我没法全额付清。”",
+"I can't pay it all.：付不起全部\nCan I pay part now?：能先付一部分吗\nfinancial hardship：经济困难"
+],
+"Money's very tight at the moment.": [
+"说明目前经济紧张。",
+"“Money's very tight at the moment. I've lost some shifts.”",
+"“目前手头很紧，我少了一些班。”",
+"I'm struggling financially.：经济困难\nI'm short of money.：缺钱\nThings are tough.：日子不好过"
+],
+"I could manage about $30 a week.": [
+"提出你能承受的分期金额。",
+"“I could manage about $30 a week until it's paid off.”",
+"“我每周大概能付 30 块，直到还清。”",
+"I can afford…：我能付……\npayment plan：分期计划\nweekly instalments：每周分期"
+],
+"I'd like to book some driving lessons.": [
+"打电话给驾校预约课程。",
+"“I'd like to book some driving lessons. I have my learner licence.”",
+"“我想预约驾驶课，我有学习驾照。”",
+"driving instructor：驾驶教练\nlearner's licence：学习驾照\na package of lessons：课程套餐"
+],
+"Can he pick me up from home?": [
+"问教练能不能上门接。",
+"“Can he pick me up from home? I don't have a car.”",
+"“他能到家里接我吗？我没有车。”",
+"Do you do pick-ups?：能上门接吗\nWhere do we start?：从哪里开始\nCan we meet at…?：能在……见吗"
+],
+"I'll ask if I don't catch something.": [
+"告诉教练或老师没听清会问。",
+"“I'll ask if I don't catch something. My English isn't perfect.”",
+"“如果没听清我会问，我的英语不太好。”",
+"I'll let you know if I miss anything.：没听到我会说\nPlease repeat if I look confused.：我看起来糊涂就请重复\nI'll check with you.：我会跟你确认"
+],
+"Was that the second on the right?": [
+"确认教练或导航说的路口。",
+"“Was that the second on the right or the third?”",
+"“是右边第二个路口还是第三个？”",
+"Which turn?：哪个路口\nDid you say left?：你说的是左吗\nThe next one?：下一个吗"
+],
+"Even with twelve years of experience?": [
+"对要求感到意外时追问，比如海外驾龄不被承认。",
+"“I have to do the test again? Even with twelve years of experience?”",
+"“我还要重考？即使有十二年驾龄？”",
+"Even though…?：即使……\nDespite…?：尽管……\nDoes my overseas licence count?：海外驾照算吗"
+],
+"Is it available in Chinese?": [
+"问考试或资料有没有中文版。",
+"“Is the road rules test available in Chinese?”",
+"“交规考试有中文版吗？”",
+"Is there a Chinese version?：有中文版吗\nin other languages：其他语言\nCan I have an interpreter?：能要翻译吗"
+],
+"I've just hurt my back.": [
+"说自己刚伤到腰。",
+"“I've just hurt my back lifting a box.”",
+"“我刚搬箱子伤到腰了。”",
+"I've done my back.：我伤了腰（口语）\nI pulled a muscle.：我拉伤了肌肉\nI can't stand up straight.：我直不起腰"
+],
+"It happened at work.": [
+"说明受伤发生在工作时，可以申请工伤赔偿。",
+"“It happened at work, so I need to report it.”",
+"“是在工作时受的伤，所以我要报告。”",
+"workplace injury：工伤\nWorkCover：工伤保险\nincident report：事故报告"
+],
+"I hurt my back at work.": [
+"看医生时说明工伤，医生会开工伤证明。",
+"“I hurt my back at work yesterday. I need a WorkCover certificate.”",
+"“我昨天工作时伤了腰，需要工伤证明。”",
+"I injured myself at work.：我工作时受伤\nwork-related：与工作有关\ncertificate of capacity：工作能力证明"
+],
+"It doesn't go down my leg.": [
+"告诉医生疼痛没有扩散到腿，这有助于判断。",
+"“The pain is just in my lower back. It doesn't go down my leg.”",
+"“只有下背疼，没有往腿上走。”",
+"It radiates to…：放射到……\npins and needles：发麻刺痛\nnumbness：麻木"
+],
+"I'd like to help, but…": [
+"想帮但有限制时委婉拒绝。",
+"“I'd like to help, but the doctor says no lifting for two weeks.”",
+"“我想帮忙，但医生说两周不能搬重物。”",
+"I wish I could, but…：我希望能，但……\nI'm not able to…：我没法……\nUnfortunately…：可惜……"
+],
+"I understand you're under pressure.": [
+"表示理解对方的压力，再坚持自己立场。",
+"“I understand you're under pressure, but my health comes first.”",
+"“我理解你压力大，但我的健康第一。”",
+"I know it's busy.：我知道很忙\nI see your position.：我理解你的处境\nI know it's hard.：我知道不容易"
+],
+"What I can do is…": [
+"拒绝之后提出你能做到的替代方案。",
+"“I can't lift, but what I can do is the paperwork.”",
+"“我不能搬，但我能做文书工作。”",
+"Instead, I could…：我可以改为……\nI'm able to…：我能……\nHow about I…?：我……怎么样"
+],
+"I don't remember entering any competition.": [
+"接到“你中奖了”电话时说你没参加过，识破诈骗。",
+"“You've won? I don't remember entering any competition.”",
+"“我中奖了？我不记得参加过什么比赛。”",
+"I never entered.：我没参加\nThat's strange.：奇怪\nHow did you get my number?：你怎么有我电话"
+],
+"Why would I have to pay?": [
+"对方要你先付钱领奖时质问。",
+"“It's a prize. Why would I have to pay?”",
+"“是奖品，为什么我要付钱？”",
+"Real prizes are free.：真奖品免费\nThat doesn't make sense.：说不通\nWhy the fee?：为什么收费"
+],
+"That sounds like a scam.": [
+"直接指出可能是诈骗。",
+"“Pay with gift cards? That sounds like a scam.”",
+"“用礼品卡付钱？听起来像诈骗。”",
+"This is dodgy.：很可疑\nIt's a con.：是骗局\nScamwatch：防诈骗网站"
+],
+"I'm not going to pay anything.": [
+"坚定拒绝付钱。",
+"“I'm not going to pay anything. Goodbye.”",
+"“我什么都不会付，再见。”",
+"I won't give you money.：我不会给钱\nNo way.：绝不\nI'm hanging up.：我挂了"
+],
+"Please don't call me again.": [
+"要求对方不要再打来。",
+"“Please don't call me again. I'm reporting this number.”",
+"“请别再打来，我要举报这个号码。”",
+"Take me off your list.：把我从名单删除\nDo Not Call Register：拒绝来电登记\nStop calling.：别打了"
+],
+"Which year is this for?": [
+"对方说你欠税时追问细节，诈骗者往往答不上来。",
+"“You say I owe tax. Which year is this for?”",
+"“你说我欠税，是哪一年的？”",
+"What's it for?：是什么的\nCan you be specific?：能具体点吗\nSend me a letter.：寄信给我"
+],
+"The ATO doesn't threaten people.": [
+"识破冒充税务局的诈骗：真正的税务局不会威胁要逮捕你。",
+"“The ATO doesn't threaten people with arrest. This is a scam.”",
+"“税务局不会威胁逮捕人，这是诈骗。”",
+"Real agencies don't…：真正机构不会……\nThey'd send a letter.：他们会寄信\nCheck on myGov.：在 myGov 查"
+],
+"What's your staff ID?": [
+"要求对方提供工号以核实身份。",
+"“What's your staff ID? I'll check it with the office.”",
+"“你的工号是多少？我会跟办公室核实。”",
+"Who am I speaking to?：你是谁\nCan I have your name?：能告诉我你的名字吗\nWhich department?：哪个部门"
+],
+"I'm going to hang up and call them myself.": [
+"挂断可疑电话，自己打官方号码核实。",
+"“I'm going to hang up and call them myself on the official number.”",
+"“我要挂电话，自己打官方号码确认。”",
+"I'll call the official number.：我打官方电话\nI'll check directly.：我直接查\nDon't use the number they give.：别用对方给的号码"
+],
+"She's been scammed.": [
+"说家人被诈骗了。",
+"“My mum's been scammed. She sent $5,000 to a stranger.”",
+"“我妈被骗了，她给陌生人汇了 5000。”",
+"She was ripped off.：她被坑了\nShe fell for a scam.：她上当了\nReport it to the bank now.：马上报告银行"
+],
+"What are the chances of getting it back?": [
+"问被骗的钱能追回的可能性。",
+"“What are the chances of getting it back?” “It depends how fast we act.”",
+"“追回的可能性多大？”“取决于我们行动多快。”",
+"Can we get it back?：能拿回来吗\nIs it recoverable?：能追回吗\nIDCARE：身份被盗援助服务"
+],
+"Please take a seat.": [
+"工作人员请你坐下等候。",
+"“Thanks. Please take a seat and we'll call your name.”",
+"“谢谢，请坐，我们会叫你的名字。”",
+"Have a seat.：请坐\nWait here, please.：请在这等\nWe'll be with you shortly.：马上就来"
+],
+"What's the call about?": [
+"接线员问来电事由。",
+"“What's the call about?” “My electricity bill.”",
+"“您来电是关于什么？”“我的电费单。”",
+"How can I help?：有什么能帮你\nWhat's it regarding?：是关于什么\nWhat's the reason for your call?：来电原因"
+],
+"My bill is much higher than usual.": [
+"投诉账单比平时高很多。",
+"“My bill is much higher than usual. Can you check it?”",
+"“我的账单比平时高很多，能查一下吗？”",
+"My bill has doubled.：账单翻倍\nIt's too high.：太高了\nIs there a mistake?：有错吗"
+],
+"Please hold the line.": [
+"接线员请你不要挂线等一下。",
+"“Please hold the line while I check.”",
+"“请别挂线，我查一下。”",
+"Hold on, please.：请稍等\nOne moment.：稍等\nI'll put you on hold.：我让你等一下"
+],
+"I'll check for you.": [
+"工作人员答应帮你查。",
+"“Let me see. I'll check for you.”",
+"“我看看，我帮你查一下。”",
+"Let me look into it.：我查查\nI'll find out.：我去问\nGive me a second.：给我一秒"
+],
+"I'm not comfortable with that.": [
+"礼貌地表示不接受某个安排，比如让孩子当翻译。",
+"“You want my son to interpret? I'm not comfortable with that.”",
+"“让我儿子当翻译？我不太放心。”",
+"I'd rather not.：我不想\nThat doesn't feel right.：感觉不对\nI'd prefer…：我更希望……"
+],
+"She might get something wrong.": [
+"说明让非专业人士翻译有风险。",
+"“My daughter's only 12. She might get something wrong.”",
+"“我女儿才 12 岁，可能会翻错。”",
+"She could make a mistake.：她可能出错\nIt's too important.：太重要了\nmedical terms：医学术语"
+],
+"It should be on her file.": [
+"说明某信息应该已记录在她的档案里。",
+"“She needs a Mandarin interpreter. It should be on her file.”",
+"“她需要普通话翻译，档案里应该有。”",
+"It's in her records.：记录里有\nWe told you before.：我们以前说过\nPlease note it.：请记下"
+],
+"Could we do it by phone today?": [
+"没有现场翻译时建议用电话口译。",
+"“No interpreter here? Could we do it by phone today?”",
+"“这里没翻译？今天能用电话口译吗？”",
+"phone interpreter：电话口译\nTIS National：全国口译服务\nvideo interpreter：视频口译"
+],
+"I just want to make sure Mum understands the risks.": [
+"强调需要专业翻译的原因：确保家人理解风险。",
+"“I just want to make sure Mum understands the risks before she signs.”",
+"“我只想确保妈妈签字前明白风险。”",
+"She needs to understand.：她需要明白\ninformed consent：知情同意\nIt's important she knows.：她知道很重要"
+],
+"It's my first time.": [
+"第一次参加活动时说明。",
+"“Hi, it's my first time. Is this the English conversation group?”",
+"“你好，我第一次来，这是英语会话小组吗？”",
+"I'm new.：我是新来的\nI haven't been before.：我没来过\nFirst time here.：第一次来"
+],
+"What do you usually talk about?": [
+"问小组平时聊什么话题。",
+"“What do you usually talk about?” “Anything: food, news, family.”",
+"“你们平时聊什么？”“什么都聊：吃的、新闻、家庭。”",
+"What's the topic?：话题是什么\nHow does it work?：怎么进行\nIs there a theme?：有主题吗"
+],
+"Is it this hot where you're from?": [
+"聊天气并问对方家乡，是好的开场。",
+"“Phew! Is it this hot where you're from?”",
+"“呼！你老家也这么热吗？”",
+"What's the weather like back home?：老家天气怎样\nDo you get summers like this?：夏天也这样吗\nIs it colder there?：那里更冷吗"
+],
+"That can be tough.": [
+"对别人的困难表示同情。",
+"“I haven't found work yet.” “That can be tough.”",
+"“我还没找到工作。”“那确实不容易。”",
+"That must be hard.：一定很难\nI'm sorry to hear that.：听到很难过\nHang in there.：坚持住"
+],
+"What kind of work did you do before?": [
+"问新移民以前的工作。",
+"“What kind of work did you do before you came here?”",
+"“你来这之前做什么工作？”",
+"What was your job back home?：在老家做什么\nWhat's your background?：你的背景\nWere you working in China?：在中国工作吗"
+],
+"You should bring some next week!": [
+"听别人说会做某种吃的，邀请他下次带来。",
+"“You make dumplings? You should bring some next week!”",
+"“你会包饺子？下周带点来吧！”",
+"Bring some along!：带点来\nWe'd love to try it.：我们想尝尝\nShare with us!：和我们分享"
+],
+"I'm sure he means well.": [
+"替别人说话，说他本意是好的。",
+"“He keeps correcting everyone. I'm sure he means well, though.”",
+"“他老纠正别人，不过我相信他是好意。”",
+"He's trying to help.：他想帮忙\nHe doesn't mean any harm.：他没恶意\nHis heart's in the right place.：他心是好的"
+],
+"What if we worked in pairs?": [
+"小组活动中提议两人一组。",
+"“What if we worked in pairs? Then it's less scary.”",
+"“如果我们两人一组呢？这样没那么紧张。”",
+"Let's pair up.：两人一组\nin small groups：分小组\ntake turns：轮流"
+],
+"Then everyone gets a go.": [
+"说明某安排让每个人都有机会。get a go 是澳洲口语。",
+"“Let's go around the circle. Then everyone gets a go.”",
+"“我们轮流来，这样每个人都有机会。”",
+"Everyone gets a turn.：每人一次\nEveryone has a chance.：人人有机会\nFair for all.：对大家公平"
+],
+"Nobody feels singled out.": [
+"说明做法能避免有人被单独点出来而尴尬。",
+"“If we all practise together, nobody feels singled out.”",
+"“如果大家一起练，就不会有人觉得被单独挑出来。”",
+"No one's put on the spot.：没人被为难\nEveryone feels included.：大家都被包容\nNo one's embarrassed.：没人尴尬"
+],
+"What should I do first?": [
+"紧急或新情况时问第一步做什么。",
+"“A storm's coming. What should I do first?”",
+"“暴风雨要来了，我先做什么？”",
+"Where do I start?：从哪开始\nWhat's the priority?：先做什么\nWhat's most important?：最重要的是什么"
+],
+"Move your car under cover.": [
+"冰雹等风暴来前提醒把车停到有顶的地方。",
+"“Hail's forecast. Move your car under cover.”",
+"“预报有冰雹，把车停到有顶的地方。”",
+"Park in the garage.：停车库\nSecure loose items.：固定松散物品\nBring things inside.：把东西搬进屋"
+],
+"Water's coming in.": [
+"打 SES 求助说屋里进水了。",
+"“Water's coming in through the ceiling!”",
+"“水从天花板进来了！”",
+"The roof is leaking.：屋顶漏水\nIt's flooding.：淹水了\nSES 132 500：州紧急服务"
+],
+"It's dripping near a light.": [
+"说明水滴在灯附近，有触电危险。",
+"“It's dripping near a light. Is that dangerous?”",
+"“水滴在灯附近，危险吗？”",
+"near the power：靠近电源\nelectrical hazard：用电危险\nDon't touch it.：别碰"
+],
+"Turn the power off at the switchboard.": [
+"紧急时教人在电箱关掉总电源。",
+"“Turn the power off at the switchboard if it's safe.”",
+"“如果安全的话，去电箱关掉电源。”",
+"main switch：总开关\nfuse box：保险丝盒\nDon't touch wet switches.：别碰湿开关"
+],
+"How long until someone can come?": [
+"问救援人员多久能到。",
+"“How long until someone can come?” “It could be a few hours.”",
+"“多久能有人来？”“可能要几个小时。”",
+"When will you get here?：什么时候到\nHow long's the wait?：等多久\nIs anyone on the way?：有人在路上吗"
+],
+"I'm staying put.": [
+"坚持留在原地不走。stay put 表示不动。",
+"“They said evacuate, but I'm staying put.”",
+"“他们说要撤离，但我不走。”",
+"I'm not leaving.：我不走\nI'll stay here.：我留在这\nI'm staying home.：我待在家"
+],
+"This one's different.": [
+"劝人这次情况不一样，不能照旧。",
+"“We've had floods before.” “This one's different. It's much bigger.”",
+"“以前也有过洪水。”“这次不一样，大得多。”",
+"It's worse this time.：这次更糟\nDon't compare it.：别拿来比\nIt's not like last time.：和上次不同"
+],
+"The water could come up to the windows.": [
+"描述洪水可能涨到的高度，劝人撤离。",
+"“The water could come up to the windows by tonight.”",
+"“到今晚水可能涨到窗户。”",
+"It could rise to…：可能涨到……\nflood level：洪水水位\nIt's rising fast.：涨得很快"
+],
+"Now it's our turn.": [
+"说轮到我们去帮别人，或轮到我们该做某事。",
+"“They helped us in 2011. Now it's our turn to help them.”",
+"“2011 年他们帮过我们，现在轮到我们帮他们了。”",
+"It's our go.：轮到我们\nWe'll return the favour.：我们回报\nPay it forward.：把善意传下去"
+],
+"We have to go before the roads close.": [
+"催促在道路封闭前撤离。",
+"“Grab your bag. We have to go before the roads close.”",
+"“拿上包，路封之前必须走。”",
+"Let's go now.：现在走\nThe roads might flood.：路可能淹\nWe can't wait.：不能等"
+],
+"I've burnt my hand.": [
+"打健康热线 13 HEALTH 说烫伤了手。",
+"“I've burnt my hand on the oven.”",
+"“我的手被烤箱烫伤了。”",
+"I scalded my hand.：我被开水烫了\na burn：烧伤\nIt's blistering.：起泡了"
+],
+"About ten minutes ago.": [
+"回答事情发生多久了。",
+"“When did it happen?” “About ten minutes ago.”",
+"“什么时候发生的？”“大约十分钟前。”",
+"Just now.：刚才\nAn hour ago.：一小时前\nThis morning.：今天早上"
+],
+"Keep it under cool running water.": [
+"烫伤急救：用流动的凉水冲 20 分钟。",
+"“Keep it under cool running water for twenty minutes.”",
+"“用流动的凉水冲二十分钟。”",
+"Don't use ice.：别用冰\nDon't put butter on it.：别涂黄油\nCover it loosely.：松松地盖上"
+],
+"Should I see a doctor?": [
+"问要不要去看医生。",
+"“It's still red. Should I see a doctor?”",
+"“还是红的，我要看医生吗？”",
+"Do I need to go to hospital?：需要去医院吗\nIs it serious?：严重吗\nCan I treat it at home?：能在家处理吗"
+],
+"It's about the size of a coin.": [
+"描述伤口大小。",
+"“The burn's about the size of a coin.”",
+"“烫伤大约一个硬币那么大。”",
+"It's small.：很小\nabout 5 cm：大约 5 厘米\nbigger than my palm：比手掌大"
+],
+"He can't keep much down.": [
+"说孩子吃什么吐什么。keep down 表示吃下不吐。",
+"“He's been vomiting. He can't keep much down.”",
+"“他一直吐，吃下去的都吐出来。”",
+"He keeps throwing up.：他一直吐\nHe's vomiting.：他在呕吐\nEven water comes back up.：连水都吐"
+],
+"He's breathing normally.": [
+"告诉护士呼吸正常。",
+"“He's pale, but he's breathing normally.”",
+"“他脸色苍白，但呼吸正常。”",
+"His breathing is fine.：呼吸没问题\nHe's not struggling to breathe.：呼吸不困难\nHe's breathing fast.：呼吸急促（反义）"
+],
+"Can you wake him easily?": [
+"护士问孩子是否容易叫醒，判断严重程度。",
+"“Can you wake him easily?” “Yes, he opens his eyes.”",
+"“能轻易叫醒他吗？”“能，他会睁眼。”",
+"Is he responsive?：有反应吗\nIs he drowsy?：嗜睡吗\nIs he alert?：清醒吗"
+],
+"Give small sips often.": [
+"护士建议少量多次喂水。",
+"“Give small sips often, every few minutes.”",
+"“少量多次喂水，每几分钟一次。”",
+"little and often：少量多次\noral rehydration：口服补液\nDon't give too much at once.：别一次喂太多"
+],
+"Go straight to emergency.": [
+"护士或医生让你立刻去急诊。",
+"“If he stops drinking, go straight to emergency.”",
+"“如果他不喝水了，立刻去急诊。”",
+"Call triple zero.：打 000\nDon't wait.：别等\nHead to hospital now.：马上去医院"
+],
+"His chest feels tight.": [
+"描述胸闷，可能是心脏问题，要紧急处理。",
+"“My husband says his chest feels tight.”",
+"“我丈夫说他胸闷。”",
+"chest pain：胸痛\npressure in his chest：胸口压迫感\nHe's short of breath.：呼吸急促"
+],
+"He's rubbing his left arm.": [
+"描述心脏病的警示症状。",
+"“He's sweating and he's rubbing his left arm.”",
+"“他在出汗，一直揉左手臂。”",
+"pain in his arm：手臂疼\njaw pain：下巴疼\nThese are heart attack signs.：这些是心梗征兆"
+],
+"He's refusing to go.": [
+"说病人不肯去医院。",
+"“I told him to go to hospital, but he's refusing to go.”",
+"“我让他去医院，但他不肯。”",
+"He won't go.：他不去\nHe says he's fine.：他说没事\nHe's being stubborn.：他很固执"
+],
+"This can't wait.": [
+"强调必须马上处理。",
+"“Chest pain? This can't wait. Call an ambulance now.”",
+"“胸痛？这不能等，马上叫救护车。”",
+"It's urgent.：紧急\nDon't delay.：别拖\nRight now.：现在"
+],
+"Should I drive him instead?": [
+"问能不能自己开车送，不等救护车。（胸痛时应叫救护车。）",
+"“Should I drive him instead?” “No, call an ambulance. They can treat him on the way.”",
+"“我自己开车送他行吗？”“不行，叫救护车，路上就能治疗。”",
+"Can I take him myself?：我自己送行吗\nIs it faster to drive?：开车更快吗\nWait for the ambulance.：等救护车"
+],
+"I need a certified copy of my passport.": [
+"找太平绅士认证护照复印件。",
+"“I need a certified copy of my passport for the bank.”",
+"“我需要护照认证复印件给银行。”",
+"Could you certify this?：能认证这个吗\na true copy：真实副本\nJP：太平绅士"
+],
+"Do you have the original with you?": [
+"认证复印件时对方要看原件。",
+"“Do you have the original with you?” “Yes, here it is.”",
+"“你带原件了吗？”“带了，在这。”",
+"Can I see the original?：能看原件吗\nBring the original.：带原件\nPhotocopies only won't do.：只有复印件不行"
+],
+"Is there a fee for this?": [
+"问服务是否收费。",
+"“Is there a fee for this?” “No, JPs are volunteers.”",
+"“这个收费吗？”“不收，太平绅士是志愿者。”",
+"How much is it?：多少钱\nIs it free?：免费吗\nDo I need to pay?：要付钱吗"
+],
+"Let me compare them.": [
+"认证时对比原件和复印件。",
+"“Let me compare them. Yes, they match.”",
+"“我对比一下，对，一致。”",
+"Let me check.：我查查\nThey're the same.：是一样的\nIt's a true copy.：是真实副本"
+],
+"I'll sign it and stamp it.": [
+"太平绅士说会签字盖章。",
+"“All good. I'll sign it and stamp it.”",
+"“没问题，我来签字盖章。”",
+"I'll certify it.：我来认证\nHere's my stamp.：这是我的章\nIt's done.：好了"
+],
+"Could you witness this for me?": [
+"请太平绅士或别人见证你签文件。",
+"“Could you witness this for me? It's a statutory declaration.”",
+"“能帮我见证这个吗？是法定声明。”",
+"witness my signature：见证签名\nstat dec：法定声明\nSign in front of me.：在我面前签"
+],
+"I didn't realise.": [
+"说自己之前不知道某规定。",
+"“You've already signed it? You have to sign in front of me.” “Oh, I didn't realise.”",
+"“你已经签了？必须当我面签。”“哦，我不知道。”",
+"I didn't know.：我不知道\nSorry, my mistake.：抱歉我搞错了\nNobody told me.：没人告诉我"
+],
+"I won't sign it until I'm with you.": [
+"表示会在见证人面前再签。",
+"“OK, I'll print a new one. I won't sign it until I'm with you.”",
+"“好，我重新打印，等和你在一起时再签。”",
+"I'll wait to sign.：我等着签\nI'll sign in front of you.：当你面签\nNot yet.：还没"
+],
+"Have some photo ID ready.": [
+"提醒别人准备好带照片的证件。",
+"“When you come, have some photo ID ready.”",
+"“你来的时候，准备好带照片的证件。”",
+"Bring your licence.：带驾照\npassport：护照\nproof of identity：身份证明"
+],
+"Will my driver's licence do?": [
+"问驾照能不能作为证件。do 这里是“可以、足够”。",
+"“Will my driver's licence do?” “Yes, that's fine.”",
+"“驾照可以吗？”“可以。”",
+"Is my licence OK?：驾照行吗\nDoes this count?：这个算吗\nIs that enough?：够吗"
+],
+"What exactly am I agreeing to?": [
+"签文件前问清楚具体同意什么。",
+"“Before I sign, what exactly am I agreeing to?”",
+"“签字前，我到底同意了什么？”",
+"What does this mean?：这是什么意思\nWhat am I signing?：我在签什么\nCan you explain it?：能解释吗"
+],
+"I can't sign something I don't fully understand.": [
+"坚持不签看不懂的文件。",
+"“I'm sorry. I can't sign something I don't fully understand.”",
+"“抱歉，我不能签我没完全看懂的东西。”",
+"I need to read it first.：我要先看\nI need more time.：我需要时间\nLet me take it home.：让我带回家"
+],
+"I need to get independent legal advice first.": [
+"签重要合同前说要先咨询独立律师。",
+"“I need to get independent legal advice first.”",
+"“我需要先咨询独立的法律意见。”",
+"I'll talk to a lawyer.：我会咨询律师\nLegal Aid Queensland：昆州法律援助\ncommunity legal centre：社区法律中心"
+],
+"It's not about trust.": [
+"拒绝时说明不是不信任对方，而是原则。",
+"“It's not about trust. I just need to understand it.”",
+"“不是不信任你，我只是需要理解清楚。”",
+"I trust you, but…：我信你，但……\nIt's nothing personal.：不是针对你\nIt's just sensible.：只是谨慎"
+],
+"My home could be at risk.": [
+"说明签字（如担保）可能让自己的房子有风险。",
+"“If I guarantee the loan, my home could be at risk.”",
+"“如果我担保贷款，我的房子可能有风险。”",
+"I could lose my house.：我可能失去房子\nguarantor：担保人\nIt's a big risk.：风险很大"
+],
+"How does it work?": [
+"问某个机器、系统怎么用。",
+"“It's my first time at the recycling machine. How does it work?”",
+"“我第一次用回收机，怎么用？”",
+"How do I use it?：怎么用\nCan you show me?：能示范吗\nWhat do I do?：我该做什么"
+],
+"Do I need to take the lids off?": [
+"回收瓶子时问要不要拧掉瓶盖。",
+"“Do I need to take the lids off?” “You can leave them on.”",
+"“要拧掉瓶盖吗？”“可以留着。”",
+"Lids on or off?：瓶盖留不留\nDo I need to rinse them?：要冲洗吗\nDo labels matter?：标签有影响吗"
+],
+"Make sure they're empty.": [
+"提醒回收前把瓶罐倒空。",
+"“Make sure they're empty, or the machine won't take them.”",
+"“确保瓶子是空的，否则机器不收。”",
+"Empty them first.：先倒空\nNo liquid inside.：里面不能有液体\nDon't crush them.：别压扁"
+],
+"Do you take those?": [
+"问某种物品能不能回收或被接受。",
+"“I've got some wine bottles. Do you take those?”",
+"“我有一些酒瓶，你们收吗？”",
+"Are these accepted?：收这些吗\nCan I recycle these?：这些能回收吗\nContainers for Change：回收退款计划"
+],
+"Can I get the money in cash?": [
+"问回收的退款能不能拿现金。",
+"“Can I get the money in cash?” “Or we can transfer it.”",
+"“钱能拿现金吗？”“也可以转账。”",
+"Can I have cash?：能给现金吗\nbank transfer：银行转账\ndonate it to charity：捐给慈善"
+],
+"I think the machine counted wrong.": [
+"说机器计数错了。",
+"“I put in 50 cans, but I think the machine counted wrong.”",
+"“我放了 50 个罐，但机器好像数错了。”",
+"It didn't count them all.：没全数\nThe number's wrong.：数字不对\nSomething's off.：有点不对"
+],
+"What does your receipt say?": [
+"工作人员问你的收据上显示多少。",
+"“What does your receipt say?” “Only 38.”",
+"“你的收据上显示多少？”“只有 38。”",
+"Can I see your receipt?：能看收据吗\nHow many did it show?：显示多少\nCheck the slip.：看小票"
+],
+"I didn't know that mattered.": [
+"得知某个细节有影响时说以前不知道。",
+"“Crushed cans don't count.” “I didn't know that mattered.”",
+"“压扁的罐子不算。”“我不知道这有关系。”",
+"I didn't realise.：我没意识到\nNobody told me.：没人告诉我\nGood to know.：知道了"
+],
+"Is there anything you can do about it?": [
+"问对方能不能帮忙解决。",
+"“Is there anything you can do about it?” “I'll count them by hand.”",
+"“你能想点办法吗？”“我手工数。”",
+"Can you help?：能帮忙吗\nCan you fix it?：能解决吗\nWhat are my options?：我有什么选择"
+],
+"I'd like to suggest a collection bin.": [
+"在社区、公司提议设回收箱。",
+"“I'd like to suggest a collection bin in the staffroom.”",
+"“我建议在员工休息室放个回收箱。”",
+"What if we had…?：如果我们有……\nI propose…：我提议……\nIt'd be great to…：如果能……就好了"
+],
+"It's a fair concern.": [
+"承认对方担心合理。",
+"“Who'll empty it?” “It's a fair concern.”",
+"“谁来清？”“这个担心合理。”",
+"Good point.：好观点\nI understand.：我理解\nThat's reasonable.：合理"
+],
+"We'll take turns.": [
+"提出轮流负责的办法。",
+"“We'll take turns emptying it each week.”",
+"“我们每周轮流清理。”",
+"Let's rotate.：轮换\na roster：值班表\nEveryone does a week.：每人一周"
+],
+"Why don't we try it for three months?": [
+"提议先试行一段时间。",
+"“Why don't we try it for three months and see?”",
+"“我们为什么不先试三个月看看？”",
+"Let's trial it.：试行\nLet's give it a go.：试试\nWe can review later.：以后再评估"
+],
+"What's the net for?": [
+"在昆州海滩问防水母网是做什么的。",
+"“What's the net for?” “It keeps the stingers out.”",
+"“那张网是干嘛的？”“防水母的。”",
+"What's that for?：那是干嘛的\nstinger net：防水母网\nswim enclosure：游泳围网"
+],
+"What should we do if someone gets stung?": [
+"问被水母蜇了该怎么办。",
+"“What should we do if someone gets stung?” “Pour vinegar on it and call us.”",
+"“如果有人被蜇了怎么办？”“倒醋，然后叫我们。”",
+"first aid for stings：蜇伤急救\nvinegar：醋\nDon't rub it.：别揉"
+],
+"Come straight to us.": [
+"救生员让你出事直接去找他们。",
+"“If anything happens, come straight to us.”",
+"“有任何情况，直接来找我们。”",
+"Find a lifeguard.：找救生员\nRaise your arm.：举手求救\nWe're at the red and yellow flags.：我们在红黄旗那"
+],
+"My friend's been stung by a jellyfish.": [
+"告诉救生员朋友被水母蜇了。",
+"“Help! My friend's been stung by a jellyfish!”",
+"“救命！我朋友被水母蜇了！”",
+"He was stung.：他被蜇了\na bluebottle：僧帽水母\nan Irukandji：伊鲁坎吉水母"
+],
+"He's in a lot of pain.": [
+"说病人很疼。",
+"“He's in a lot of pain. He can't stop shaking.”",
+"“他很疼，一直发抖。”",
+"He's hurting badly.：疼得厉害\nsevere pain：剧痛\nHe's crying out.：他在叫"
+],
+"He's awake, but he's breathing fast.": [
+"描述意识清醒但呼吸急促。",
+"“He's awake, but he's breathing fast and sweating.”",
+"“他醒着，但呼吸很快，还出汗。”",
+"He's conscious.：有意识\nrapid breathing：呼吸急促\nHe's struggling.：他很难受"
+],
+"Pour it over the sting.": [
+"救生员教你把醋倒在蜇伤处。",
+"“Here's the vinegar. Pour it over the sting for 30 seconds.”",
+"“醋在这，倒在蜇伤处 30 秒。”",
+"Apply vinegar.：涂醋\nDon't use fresh water.：别用淡水\nKeep him still.：让他别动"
+],
+"Tell me if he gets worse.": [
+"请人留意病人，恶化时马上告诉。",
+"“The ambulance is coming. Tell me if he gets worse.”",
+"“救护车来了，他变严重就告诉我。”",
+"Keep an eye on him.：盯着他\nLet me know if…：如果……告诉我\nWatch his breathing.：看他呼吸"
+],
+"A voucher's no use to us.": [
+"对方只给代金券时说这对你没用，要退款。",
+"“We're flying home tomorrow. A voucher's no use to us.”",
+"“我们明天就回国了，代金券对我们没用。”",
+"We want a refund.：我们要退款\nWe can't use it.：用不了\nCash back, please.：请退现"
+],
+"Could you show me where it says that?": [
+"对方引用规定时请他出示条文。",
+"“No refunds? Could you show me where it says that?”",
+"“不退款？能给我看哪里写着吗？”",
+"Where's that written?：写在哪\nCan I see the policy?：能看规定吗\nin the terms and conditions：在条款里"
+],
+"Could you email me a confirmation?": [
+"请对方邮件确认退款或安排。",
+"“Great, thanks. Could you email me a confirmation?”",
+"“太好了，谢谢。能发邮件确认吗？”",
+"Send me a confirmation.：发确认给我\nI'd like it in writing.：我要书面的\nCan I get a receipt?：能给收据吗"
+],
+"No hard feelings.": [
+"争执解决后表示不记仇。",
+"“Sorry about before.” “No hard feelings.”",
+"“之前的事抱歉。”“没事，不介意。”",
+"It's all good.：没事了\nDon't worry about it.：别在意\nWe're good.：我们没事"
+],
+"I think it's the heat.": [
+"说不舒服可能是因为太热。",
+"“I feel dizzy. I think it's the heat.”",
+"“我头晕，我觉得是太热了。”",
+"heat stroke：中暑\nI'm overheating.：我太热了\nI need some shade.：我需要阴凉"
+],
+"Take small sips.": [
+"提醒慢慢小口喝水。",
+"“Here's some water. Take small sips.”",
+"“给你水，小口喝。”",
+"Drink slowly.：慢慢喝\nDon't gulp it.：别大口喝\nlittle by little：一点点"
+],
+"My head hurts a bit too.": [
+"补充说还有其他症状。",
+"“I feel sick, and my head hurts a bit too.”",
+"“我恶心，头也有点疼。”",
+"I've got a headache.：我头疼\nI'm also…：我还……\nAnd…：还有……"
+],
+"I'm glad you said something.": [
+"感谢别人说出问题，让你能及时帮忙。",
+"“I'm glad you said something. Let's get you inside.”",
+"“幸好你说了，我们进屋吧。”",
+"Good thing you told me.：幸好你告诉我\nThanks for speaking up.：谢谢你说出来\nAlways tell me.：一定要告诉我"
+],
+"I'd like to report a couple of hazards.": [
+"向上司报告工作场所的安全隐患。",
+"“I'd like to report a couple of hazards on site.”",
+"“我想报告工地上的几个隐患。”",
+"safety issue：安全问题\nhazard report：隐患报告\nIt's not safe.：不安全"
+],
+"Someone nearly slipped this morning.": [
+"举例说明隐患差点造成事故。",
+"“Someone nearly slipped this morning on the wet floor.”",
+"“今天早上有人差点在湿地板上滑倒。”",
+"near miss：险情\nnearly fell：差点摔\nIt could have been bad.：可能很严重"
+],
+"I've already put one out.": [
+"说明你已经采取了临时措施，比如放了警示牌。",
+"“We need a wet floor sign. I've already put one out.”",
+"“需要湿地警示牌，我已经放了一个。”",
+"I've done…already.：我已经……了\nas a quick fix：作为临时办法\nI've blocked it off.：我已经隔开了"
+],
+"Until it's fixed, could we use the small ones?": [
+"提出问题修好之前的临时方案。",
+"“The big ladder's broken. Until it's fixed, could we use the small ones?”",
+"“大梯子坏了，修好之前能用小的吗？”",
+"In the meantime…：在此期间……\nFor now…：目前……\nTemporarily…：暂时……"
+],
+"Good on you.": [
+"澳洲口语，称赞对方做得好。",
+"“I reported the broken rail.” “Good on you.”",
+"“我报告了坏掉的扶手。”“干得好。”",
+"Well done.：做得好\nNice work.：干得不错\nGood job.：好样的"
+],
+"We're behind schedule.": [
+"说项目进度落后了。",
+"“We're behind schedule, so we need to work faster.”",
+"“我们进度落后了，得加快。”",
+"We're running late.：进度慢了\nWe're behind.：落后了\nWe need to catch up.：得赶上"
+],
+"I'm happy to start at five tomorrow.": [
+"提出替代方案：早点开工避开高温。",
+"“It's too hot at 2 pm. I'm happy to start at five tomorrow.”",
+"“下午两点太热了，我愿意明天五点开工。”",
+"I can come in early.：我能早来\nI'd rather work mornings.：我更想早上工作\navoid the heat：避开高温"
+],
+"I get that.": [
+"澳洲口语，表示理解对方。",
+"“We need this done by Friday.” “I get that, but it's 40 degrees.”",
+"“周五前要做完。”“我理解，但现在 40 度。”",
+"I understand.：我理解\nFair enough.：有道理\nI know.：我知道"
+],
+"There's a serious risk to my health.": [
+"说明某工作安排对健康有严重风险，有权拒绝。",
+"“Working in this heat, there's a serious risk to my health.”",
+"“在这种高温下工作，对我的健康有严重风险。”",
+"It's unsafe.：不安全\nWHS：工作健康与安全\nI have the right to stop work.：我有权停工"
+],
+"Thanks for hearing me out.": [
+"感谢对方耐心听你说完。",
+"“I know we disagree. Thanks for hearing me out.”",
+"“我知道我们意见不同，谢谢你听我说完。”",
+"Thanks for listening.：谢谢倾听\nI appreciate your time.：感谢你的时间\nThanks for understanding.：谢谢理解"
+],
+"I'd like to enrol my son in Prep.": [
+"给孩子报名上学前班（昆州 Prep = 小学预备班）。",
+"“I'd like to enrol my son in Prep for next year.”",
+"“我想给儿子报名明年的预备班。”",
+"enrolment：入学\nkindy：幼儿园\nYear 1：一年级"
+],
+"He turns five in March.": [
+"说明孩子的年龄和生日。",
+"“He turns five in March, so he's eligible, right?”",
+"“他三月满五岁，所以符合条件对吧？”",
+"He'll be five by…：……前满五岁\nHis birthday is…：他生日是……\ndate of birth：出生日期"
+],
+"What documents do we need?": [
+"问报名需要什么文件。",
+"“What documents do we need?” “Birth certificate, proof of address and immunisation record.”",
+"“需要什么文件？”“出生证、地址证明和疫苗记录。”",
+"What do I need to bring?：要带什么\nbirth certificate：出生证\nproof of address：地址证明"
+],
+"Is a power bill OK?": [
+"问电费单能不能作为地址证明。",
+"“For proof of address, is a power bill OK?” “Yes, a recent one.”",
+"“地址证明用电费单可以吗？”“可以，要近期的。”",
+"Does a lease count?：租约算吗\nIs a bank statement OK?：银行对账单行吗\nWill this do?：这个行吗"
+],
+"She's quiet at first.": [
+"告诉老师孩子一开始比较内向。",
+"“She's quiet at first, but she opens up once she knows you.”",
+"“她一开始很安静，熟了就会放开。”",
+"She's shy.：她害羞\nShe takes a while to warm up.：她需要时间适应\nShe's a bit reserved.：有点拘谨"
+],
+"She's not confident speaking yet.": [
+"告诉老师孩子还不太敢说英语。",
+"“She understands a lot, but she's not confident speaking yet.”",
+"“她能听懂很多，但还不太敢说。”",
+"She's still learning English.：她还在学英语\nShe's nervous to speak.：她不敢说\nShe speaks Mandarin at home.：在家说普通话"
+],
+"She's allergic to peanuts.": [
+"告诉学校孩子过敏。",
+"“She's allergic to peanuts. Here's her action plan.”",
+"“她对花生过敏，这是她的应急方案。”",
+"allergy action plan：过敏应急方案\nEpiPen：肾上腺素笔\nnut-free：无坚果"
+],
+"Who should I give it to?": [
+"问表格或药物该交给谁。",
+"“I've filled in the medical form. Who should I give it to?”",
+"“我填好了医疗表，交给谁？”",
+"Where do I hand it in?：交到哪\nIs it the office?：是办公室吗\nWho's in charge of…?：谁负责……"
+],
+"Thanks for making time to see us.": [
+"正式会面开始时感谢对方抽时间。",
+"“Thanks for making time to see us. We know you're busy.”",
+"“谢谢你抽时间见我们，知道你很忙。”",
+"Thanks for meeting with us.：谢谢会面\nThanks for your time.：谢谢你的时间\nWe appreciate it.：感谢"
+],
+"Is there a waiting list?": [
+"名额满了时问能不能排候补。",
+"“The school's full? Is there a waiting list?”",
+"“学校满了？有候补名单吗？”",
+"Can we go on the list?：能排候补吗\nHow long is the wait?：要等多久\nWhat number are we?：我们排第几"
+],
+"Could I get that in writing?": [
+"请对方把答复写成书面。",
+"“Could I get that in writing, so I can show the other school?”",
+"“能书面给我吗？我好给另一所学校看。”",
+"Can you email that?：能发邮件吗\nA letter would help.：给封信会有帮助\nFor my records.：留作记录"
+],
+"When do places usually come up?": [
+"问名额一般什么时候空出来。",
+"“When do places usually come up?” “Often at the end of term.”",
+"“名额一般什么时候空出来？”“通常在学期末。”",
+"When might a spot open?：什么时候可能有位\nHow often do people leave?：多常有人走\nIs it likely?：可能吗"
+],
+"I'll check back then.": [
+"说到时候再来问。",
+"“Try again in June.” “OK, I'll check back then.”",
+"“六月再来问问。”“好，到时再来确认。”",
+"I'll call again then.：到时再打\nI'll follow up.：我会跟进\nI'll come back in June.：六月再来"
+],
+"How long have you been in Brisbane?": [
+"和新认识的移民朋友聊天时问来了多久。",
+"“How long have you been in Brisbane?” “Almost three years now.”",
+"“你来布里斯班多久了？”“快三年了。”",
+"When did you move here?：什么时候搬来的\nHow long have you been in Australia?：来澳洲多久了\nDo you like it here?：喜欢这里吗"
+],
+"What do you do?": [
+"认识新朋友时问对方的职业，不是问“你在干嘛”。",
+"“Nice to meet you. What do you do?” “I'm a nurse at the local hospital.”",
+"“很高兴认识你，你是做什么的？”“我在本地医院当护士。”",
+"What do you do for work?：你做什么工作\nWhat line of work are you in?：你在哪个行业\nWhat are you doing?：你在干嘛（意思不同）"
+],
+"Speech! Speech!": [
+"生日会、婚礼、退休宴上起哄让主角讲几句。",
+"“Happy birthday, Grandpa! Speech! Speech!”",
+"“爷爷生日快乐！讲两句！讲两句！”",
+"Say a few words!：说几句\nCheers!：干杯\nThree cheers for…!：为……欢呼三声"
+],
+"It's completely slipped my mind.": [
+"完全忘了某件事，道歉时说。",
+"“Did you bring the forms?” “Oh no, it's completely slipped my mind.”",
+"“你带表格了吗？”“糟了，我完全忘了。”",
+"I totally forgot.：我完全忘了\nIt went out of my head.：忘得一干二净\nSorry, I'll bring it tomorrow.：抱歉，我明天带"
+],
+"I have no idea.": [
+"完全不知道答案。",
+"“When's the next bus?” “I have no idea. Let's check the app.”",
+"“下一班公交几点？”“我完全不知道，查一下 App。”",
+"No idea.：不知道\nI haven't got a clue.：毫无头绪\nBeats me.：把我难住了"
+],
+"No need to worry.": [
+"让别人放心，不用担心。",
+"“Is the surgery risky?” “No need to worry. It's very common.”",
+"“手术有风险吗？”“不用担心，很常见的。”",
+"Don't worry.：别担心\nIt's nothing to worry about.：没什么好担心的\nYou'll be right.：会没事的（澳洲）"
+],
+"That's not my responsibility.": [
+"工作中说明某事不归你负责，语气要注意，可能显得推卸。",
+"“Why wasn't the rubbish collected?” “Sorry, that's not my responsibility. Let me find the right person.”",
+"“垃圾怎么没收？”“抱歉这不归我负责，我帮你找负责的人。”",
+"That's not my area.：不归我管\nThat's not my job.：不是我的工作（更直接）\nYou'd need to talk to…：你得找……"
+],
+"That's beside the point.": [
+"对方说的和正在讨论的主题无关。",
+"“But the car is red!” “That's beside the point. It's too expensive.”",
+"“但车是红色的！”“这不是重点，它太贵了。”",
+"That's not the issue.：那不是问题所在\nThat's irrelevant.：不相关\nLet's stick to the point.：说回正题"
+],
+"It's quite a challenge.": [
+"说某事挺难，有挑战性。",
+"“How's learning to drive?” “It's quite a challenge at my age.”",
+"“学车怎么样？”“我这年纪挺有挑战的。”",
+"It's tough.：很难\nIt's not easy.：不容易\nIt's a real test.：真是考验"
+],
+"Take a look at this.": [
+"叫别人看你手上的东西、屏幕或文件。",
+"“Take a look at this. Is this a scam email?”",
+"“你看一下这个，是诈骗邮件吗？”",
+"Have a look.：看一下\nCheck this out.：看看这个（随意）\nWhat do you think of this?：你觉得这个怎样"
+],
+"Hear me out.": [
+"请别人先听你把话说完，别急着反对。",
+"“Hear me out. I think we should sell the car.”",
+"“听我把话说完，我觉得我们应该卖车。”",
+"Let me finish.：让我说完\nJust listen for a minute.：先听我说一分钟\nGive me a chance to explain.：给我个机会解释"
+],
+"I think you might be mistaken.": [
+"礼貌地指出对方可能弄错了。",
+"“You owe $300.” “I think you might be mistaken. I paid last week.”",
+"“你欠 300 块。”“你可能弄错了，我上周付过了。”",
+"I don't think that's right.：好像不对\nThere might be a mistake.：可能有误\nYou're wrong.：你错了（很直接）"
+],
+"Let's get going.": [
+"催大家出发。",
+"“Everyone ready? Let's get going.”",
+"“都准备好了？我们走吧。”",
+"Let's go.：走吧\nLet's hit the road.：上路吧\nTime to go.：该走了"
+],
+"Come on over.": [
+"热情地邀请别人来你家或过来。",
+"“I'm bored.” “Come on over. I've made scones.”",
+"“好无聊。”“来我家吧，我做了司康饼。”",
+"Come round.：过来（英澳）\nPop over.：过来坐坐\nDrop by any time.：随时来"
+],
+"Could you write that down for me?": [
+"怕听错地址、时间、名字，请对方写下来。",
+"“Your appointment is on the 14th at 2:45.” “Could you write that down for me?”",
+"“您的预约是 14 号 2 点 45。”“能帮我写下来吗？”",
+"Could you text it to me?：能发短信给我吗\nCan I have that in writing?：能给我书面的吗\nLet me write it down.：我记一下"
+],
+"Could I have a Mandarin interpreter, please?": [
+"在医院、政府部门需要口译时提出。TIS National 很多服务免费。",
+"“Could I have a Mandarin interpreter, please? I want to understand everything.”",
+"“能给我找一位普通话口译员吗？我想全部听懂。”",
+"I need an interpreter.：我需要口译\nCantonese：粤语\nIs there someone who speaks Chinese?：有人会说中文吗"
+],
+"Is there a cost for the interpreter?": [
+"问口译服务要不要钱。",
+"“Is there a cost for the interpreter?” “No, it's free for medical appointments.”",
+"“口译要收费吗？”“不收，看病是免费的。”",
+"Is it free?：免费吗\nDo I have to pay?：要付钱吗\nWho pays for it?：谁付钱"
+],
+"So, just to check, you need two forms?": [
+"复述对方的话来确认自己听懂了。",
+"“So, just to check, you need two forms?” “Yes, and a copy of your ID.”",
+"“我确认一下，您需要两份表格？”“是的，还有证件复印件。”",
+"Just to confirm…：确认一下……\nSo you're saying…：您是说……\nLet me check I've got this right.：我确认一下理解对了没"
+],
+"What does that word mean?": [
+"听到或看到不懂的词时问。",
+"“It's an excess.” “What does that word mean?” “It's the amount you pay first.”",
+"“这是自付额。”“那个词什么意思？”“就是你先要付的钱。”",
+"What's that?：那是什么\nSorry, I don't know that word.：抱歉我不认识这词\nCould you explain…?：能解释一下……吗"
+],
+"Could you say that in simple English?": [
+"对方用专业词或说得复杂，请他简单点说。",
+"“Could you say that in simple English? I'm still learning.”",
+"“能用简单的英语说吗？我还在学。”",
+"In plain English, please.：说简单点\nWhat does that mean for me?：对我意味着什么\nCould you explain it another way?：能换个说法吗"
+],
+"I understand some of it, but not everything.": [
+"如实告诉对方你只听懂一部分，避免误会。",
+"“Do you understand the contract?” “I understand some of it, but not everything.”",
+"“合同你看懂了吗？”“懂一部分，不是全部。”",
+"I got most of it.：大部分懂了\nI'm not sure about this part.：这部分不确定\nCould you go over it again?：能再讲一遍吗"
+],
+"I'd like to read it before I sign.": [
+"签合同、同意书前要先看清楚，是你的权利。",
+"“Just sign here.” “I'd like to read it before I sign.”",
+"“在这签就行。”“我想先看完再签。”",
+"Can I have a moment to read it?：能给我点时间看吗\nI need to check it first.：我得先看\nI'm not ready to sign.：我还不想签"
+],
+"Can I take this home and read it?": [
+"想把文件带回家慢慢看或请家人帮忙看。",
+"“Can I take this home and read it? My son can help me.”",
+"“我能带回家看吗？我儿子可以帮我。”",
+"Can I have a copy?：能给我一份吗\nCan I get back to you?：我回头答复你行吗\nI'd like some time to think.：我想要点时间考虑"
+],
+"Do you have an emergency kit?": [
+"风暴、洪水、山火季节提醒家人准备应急包。",
+"“Storm season's coming. Do you have an emergency kit?”",
+"“风暴季要来了，你有应急包吗？”",
+"Get Ready Queensland：昆州防灾准备\ntorch, radio, batteries：手电、收音机、电池\nfirst aid kit：急救包"
+],
+"We need to leave now.": [
+"接到疏散警告，马上要走。",
+"“The water's rising. We need to leave now.”",
+"“水在涨，我们得马上走。”",
+"Evacuate now.：立即撤离\nGrab the essentials.：拿上必需品\nDon't wait.：别等"
+],
+"Which evacuation centre should we go to?": [
+"疏散时问该去哪个避难中心。",
+"“Which evacuation centre should we go to?” “The school hall on Main Road.”",
+"“我们该去哪个避难中心？”“Main 路上的学校礼堂。”",
+"Where's the nearest shelter?：最近的避难所在哪\nCheck the council website.：看市政网站\nCan we bring pets?：能带宠物吗"
+],
+"Move the car under cover.": [
+"冰雹、风暴来之前把车停到车库或有顶的地方。",
+"“There's hail coming. Move the car under cover.”",
+"“冰雹要来了，把车停到有顶的地方。”",
+"Put the car in the garage.：把车停进车库\nCover the car.：盖住车\nhail damage：冰雹损坏"
+],
+"Tie down anything loose outside.": [
+"风暴前把院子里的东西绑好或收进屋，防止被吹飞。",
+"“Tie down anything loose outside, like the trampoline.”",
+"“把外面松动的东西绑好，比如蹦床。”",
+"Bring the outdoor furniture in.：把户外家具搬进来\nSecure the bins.：固定好垃圾桶\nClear the gutters.：清理排水槽"
+],
+"Stay away from the windows.": [
+"暴风雨时待在远离窗户的地方。",
+"“The wind's really strong. Stay away from the windows.”",
+"“风很大，离窗户远点。”",
+"Go to the strongest room.：去最坚固的房间\nShelter in the bathroom.：躲在浴室\nKeep your head down.：低头"
+],
+"Is it safe to go home yet?": [
+"疏散后问能不能回家了。",
+"“Is it safe to go home yet?” “Not until the water goes down.”",
+"“现在能安全回家了吗？”“要等水退了。”",
+"Can we go back?：能回去了吗\nWhen will the road open?：路什么时候通\nIs the power back on?：电恢复了吗"
+],
+"A tree has fallen on our roof.": [
+"风暴后报告紧急情况，可打 SES 132 500。",
+"“A tree has fallen on our roof. Can the SES help?”",
+"“一棵树倒在我们屋顶上了，SES 能帮忙吗？”",
+"SES 132 500：州紧急服务\nThe roof is leaking.：屋顶漏水\nThere are power lines down.：电线掉下来了"
+],
+"Is it safe to swim here today?": [
+"去海滩前问救生员今天能不能游泳。",
+"“Is it safe to swim here today?” “Yes, between the flags.”",
+"“今天这里能游泳吗？”“可以，在旗子之间。”",
+"Are the lifeguards on?：救生员在吗\nIs the water rough?：浪大吗\nWhere are the flags?：旗子在哪"
+],
+"Are there any stingers at the moment?": [
+"昆州北部夏天有毒水母，游泳前要问。",
+"“Are there any stingers at the moment?” “Yes, swim inside the net.”",
+"“现在有水母吗？”“有，在防护网里游。”",
+"stinger season：水母季（约 11 月到 5 月）\nstinger net：防水母网\nbox jellyfish：箱水母"
+],
+"I got caught in a rip.": [
+"说自己刚才被离岸流卷住了。",
+"“I got caught in a rip, but the lifeguard pulled me out.”",
+"“我被离岸流卷住了，救生员把我拉了出来。”",
+"The current took me out.：水流把我卷出去了\nI couldn't swim back.：游不回来\nI nearly drowned.：差点淹死"
+],
+"Raise your arm and float.": [
+"被离岸流卷走时的自救方法，别拼命往回游。",
+"“If you're in a rip, don't panic. Raise your arm and float.”",
+"“遇到离岸流别慌，举手漂着。”",
+"Stay calm.：保持冷静\nSwim parallel to the shore.：平行海岸游\nSignal for help.：发求救信号"
+],
+"He's been stung by a jellyfish.": [
+"有人被水母蜇了，向救生员或 000 求助。",
+"“Help! He's been stung by a jellyfish!”",
+"“救命！他被水母蜇了！”",
+"Pour vinegar on it.：浇醋\nCall 000.：打 000\nDon't rub it.：别揉"
+],
+"Is there any vinegar nearby?": [
+"被水母蜇后需要醋冲洗，海滩常有醋站。",
+"“Is there any vinegar nearby?” “There's a vinegar station by the flags.”",
+"“附近有醋吗？”“旗子旁边有醋站。”",
+"vinegar station：醋站\nfirst aid：急救\nlifeguard tower：救生塔"
+],
+"Where can I hire a stinger suit?": [
+"在北昆州海滩租防水母衣。",
+"“Where can I hire a stinger suit?” “At the surf shop.”",
+"“哪里能租防水母衣？”“冲浪店。”",
+"Can I rent…?：能租……吗\nHow much per day?：一天多少钱\nwetsuit：潜水衣"
+],
+"Are there crocs in this river?": [
+"在北昆州河边、海边问有没有鳄鱼。看到警告牌一定要远离。",
+"“Are there crocs in this river?” “Yes, don't swim here.”",
+"“这条河里有鳄鱼吗？”“有，别在这游泳。”",
+"crocs：鳄鱼（crocodiles 口语）\nBe Crocwise.：鳄鱼安全口号\nObey the signs.：遵守警示牌"
+],
+"Stay well back from the water's edge.": [
+"在有鳄鱼、大浪的地方提醒离水边远点。",
+"“Stay well back from the water's edge. Crocs can be anywhere.”",
+"“离水边远一点，鳄鱼可能在任何地方。”",
+"Keep away from the edge.：远离边缘\nDon't stand on the rocks.：别站石头上\nWatch the waves.：注意浪"
+],
+"I'm feeling dizzy.": [
+"天热、生病或血压问题时说头晕。",
+"“I'm feeling dizzy. I need to sit down.”",
+"“我头晕，得坐下。”",
+"I feel light-headed.：我头有点晕\nThe room is spinning.：天旋地转\nI feel faint.：快晕了"
+],
+"I need to take a break in the shade.": [
+"天热在户外工作时，感觉不舒服就要说。",
+"“I need to take a break in the shade. It's too hot.”",
+"“我得去阴凉处歇会，太热了。”",
+"I need to cool down.：我要降温\nCan I have a drink break?：能喝水休息吗\nI'm overheating.：我太热了"
+],
+"Where can I fill up my water bottle?": [
+"在工地、公园、活动上找饮水点。",
+"“Where can I fill up my water bottle?” “There's a tap by the toilets.”",
+"“哪里能装水？”“厕所旁有水龙头。”",
+"Is there a bubbler?：有饮水机吗（澳洲叫 bubbler）\ndrinking fountain：饮水器\nIs the tap water OK?：自来水能喝吗"
+],
+"Can we start earlier because of the heat?": [
+"热浪天工作，建议早点开工避开最热时段。",
+"“Can we start earlier because of the heat? It'll be 40 by noon.”",
+"“天太热能早点开工吗？中午就到 40 度了。”",
+"Can we finish earlier?：能早点收工吗\nheatwave：热浪\nwork safely in the heat：高温安全作业"
+],
+"I'd like to report a hazard.": [
+"工作场所发现安全隐患，向主管报告。你有这个权利。",
+"“I'd like to report a hazard. The floor near the freezer is wet.”",
+"“我想报告一个安全隐患，冷库旁的地板是湿的。”",
+"There's a safety issue.：有安全问题\nSomeone could get hurt.：可能有人受伤\nWHS：工作健康与安全"
+],
+"I don't feel safe doing this.": [
+"工作时觉得不安全，可以拒绝并说明。",
+"“I don't feel safe doing this without a harness.”",
+"“没有安全带我觉得这样做不安全。”",
+"This isn't safe.：这不安全\nI need proper equipment.：我需要合适的装备\nCan someone help me?：能有人帮我吗"
+],
+"Has anyone shown you how to use this?": [
+"主管或同事确认新人是否受过培训。",
+"“Has anyone shown you how to use this?” “No, not yet.”",
+"“有人教过你怎么用这个吗？”“还没有。”",
+"Have you been trained?：你培训过吗\nDo you know how to use it?：你会用吗\nLet me show you.：我教你"
+],
+"I haven't been trained on this machine.": [
+"不会用机器就直说，不要冒险操作。",
+"“Can you run the forklift?” “I haven't been trained on this machine.”",
+"“你能开叉车吗？”“我没受过这台机器的培训。”",
+"I don't have a licence for this.：我没这个证\nCan you show me first?：能先教我吗\nI'm not qualified.：我没资质"
+],
+"You're looking a bit red. Are you OK?": [
+"看到同事在高温下脸红，关心地问，可能是中暑征兆。",
+"“You're looking a bit red. Are you OK? Have some water.”",
+"“你脸有点红，还好吗？喝点水。”",
+"You look pale.：你脸色发白\nDo you need a break?：要休息吗\nSit down for a bit.：坐一会儿"
+],
+"I'd like to add this to the condition report.": [
+"入住时发现房屋有损坏，要写进房屋状况报告，保护押金。",
+"“There's a crack in the tile. I'd like to add this to the condition report.”",
+"“瓷砖有裂缝，我想写进房屋状况报告。”",
+"Please note this damage.：请记下这个损坏\nIt was already like this.：本来就是这样\nEntry condition report：入住状况报告"
+],
+"I took photos when I moved in.": [
+"退押金有争议时，用照片证明损坏不是你造成的。",
+"“That mark was there already. I took photos when I moved in.”",
+"“那印子原来就有，我搬进来时拍了照。”",
+"I have evidence.：我有证据\nHere are the photos.：这是照片\nThey're dated.：有日期"
+],
+"It's just fair wear and tear.": [
+"说磨损是正常使用造成的，房东不能从押金里扣钱。",
+"“The carpet is worn.” “It's just fair wear and tear after five years.”",
+"“地毯磨损了。”“住了五年，这是正常磨损。”",
+"normal use：正常使用\nIt's not damage.：这不是损坏\nThat's expected.：这是正常的"
+],
+"There's a gas leak. It's urgent.": [
+"报告紧急维修，房东或中介必须马上处理。",
+"“There's a gas leak. It's urgent. I've turned off the meter.”",
+"“煤气漏了，很紧急，我已经关了表。”",
+"emergency repair：紧急维修\nI can smell gas.：我闻到煤气味\nCall the gas company.：打给燃气公司"
+],
+"Could you put that in writing, please?": [
+"房东、中介口头答应的事，要求书面确认。",
+"“We'll fix the fence next month.” “Could you put that in writing, please?”",
+"“我们下个月修围栏。”“能写成书面的吗？”",
+"Can you email me?：能发邮件给我吗\nI'd like it in writing.：我要书面的\nPlease confirm by email.：请邮件确认"
+],
+"When was the last rent increase?": [
+"收到涨租通知时问上次涨租时间。昆州规定 12 个月内只能涨一次。",
+"“When was the last rent increase?” “Fourteen months ago.”",
+"“上次涨租是什么时候？”“十四个月前。”",
+"How much is the increase?：涨多少\nCan I see the notice?：能看通知吗\nIs that allowed?：这样合法吗"
+],
+"How do I get my bond back?": [
+"退租时问怎么拿回押金。昆州押金由 RTA 保管。",
+"“How do I get my bond back?” “Fill in a refund form with the RTA.”",
+"“我怎么拿回押金？”“向 RTA 填退款表。”",
+"bond refund：押金退款\nRTA：住宅租赁管理局\nexit condition report：退房状况报告"
+],
+"Which platform for the airport train?": [
+"在火车站问去机场的火车在哪个站台。",
+"“Which platform for the airport train?” “Platform 2, every half an hour.”",
+"“去机场的火车在几号站台？”“2 号站台，半小时一班。”",
+"Where do I catch…?：在哪坐……\nWhich line is it?：哪条线\nAirtrain：机场快线"
+],
+"Is it still fifty cents?": [
+"问昆州公交是不是还是 50 分钱一程（公共交通优惠票价）。",
+"“Is it still fifty cents?” “Yes, any trip on Translink.”",
+"“还是五毛钱吗？”“是的，Translink 任何行程都是。”",
+"How much is the fare?：车费多少\nHas the price changed?：价格变了吗\nIs it free for seniors?：老人免费吗"
+],
+"Don't forget to tap off.": [
+"下车时提醒别人刷卡，否则会被扣最高车费。",
+"“Here's our stop. Don't forget to tap off.”",
+"“到站了，别忘了刷卡下车。”",
+"tap on：上车刷卡\ngo card：昆州交通卡\nYou'll be charged more.：会多扣钱"
+],
+"Can I use my bank card?": [
+"问能不能直接用银行卡拍卡坐车。",
+"“Can I use my bank card?” “Yes, just tap on and off.”",
+"“能刷银行卡吗？”“能，上下车拍一下就行。”",
+"Can I pay by phone?：能用手机付吗\ncontactless：非接触支付\nDo I need a go card?：需要交通卡吗"
+],
+"How many stops until South Bank?": [
+"坐车时问还有几站到目的地。",
+"“How many stops until South Bank?” “Three more.”",
+"“到 South Bank 还有几站？”“还有三站。”",
+"Is South Bank next?：下一站是 South Bank 吗\nCan you tell me when we get there?：到了能告诉我吗\nHave I missed my stop?：我坐过站了吗"
+],
+"Does the ferry run on Sundays?": [
+"问渡轮、公交某天开不开。",
+"“Does the ferry run on Sundays?” “Yes, but less often.”",
+"“渡轮周日开吗？”“开，但班次少。”",
+"What's the timetable?：时刻表是\nIs there a public holiday timetable?：有假日时刻表吗\nCityCat：布里斯班河上的快速渡轮"
+],
+"Cheers, driver!": [
+"下公交时谢谢司机，澳洲人很常这样做。",
+"“This is my stop. Cheers, driver!” “No worries!”",
+"“我到站了，谢谢师傅！”“不客气！”",
+"Thanks, driver!：谢谢师傅\nThank you!：谢谢\nHave a good day!：祝你愉快"
+],
+"I'd like to transfer my overseas licence.": [
+"去交通局把外国驾照换成昆州驾照。",
+"“I'd like to transfer my overseas licence. I've been here three months.”",
+"“我想转换海外驾照，我来了三个月。”",
+"convert my licence：转驾照\nTMR：昆州交通与主要道路部\noverseas licence：海外驾照"
+],
+"Do I need to sit a test?": [
+"问换驾照要不要考试。",
+"“Do I need to sit a test?” “Yes, a written test and a practical test.”",
+"“我需要考试吗？”“要，笔试和路考。”",
+"Do I need to take a test?：要考试吗\nwritten test：笔试\npractical test：路考"
+],
+"Here's my licence and the translation.": [
+"办驾照时递交原件和英文翻译件。",
+"“Here's my licence and the translation. It's NAATI certified.”",
+"“这是我的驾照和翻译件，是 NAATI 认证的。”",
+"certified translation：认证翻译\nHere are my documents.：这是我的文件\nproof of identity：身份证明"
+],
+"I'd like to book a practical driving test.": [
+"预约路考。",
+"“I'd like to book a practical driving test, please.”",
+"“我想预约路考。”",
+"book online：网上预约\nthe earliest date：最早的日期\nCan I use my own car?：能用自己的车吗"
+],
+"Give way to the right.": [
+"澳洲交通规则：在没有标志的路口和环岛让右边来的车先行。",
+"“At the roundabout, give way to the right.”",
+"“在环岛让右边的车先行。”",
+"Give way.：让行（澳洲标志）\nyield：让行（美式）\nStop sign：停车标志"
+],
+"Is my rego still current?": [
+"问车辆注册是否还有效，过期开车会被罚。",
+"“Is my rego still current?” “It expires next week.”",
+"“我的车辆注册还有效吗？”“下周到期。”",
+"rego：车辆注册（澳洲口语）\nrenew my rego：续注册\nunregistered：未注册"
+],
+"You can't park here.": [
+"告诉别人这里禁止停车。",
+"“Sorry, you can't park here. It's a bus zone.”",
+"“抱歉，这里不能停车，是公交区。”",
+"No Parking：禁止停车\nNo Standing：禁止停靠\nClearway：高峰禁停路段"
+],
+"I didn't see the sign.": [
+"被警察或检查员拦下时解释没看到标志，不过通常还是会被罚。",
+"“You were speeding.” “Sorry, I didn't see the sign.”",
+"“你超速了。”“抱歉，我没看到标志。”",
+"I didn't realise.：我没意识到\nIt won't happen again.：不会再犯\nCan I appeal?：能申诉吗"
+],
+"Watch out for roos at dusk.": [
+"黄昏在乡下开车，袋鼠常跑上马路，提醒注意。",
+"“Drive slowly on country roads. Watch out for roos at dusk.”",
+"“乡下路开慢点，黄昏时小心袋鼠。”",
+"roos：袋鼠（口语）\nwildlife crossing：野生动物通道\nDon't swerve.：别猛打方向"
+],
+"Can you do a hill start?": [
+"教车或考驾照时问会不会坡道起步。",
+"“Can you do a hill start?” “I'm still practising.”",
+"“你会坡道起步吗？”“还在练。”",
+"reverse parking：倒车入库\nthree-point turn：三点掉头\nmanual / automatic：手动／自动挡"
+],
+"I'm calling about my son.": [
+"打电话给医生、护士热线（13 HEALTH）说明是为孩子问病情。",
+"“Hi, I'm calling about my son. He's got a high fever.”",
+"“你好，我打电话是问我儿子的情况，他发高烧。”",
+"It's about my daughter.：是关于我女儿\n13 HEALTH：昆州健康咨询热线\nHe's five years old.：他五岁"
+],
+"It started last night.": [
+"告诉医生症状什么时候开始。",
+"“When did the pain start?” “It started last night.”",
+"“疼痛什么时候开始的？”“昨晚。”",
+"It began…：从……开始\nIt's been going for two days.：持续两天了\nSince this morning.：从今早开始"
+],
+"It's getting worse.": [
+"告诉医生症状在加重。",
+"“How's the cough?” “It's getting worse, especially at night.”",
+"“咳嗽怎么样？”“越来越重，尤其晚上。”",
+"It's getting better.：在好转\nIt's the same.：没变化\nIt's much worse.：严重多了"
+],
+"It comes and goes.": [
+"症状时有时无，不是一直都有。",
+"“Is the pain constant?” “No, it comes and goes.”",
+"“一直疼吗？”“不是，时有时无。”",
+"It's on and off.：断断续续\nIt's constant.：一直都有\nSometimes it's worse.：有时更重"
+],
+"He can't keep anything down.": [
+"孩子一吃就吐，要小心脱水。",
+"“He can't keep anything down, not even water.”",
+"“他吃什么吐什么，连水都吐。”",
+"He keeps vomiting.：一直吐\nHe's throwing up.：在呕吐\nIs he dehydrated?：他脱水了吗"
+],
+"Should I take her to emergency?": [
+"不确定要不要去急诊，问护士热线。",
+"“She's got a rash and a fever. Should I take her to emergency?”",
+"“她起疹子还发烧，我该带她去急诊吗？”",
+"Should I call an ambulance?：要叫救护车吗\nCan it wait till morning?：能等到早上吗\nIs this serious?：严重吗"
+],
+"What should I look out for?": [
+"医生让你回家观察时，问要注意哪些危险信号。",
+"“What should I look out for?” “If she can't breathe properly, call 000.”",
+"“我要留意什么？”“如果她呼吸困难，打 000。”",
+"What are the warning signs?：危险信号是什么\nWhen should I come back?：什么时候再来\nWhat if it gets worse?：加重怎么办"
+],
+"She's allergic to penicillin.": [
+"告诉医生或药剂师病人的药物过敏。",
+"“Before you prescribe anything, she's allergic to penicillin.”",
+"“开药前说一下，她对青霉素过敏。”",
+"drug allergy：药物过敏\nShe had a reaction.：她有过反应\nIs this safe for her?：她能用吗"
+],
+"He's up to date with his vaccinations.": [
+"告诉医生孩子疫苗都按时打了。",
+"“Is he vaccinated?” “Yes, he's up to date with his vaccinations.”",
+"“他打疫苗了吗？”“打了，疫苗都打齐了。”",
+"immunisation record：疫苗记录\nHe's due for…：他该打……了\nHe missed one.：他漏了一针"
+],
+"How soon should we see a doctor?": [
+"问要多快去看医生。",
+"“How soon should we see a doctor?” “Within 24 hours.”",
+"“我们要多快去看医生？”“24 小时内。”",
+"Is it urgent?：急吗\nCan it wait?：能等吗\ntoday or tomorrow：今天还是明天"
+],
+"I'd like to enrol my daughter in Prep.": [
+"给孩子报名上 Prep（昆州小学预备年级，约 5 岁）。",
+"“I'd like to enrol my daughter in Prep for next year.”",
+"“我想给女儿报名明年上 Prep。”",
+"enrolment form：报名表\nbirth certificate：出生证明\nproof of address：地址证明"
+],
+"Are we in the catchment?": [
+"问你家是否在学校招生范围内。",
+"“We live on Oak Street. Are we in the catchment?”",
+"“我们住 Oak 街，在学区内吗？”",
+"school zone：学区\nCan we apply from outside?：区外能申请吗\ncatchment map：学区地图"
+],
+"Is there any English support?": [
+"问学校有没有给非英语背景学生的英语辅导（EAL/D）。",
+"“My son is new to English. Is there any English support?”",
+"“我儿子刚学英语，有英语辅导吗？”",
+"EAL/D support：英语辅助\nextra help：额外帮助\na teacher aide：助教"
+],
+"What does she need to bring?": [
+"问孩子上学要带什么。",
+"“What does she need to bring?” “A hat, a water bottle and lunch.”",
+"“她需要带什么？”“帽子、水瓶和午饭。”",
+"booklist：文具清单\nuniform：校服\nIs there a list?：有清单吗"
+],
+"Can I order from the tuckshop online?": [
+"问能不能网上订学校小卖部的午饭。tuckshop 是昆州学校食堂。",
+"“Can I order from the tuckshop online?” “Yes, through the Flexischools app.”",
+"“能网上订小卖部的午餐吗？”“能，用 Flexischools App。”",
+"canteen：食堂（其他州）\nlunch order：午餐订单\nIs it open every day?：每天都开吗"
+],
+"He's away sick today.": [
+"打电话或发短信告诉学校孩子病假。",
+"“Hi, it's Mrs Zhang. Leo's away sick today.”",
+"“你好，我是张太太，Leo 今天病假。”",
+"absence line：请假专线\nHe won't be in today.：他今天不来\nShe's unwell.：她不舒服"
+],
+"I'm running late for pick-up.": [
+"打电话告诉学校或托儿所你接孩子会晚到。",
+"“Hi, I'm running late for pick-up. I'll be there in 15 minutes.”",
+"“你好，我接孩子要晚到，15 分钟后到。”",
+"Can she wait in the office?：她能在办公室等吗\nOSHC：课后托管\nlate pick-up fee：晚接费"
+],
+"Could I make a time to see the teacher?": [
+"想约老师面谈孩子的情况。",
+"“Could I make a time to see the teacher about his reading?”",
+"“我能约个时间见老师谈他的阅读吗？”",
+"Can I book a meeting?：能约个会面吗\nIs the teacher free after school?：老师放学后有空吗\nparent-teacher interview：家长会"
+],
+"Is there school on Monday?": [
+"不确定周一是不是公众假期或学生不上课日。",
+"“Is there school on Monday?” “No, it's a pupil-free day.”",
+"“周一上学吗？”“不上，是学生不上课日。”",
+"public holiday：公众假期\npupil-free day：学生不上课日\nschool holidays：学校假期"
+],
+"Up the Maroons!": [
+"为昆州橄榄球队（State of Origin 州际赛）加油。",
+"“Origin's on tonight. Up the Maroons!”",
+"“今晚州际赛，昆州队加油！”",
+"Go Queensland!：昆州加油\nQueenslander!：昆州人！（球迷口号）\nthe Blues：新州队（对手）"
+],
+"I'm a bit hard of hearing.": [
+"请对方说大声点、说慢点，说明你听力不太好。",
+"“Sorry, I'm a bit hard of hearing. Could you speak up?”",
+"“抱歉我有点耳背，能大声点吗？”",
+"Could you speak up?：能大声点吗\nI wear a hearing aid.：我戴助听器\nCould you face me when you talk?：说话时能面对我吗"
+],
+"Do you have a seniors discount?": [
+"问有没有老人优惠。带 Seniors Card。",
+"“Do you have a seniors discount?” “Yes, 10% with your card.”",
+"“有老人优惠吗？”“有，凭卡打九折。”",
+"concession：优惠\npensioner price：领养老金者价\nSeniors Card：老年卡"
+],
+"I need larger print, please.": [
+"看不清小字时请对方给大字版。",
+"“I can't read this form. I need larger print, please.”",
+"“我看不清这表格，请给我大字版。”",
+"Do you have a large-print version?：有大字版吗\nCan you read it to me?：能读给我听吗\nI forgot my glasses.：我忘了带眼镜"
+],
+"My daughter helps me with English.": [
+"介绍家人如何帮你学英语，也可说明来办事时有家人陪同。",
+"“My daughter helps me with English. Can she come in with me?”",
+"“我女儿帮我说英语，她能陪我进去吗？”",
+"My son translates for me.：我儿子帮我翻译\nShe's here to help.：她来帮忙\nI'm still learning.：我还在学"
+],
+"Could I sit down for a minute?": [
+"站久了累，请求坐一下。",
+"“Could I sit down for a minute? My legs are tired.”",
+"“我能坐一会儿吗？腿累了。”",
+"Is there a seat?：有座位吗\nI need a rest.：我需要休息\nI'm a bit unsteady.：我站不太稳"
+],
+"I take these tablets twice a day.": [
+"告诉医生、药剂师你在吃什么药、怎么吃。最好带上药盒。",
+"“What medication are you on?” “I take these tablets twice a day.”",
+"“你在吃什么药？”“这些药我一天吃两次。”",
+"once a day：一天一次\nmorning and night：早晚\nHere's my medication list.：这是我的药单"
+],
+"I look after my grandkids.": [
+"介绍自己平时帮忙带孙子孙女。",
+"“What do you do during the week?” “I look after my grandkids.”",
+"“你平时做什么？”“我帮忙带孙子孙女。”",
+"I mind the grandkids.：我看孙子（澳洲）\nI do school pick-ups.：我负责接送\nI babysit.：我帮忙照看"
+],
+"Is this group free to join?": [
+"问社区活动小组要不要钱。",
+"“Is this group free to join?” “Yes, just bring a gold coin for tea.”",
+"“这个小组免费参加吗？”“是的，喝茶带个硬币就行。”",
+"gold coin donation：一两块钱自愿捐款\nDo I need to sign up?：需要报名吗\nHow often do you meet?：多久聚一次"
+],
+"Can I bring a friend?": [
+"参加活动前问能不能带朋友。",
+"“Can I bring a friend?” “Of course, the more the merrier.”",
+"“我能带朋友来吗？”“当然，人越多越好。”",
+"Can my husband come too?：我先生能一起来吗\nIs there room for one more?：还能多一个人吗\nBring anyone you like.：谁都可以带"
+],
+"My goal is to speak to my kids' teachers.": [
+"说学英语的具体目标。",
+"“Why are you learning English?” “My goal is to speak to my kids' teachers.”",
+"“你为什么学英语？”“我的目标是能和孩子的老师交流。”",
+"I want to be able to…：我想能……\nI'm learning so I can…：我学是为了……\nOne day I'd like to…：有一天我想……"
+],
+"I'm going to practise ten minutes a day.": [
+"说自己的学习计划。小而具体的计划更容易坚持。",
+"“I'm going to practise ten minutes a day on the bus.”",
+"“我打算每天在公交上练十分钟。”",
+"I'll study every day.：我每天学\nlittle and often：少量多次\nI've set a reminder.：我设了提醒"
+],
+"Listening is the hardest part for me.": [
+"说学英语最难的部分。",
+"“Listening is the hardest part for me. People talk so fast.”",
+"“对我来说听力最难，大家说得好快。”",
+"I struggle with…：我在……上吃力\n… is tricky for me.：……对我来说难\nI find … hard.：我觉得……难"
+],
+"I'm working on my pronunciation.": [
+"说自己正在改进哪方面。",
+"“I'm working on my pronunciation, especially 'r' and 'l'.”",
+"“我在练发音，尤其是 r 和 l。”",
+"I'm practising…：我在练……\nI'm trying to improve…：我在努力提高……\nI'm getting better at…：我……越来越好"
+],
+"If I miss a day, I'll catch up on Sunday.": [
+"说学习计划的补救办法。",
+"“If I miss a day, I'll catch up on Sunday.”",
+"“如果漏了一天，我周日补上。”",
+"make up for it：补回来\ncatch up：赶上\nDon't give up.：别放弃"
+],
+"Could you correct me when I make a mistake?": [
+"请朋友、同事在你说错时纠正你。",
+"“Could you correct me when I make a mistake? I want to learn.”",
+"“我说错时你能纠正我吗？我想学。”",
+"Please tell me if I'm wrong.：我错了请告诉我\nIs that right?：这样对吗\nHow do you say…?：……怎么说"
+],
+"I learned five new words this week.": [
+"分享学习进展。learned 和 learnt 都对。",
+"“I learned five new words this week, like 'catchment'.”",
+"“我这周学了五个新词，比如 catchment。”",
+"I picked up…：我学会了……\nI've learnt…：我学了……\nI remember…：我记住了……"
+],
+"I'm getting better at small talk.": [
+"说自己闲聊能力在进步。small talk 是聊天气、周末这类轻松话题。",
+"“I'm getting better at small talk. I chatted with my neighbour today.”",
+"“我越来越会闲聊了，今天和邻居聊了。”",
+"chit-chat：闲聊\nI can chat now.：我现在能聊了\nI'm more confident.：我更有信心了"
+],
+"I set aside time after dinner.": [
+"说专门留出固定时间学习。",
+"“When do you study?” “I set aside time after dinner, about half an hour.”",
+"“你什么时候学？”“晚饭后专门留半小时。”",
+"I make time for…：我为……腾出时间\nmy study time：我的学习时间\nI stick to a routine.：我有固定作息"
+],
+"What helps you learn best?": [
+"问别人什么学习方法最有效。",
+"“What helps you learn best?” “Singing English songs!”",
+"“什么方法对你最有效？”“唱英文歌！”",
+"What works for you?：什么方法对你有用\nAny tips?：有什么窍门\nHow do you remember words?：你怎么记单词"
+],
+"The usual?": [
+"咖啡馆、店里熟客来时店员问“老样子？”。",
+"“Morning, Sam! The usual?” “Yes, please. A flat white.”",
+"“早上好 Sam！老样子？”“是的，一杯澳白。”",
+"Same as always?：和平时一样？\nThe regular?：老规矩？\nWhat'll it be today?：今天要什么"
+],
+"What can I get you?": [
+"店员、酒保招呼顾客点单。",
+"“Hi there. What can I get you?” “A small latte, please.”",
+"“你好，要点什么？”“一杯小拿铁。”",
+"What would you like?：您要什么\nAre you ready to order?：可以点了吗\nWhat'll it be?：要什么（随意）"
+],
+"I'm watching my budget.": [
+"说自己在控制开销，婉拒花钱的提议。",
+"“Want to go to that fancy restaurant?” “Sorry, I'm watching my budget.”",
+"“想去那家高档餐厅吗？”“抱歉，我在控制开销。”",
+"I'm saving up.：我在存钱\nMoney's tight.：手头紧\nI'm on a budget.：我预算有限"
+],
+"Don't judge me.": [
+"做了别人可能笑话的事，开玩笑地先说“别笑我”。",
+"“I'm having ice cream for breakfast. Don't judge me.”",
+"“我早饭吃冰淇淋，别笑我。”",
+"Don't laugh.：别笑\nNo comments, please.：请别评论\nI know, I know.：我知道我知道"
+],
+"I'm locked out.": [
+"钥匙锁在屋里进不去。",
+"“I'm locked out. Can you bring the spare key?”",
+"“我被锁在外面了，你能送备用钥匙来吗？”",
+"I locked myself out.：我把自己锁外面了\nI left my keys inside.：钥匙落屋里了\nCall a locksmith.：找开锁匠"
+],
+"You owe me one.": [
+"帮了别人之后半开玩笑说他欠你人情。",
+"“Thanks for covering my shift!” “No worries. You owe me one.”",
+"“谢谢你替我的班！”“没事，你欠我个人情。”",
+"I owe you one.：我欠你一个人情（反过来说）\nYou can pay me back later.：以后还我\nDon't mention it.：不用谢"
+],
+"What am I supposed to do?": [
+"遇到困境不知所措，问该怎么办，常带沮丧。",
+"“The bank's closed and I need cash. What am I supposed to do?”",
+"“银行关了，我又要现金，我该怎么办？”",
+"What should I do?：我该怎么办\nAny ideas?：有主意吗\nI'm stuck.：我卡住了"
+],
+"How did it go?": [
+"问别人面试、考试、约会、看病等的结果。",
+"“You had your interview today. How did it go?” “Really well!”",
+"“你今天面试，怎么样？”“很顺利！”",
+"How was it?：怎么样\nDid it go well?：顺利吗\nTell me everything!：快告诉我"
+],
+"Is something burning?": [
+"闻到焦味时问。",
+"“Is something burning?” “Oh no, the toast!”",
+"“是不是什么烧着了？”“糟了，吐司！”",
+"I can smell smoke.：我闻到烟味\nWhat's that smell?：什么味道\nCheck the oven!：看看烤箱"
+],
+"Can I ask you a favour?": [
+"请人帮忙前先问能不能。",
+"“Can I ask you a favour? Could you water my plants this week?”",
+"“能帮我个忙吗？这周帮我浇花行吗？”",
+"Could you do me a favour?：能帮个忙吗\nI need a favour.：我要你帮忙\nWould you mind…?：你介意……吗"
+],
+"Make it nine.": [
+"改约定的时间或数量。",
+"“Shall we meet at eight?” “Make it nine. I finish late.”",
+"“八点见？”“改成九点吧，我下班晚。”",
+"Let's say nine.：就九点吧\nHow about nine instead?：改九点怎么样\nCan we push it to nine?：能推到九点吗"
+],
+"You're not just saying that?": [
+"别人夸你，你不太确定他是不是真心的。",
+"“Your English is really good.” “You're not just saying that?”",
+"“你英语真好。”“你不是随口安慰我吧？”",
+"Do you really mean it?：你真这么想\nSeriously?：真的\nYou're just being nice.：你只是客气"
+],
+"You've got this.": [
+"鼓励别人你一定能做到。",
+"“I'm so nervous about the test.” “You've got this!”",
+"“考试好紧张。”“你没问题的！”",
+"You can do it!：你能行\nI believe in you.：我相信你\nGo get 'em!：去吧，拿下"
+],
+"I can't take this anymore.": [
+"实在受不了某种情况了。",
+"“The noise from next door is every night. I can't take this anymore.”",
+"“隔壁每晚都吵，我受不了了。”",
+"I've had enough.：我受够了\nI'm at my limit.：到极限了\nThis is too much.：太过分了"
+],
+"Sorry to bother you, but…": [
+"打扰别人请求帮忙或提出问题前先道歉。",
+"“Sorry to bother you, but your dog is in my garden.”",
+"“抱歉打扰，你的狗跑到我花园了。”",
+"Excuse me, but…：打扰一下……\nI hate to ask, but…：真不好意思问……\nSorry to interrupt…：抱歉打断"
+],
+"What's the limit again?": [
+"忘记了限额、上限，再问一次。again 表示“再说一遍”。",
+"“What's the limit again?” “Fifty dollars each for presents.”",
+"“上限是多少来着？”“礼物每人 50 块。”",
+"How much was it again?：多少来着\nRemind me…：提醒我一下……\nWhat did we say?：我们说的多少"
+],
+"Don't go over.": [
+"提醒别人别超过预算、时间或限制。",
+"“The budget is $50. Don't go over.”",
+"“预算 50 块，别超过。”",
+"Stay under…：保持在……以下\nStick to the budget.：按预算来\nKeep it under…：控制在……以内"
+],
+"Keep it simple.": [
+"建议别搞复杂，简单就好。",
+"“What should I cook for the party?” “Keep it simple. A salad is fine.”",
+"“派对我做什么？”“简单点，沙拉就行。”",
+"Don't overdo it.：别弄太多\nLess is more.：少即是多\nNothing fancy.：不用花哨"
+],
+"Fair point.": [
+"承认对方说得有道理。",
+"“We'll save money if we take the bus.” “Fair point.”",
+"“坐公交能省钱。”“有道理。”",
+"Good point.：说得好\nFair enough.：说得对\nTrue.：确实"
+],
+"I'm a terrible liar.": [
+"承认自己不会撒谎，说谎一眼就被看穿。",
+"“Did you eat my chocolate?” “…Yes. I'm a terrible liar.”",
+"“你吃了我的巧克力吗？”“……是的，我太不会撒谎了。”",
+"I can't keep a straight face.：我憋不住笑\nI'm an open book.：我什么都写在脸上\nI'll tell you the truth.：我说实话"
+],
+"We need to talk.": [
+"要和对方认真谈一件重要的事，常让人紧张。",
+"“We need to talk about the bills.”",
+"“我们得谈谈账单的事。”",
+"Can we have a chat?：能聊聊吗（轻松些）\nHave you got a minute?：有空吗\nThere's something I need to tell you.：我有件事要告诉你"
+],
+"Don't jump to conclusions.": [
+"劝别人别急着下结论，先了解清楚。",
+"“He didn't reply, so he must be angry.” “Don't jump to conclusions.”",
+"“他没回，肯定生气了。”“别急着下结论。”",
+"Wait and see.：等等看\nYou don't know that.：你又不知道\nGet the facts first.：先弄清事实"
+],
+"Why don't you just…?": [
+"觉得解决办法很简单，建议对方直接去做。",
+"“I'm worried about the bill.” “Why don't you just call them?”",
+"“我担心那张账单。”“你干嘛不直接给他们打电话？”",
+"Just…：直接……\nHave you tried…?：你试过……吗\nMaybe you could…：也许你可以……"
+],
+"You'll be fine.": [
+"安慰紧张的人，不会有事的。",
+"“It's my first day at work.” “You'll be fine. Everyone's friendly.”",
+"“今天第一天上班。”“你会没事的，大家都很友好。”",
+"You'll be right.：会没事的（澳洲）\nDon't worry.：别担心\nYou've got this.：你能行"
+],
+"Tell me a little bit about yourself.": [
+"面试开场白，请你简单自我介绍。",
+"“Tell me a little bit about yourself.” “I've worked in retail for five years.”",
+"“简单介绍一下你自己。”“我在零售业工作了五年。”",
+"Tell me about yourself.：介绍一下自己\nIntroduce yourself.：自我介绍\nWhat's your background?：你的背景是"
+],
+"I'm working on it.": [
+"说自己正在改进或正在处理。",
+"“Your English is getting better.” “Thanks, I'm working on it.”",
+"“你的英语在进步。”“谢谢，我在努力。”",
+"I'm on it.：我在处理\nIt's in progress.：进行中\nI'm trying.：我在努力"
+],
+"I'm not great with…": [
+"面试或聊天时诚实说自己不擅长某事。",
+"“I'm not great with computers, but I'm learning.”",
+"“我不太擅长电脑，但在学。”",
+"I'm not very good at…：我不太擅长……\n… isn't my strong point.：……不是我强项\nI'm still learning…：我还在学……"
+],
+"Fingers crossed!": [
+"祈祷好运，希望事情顺利。",
+"“I find out about the job today. Fingers crossed!”",
+"“我今天知道工作结果，祈祷好运！”",
+"Good luck!：祝好运\nHope for the best.：往好处想\nTouch wood.：但愿如此"
+],
+"I can barely afford it.": [
+"说某样东西贵得快负担不起了。",
+"“The rent went up again. I can barely afford it.”",
+"“房租又涨了，我快付不起了。”",
+"It's too expensive.：太贵了\nI'm struggling to pay.：我付得很吃力\nIt's stretching my budget.：超预算了"
+],
+"Let's look at our options.": [
+"遇到问题时建议一起看看有哪些选择。",
+"“We can't afford the house. Let's look at our options.”",
+"“我们买不起那房子，看看有哪些选择。”",
+"What are our choices?：我们有什么选择\nLet's think it through.：好好想想\nPlan B：备选方案"
+],
+"No hat, no play.": [
+"昆州、澳洲学校的防晒规定：没戴帽子的孩子不能去户外玩，只能在阴凉处待着。家长准备书包时要记得带校帽。",
+"“Don't forget your hat. No hat, no play.”",
+"“别忘了帽子，没帽子不能出去玩。”",
+"Slip, slop, slap：穿衣、涂防晒、戴帽\nsun-smart：防晒意识\nschool hat：校帽"
+],
+"What does that mean?": [
+"听到或看到不懂的词、说法时问意思。",
+"“The form says 'N/A'. What does that mean?” “Not applicable.”",
+"“表格上写 N/A，那是什么意思？”“不适用。”",
+"What's that mean?：啥意思（口语）\nI don't get it.：我不懂\nCould you explain?：能解释吗"
+],
+"How do you say this in English?": [
+"指着东西或说中文，问英语怎么说。",
+"“How do you say this in English?” “That's a colander.”",
+"“这个用英语怎么说？”“那叫滤盆。”",
+"What's this called?：这个叫什么\nWhat's the English word for…?：……英文是什么\nHow do I say…?：……怎么说"
+],
+"I'm still learning English.": [
+"请别人耐心点、说慢点时说明自己在学英语。",
+"“Sorry, I'm still learning English. Could you say that again?”",
+"“抱歉，我还在学英语，能再说一遍吗？”",
+"My English isn't perfect.：我英语不太好\nEnglish is my second language.：英语是我的第二语言\nPlease bear with me.：请耐心点"
+],
+"No rush.": [
+"让对方不用着急，慢慢来。",
+"“Sorry, I'm still looking for the form.” “No rush.”",
+"“抱歉，我还在找表格。”“不着急。”",
+"Take your time.：慢慢来\nNo hurry.：不急\nWhenever you're ready.：你准备好就行"
+],
+"That's alright.": [
+"别人道歉或道谢时说没关系。",
+"“Sorry I'm late.” “That's alright.”",
+"“抱歉我迟到了。”“没关系。”",
+"No worries.：没事\nThat's OK.：没关系\nDon't worry about it.：别在意"
+],
+"I'm not sure.": [
+"不确定答案时说，比 I don't know 更委婉。",
+"“Is the shop open today?” “I'm not sure. Let me check.”",
+"“店今天开吗？”“我不确定，我查一下。”",
+"I don't know.：我不知道\nI think so.：我觉得是\nPossibly.：可能"
+],
+"Let me check.": [
+"需要查一下再回答。",
+"“Is there parking?” “Let me check the website.”",
+"“有停车位吗？”“我查一下网站。”",
+"I'll find out.：我去问问\nHang on, I'll look.：等下我看看\nLet me see.：我看看"
+],
+"Could you give me a hand?": [
+"请别人帮忙，尤其是搬东西。",
+"“Could you give me a hand with this couch?”",
+"“能帮我搬一下沙发吗？”",
+"Can you help me?：能帮我吗\nI need a hand.：我需要帮忙\nWould you mind helping?：介意帮忙吗"
+],
+"Is it okay if I park here?": [
+"不确定能不能停车时问。",
+"“Is it okay if I park here for ten minutes?”",
+"“我在这停十分钟可以吗？”",
+"Can I park here?：能停这吗\nIs this a parking spot?：这是停车位吗\nHow long can I stay?：能停多久"
+],
+"I reckon that's a good idea.": [
+"澳洲口语，reckon 表示认为。",
+"“Let's leave early.” “I reckon that's a good idea.”",
+"“早点走吧。”“我觉得是个好主意。”",
+"I think so too.：我也这么想\nGood idea.：好主意\nSounds good.：听起来不错"
+],
+"Are you keen?": [
+"澳洲口语问对方想不想去、有没有兴趣。",
+"“We're going to the markets. Are you keen?”",
+"“我们去市集，你想去吗？”",
+"Do you want to come?：你想来吗\nAre you in?：你参加吗\nInterested?：有兴趣吗"
+],
+"I'm keen!": [
+"澳洲口语，表示很想去、很有兴趣。",
+"“Fish and chips at the beach?” “I'm keen!”",
+"“去海边吃炸鱼薯条？”“我想去！”",
+"Count me in!：算我一个\nI'm in!：我参加\nSounds great!：太好了"
+],
+"Let's catch up soon.": [
+"和朋友道别时说改天再聚。",
+"“It was great to see you. Let's catch up soon.”",
+"“见到你真好，改天聚聚。”",
+"Let's get together.：我们聚聚\nWe should do coffee.：约个咖啡\nKeep in touch.：保持联系"
+],
+"Not too bad.": [
+"回答 How are you 时说还行。",
+"“How are you going?” “Not too bad, thanks.”",
+"“最近怎么样？”“还行，谢谢。”",
+"Not bad.：还不错\nPretty good.：挺好\nCould be better.：一般般"
+],
+"Same as usual.": [
+"问近况时说老样子，没什么变化。",
+"“What's new?” “Same as usual. Work and family.”",
+"“有什么新鲜事？”“老样子，工作和家庭。”",
+"Same old.：老样子\nNothing much.：没什么\nNot much.：没啥"
+],
+"Can I get the receipt, please?": [
+"买东西后要收据。",
+"“Can I get the receipt, please? It's a gift.”",
+"“能给我小票吗？是送人的。”",
+"Could I have a receipt?：能给我收据吗\nEmail it to me.：发到我邮箱\nTax invoice：税务发票"
+],
+"Is there a toilet I could use?": [
+"在店里、咖啡馆礼貌地问能不能用厕所。",
+"“Is there a toilet I could use?” “Yes, it's out the back.”",
+"“有厕所可以用吗？”“有，在后面。”",
+"Where's the toilet?：厕所在哪\nCan I use the bathroom?：能用洗手间吗\nIs it for customers only?：只限顾客吗"
+],
+"Where's the nearest bus stop?": [
+"在街上找公交站。",
+"“Where's the nearest bus stop?” “Just past the bank.”",
+"“最近的公交站在哪？”“刚过银行。”",
+"Is there a bus stop near here?：附近有公交站吗\nWhich way to the bus?：公交往哪走\nWhere do I catch the bus?：在哪坐公交"
+],
+"Could you let me know when we get there?": [
+"坐车时请司机或旁人到站提醒你。",
+"“I'm going to the hospital. Could you let me know when we get there?”",
+"“我去医院，到了能告诉我一声吗？”",
+"Tell me when to get off.：告诉我什么时候下车\nIs this my stop?：是我的站吗\nPlease call out the stop.：请报站"
+],
+"I'm lost. Can you help me?": [
+"迷路时向路人求助。",
+"“Excuse me, I'm lost. Can you help me find the station?”",
+"“打扰一下，我迷路了，能帮我找车站吗？”",
+"I can't find…：我找不到……\nWhere am I?：我在哪\nWhich way is…?：……往哪走"
+],
+"I'd like to speak to someone about my bill.": [
+"打电话给公司说要谈账单问题。",
+"“Hi, I'd like to speak to someone about my bill. It seems too high.”",
+"“你好，我想找人谈谈我的账单，好像太高了。”",
+"I have a question about my bill.：我对账单有疑问\nbilling department：账务部\nCan you check it?：能查一下吗"
+],
+"Can you send me that by email?": [
+"请对方把信息发邮件给你。",
+"“Can you send me that by email? I want to keep a copy.”",
+"“能用邮件发给我吗？我想留一份。”",
+"Email it to me.：发我邮箱\nCan I get it in writing?：能书面给我吗\nText it to me.：短信发我"
+],
+"What's the best way to contact you?": [
+"问对方怎么联系最方便。",
+"“What's the best way to contact you?” “Text is best.”",
+"“怎么联系你最方便？”“发短信最好。”",
+"How can I reach you?：怎么找你\nPhone or email?：电话还是邮件\nWhat's your number?：你电话多少"
+],
+"No worries at all.": [
+"澳洲式“一点都不麻烦”，回应道谢或道歉。",
+"“Sorry to bother you.” “No worries at all.”",
+"“抱歉打扰了。”“一点都不麻烦。”",
+"No worries.：没事\nNot a problem.：没问题\nHappy to help.：乐意帮忙"
+],
+"That sounds good to me.": [
+"同意别人的建议。",
+"“Let's meet at ten.” “That sounds good to me.”",
+"“十点见。”“我觉得可以。”",
+"Works for me.：我可以\nI'm happy with that.：我没问题\nPerfect.：完美"
+],
+"I'm afraid I can't make it.": [
+"礼貌地拒绝邀请。I'm afraid 让语气更委婉。",
+"“Are you coming on Saturday?” “I'm afraid I can't make it.”",
+"“你周六来吗？”“恐怕我去不了。”",
+"Sorry, I can't come.：抱歉去不了\nI've got something on.：我有事\nMaybe next time.：下次吧"
+],
+"Sorry for your loss.": [
+"别人家里有人去世时表示慰问。",
+"“My mother passed away last week.” “I'm so sorry for your loss.”",
+"“我妈妈上周去世了。”“节哀顺变。”",
+"My condolences.：深表哀悼（正式）\nI'm so sorry.：我很难过\nThinking of you.：想着你"
+],
+"Help! Call triple zero!": [
+"紧急情况大喊求助，让别人打 000。",
+"“Help! Call triple zero! He's collapsed!”",
+"“救命！打 000！他倒下了！”",
+"Call an ambulance!：叫救护车\nSomebody help!：谁来帮帮忙\nEmergency!：紧急情况"
+],
+"I'd like an ambulance, please.": [
+"打 000 后告诉接线员需要救护车。",
+"“Triple zero, what's your emergency?” “I'd like an ambulance, please.”",
+"“000，什么紧急情况？”“我需要救护车。”",
+"Ambulance, please.：救护车\nPolice, please.：警察\nFire, please.：消防"
+],
+"My address is 12 King Street, Parramatta.": [
+"告诉接线员或别人你的地址。先说门牌号和街名，再说区名。",
+"“What's your address?” “My address is 12 King Street, Parramatta.”",
+"“你的地址是？”“Parramatta 区 King 街 12 号。”",
+"I live at…：我住在……\nunit 3：3 号单元\nnear the corner of…：在……拐角附近"
+],
+"What time do you close?": [
+"问店什么时候关门。",
+"“What time do you close?” “Five-thirty today.”",
+"“你们几点关门？”“今天 5 点半。”",
+"When do you shut?：几点关\nWhat are your hours?：营业时间\nAre you open late?：开到很晚吗"
+],
+"Do I need to book?": [
+"问是否需要提前预约。",
+"“Do I need to book?” “On weekends, yes.”",
+"“需要预约吗？”“周末要。”",
+"Do I need a reservation?：要预订吗\nCan I just walk in?：能直接来吗\nIs it first come, first served?：先到先得吗"
+],
+"Sorry, what was your name again?": [
+"忘了刚认识的人的名字，礼貌地再问。",
+"“Sorry, what was your name again?” “It's Jenny.”",
+"“抱歉，你叫什么来着？”“Jenny。”",
+"Remind me of your name?：提醒我你的名字\nI'm terrible with names.：我记名字很差\nHow do you spell it?：怎么拼"
+],
+"Can I call you back in five minutes?": [
+"现在不方便说话，约五分钟后回电。",
+"“Can I call you back in five minutes? I'm just driving.”",
+"“我五分钟后打回给你行吗？在开车。”",
+"I'll ring you back.：我回电\nNow's not a good time.：现在不方便\nGive me five minutes.：给我五分钟"
+],
+"Just to confirm, it's Tuesday at ten?": [
+"结束电话前确认约好的时间。",
+"“Just to confirm, it's Tuesday at ten?” “That's right.”",
+"“确认一下，是周二十点对吗？”“对。”",
+"So that's…?：那就是……\nLet me confirm…：我确认一下……\nIs that right?：对吗"
+],
+"Does that make sense?": [
+"解释完后问对方听懂了没有。",
+"“You tap on when you get on. Does that make sense?”",
+"“上车时刷卡，这样说明白吗？”",
+"Is that clear?：清楚吗\nDo you follow?：跟上了吗\nAny questions?：有问题吗"
+],
+"I see what you mean.": [
+"表示理解对方的意思。",
+"“It's cheaper but takes longer.” “I see what you mean.”",
+"“便宜但时间长。”“我明白你的意思。”",
+"I get it.：我懂\nFair point.：有道理\nI understand.：我理解"
+],
+"Can I ask you something?": [
+"想问问题前先礼貌问一下。",
+"“Can I ask you something? Where did you buy that bag?”",
+"“我能问你件事吗？那个包在哪买的？”",
+"Can I ask a question?：能问个问题吗\nQuick question.：问个小问题\nDo you mind if I ask…?：介意我问……吗"
+],
+"Would you mind helping me with this?": [
+"非常礼貌地请人帮忙。",
+"“Would you mind helping me with this form?”",
+"“你介意帮我填这个表吗？”",
+"Could you help me?：能帮我吗\nCan you give me a hand?：能帮个忙吗\nIf you have a minute…：如果你有空……"
+],
+"I was wondering if you could help me.": [
+"更委婉礼貌地请求帮助，适合对陌生人或上级。",
+"“I was wondering if you could help me. I can't find the library.”",
+"“不知道你能不能帮我，我找不到图书馆。”",
+"Would you be able to…?：你能……吗\nI hope you can help.：希望你能帮忙\nCould you possibly…?：你能否……"
+],
+"Thanks heaps for your help.": [
+"澳洲口语，非常感谢。heaps 表示很多。",
+"“Thanks heaps for your help. I couldn't have done it alone.”",
+"“太感谢你的帮助了，我一个人做不到。”",
+"Thanks a lot.：多谢\nThank you so much.：非常感谢\nCheers!：谢啦"
+],
+"It's no big deal.": [
+"安慰别人事情不严重。",
+"“I broke your cup.” “It's no big deal.”",
+"“我打破了你的杯子。”“没什么大不了的。”",
+"Don't worry about it.：别在意\nIt's nothing.：没事\nIt happens.：难免的"
+],
+"I'm so sorry about that.": [
+"真诚地为自己的错误道歉。",
+"“You gave me the wrong change.” “I'm so sorry about that.”",
+"“你找错钱了。”“真的很抱歉。”",
+"My apologies.：抱歉（正式）\nThat's my fault.：是我的错\nLet me fix that.：我来改正"
+],
+"Excuse me, do you work here?": [
+"在店里找店员时先确认对方是不是员工。",
+"“Excuse me, do you work here?” “Yes, how can I help?”",
+"“打扰一下，你在这工作吗？”“是的，有什么能帮你？”",
+"Are you staff?：你是员工吗\nCan you help me?：能帮我吗\nIs there someone who can help?：有人能帮忙吗"
+],
+"Do you have any more of these out the back?": [
+"货架上没有了，问仓库里还有没有。out the back 是澳洲说法。",
+"“Do you have any more of these out the back?” “I'll have a look.”",
+"“后面仓库还有这个吗？”“我去看看。”",
+"Is there more in stock?：还有库存吗\nWhen will you get more?：什么时候到货\nCan you order one in?：能订货吗"
+],
+"Do you do Afterpay?": [
+"问店里能不能用先买后付（分期付款服务）。",
+"“Do you do Afterpay?” “Yes, online and in store.”",
+"“能用先买后付吗？”“能，网上和店里都行。”",
+"buy now, pay later：先买后付\nCan I pay in instalments?：能分期吗\nZip Pay：另一种分期服务"
+],
+"Is there a card surcharge?": [
+"刷卡前问有没有额外手续费。",
+"“Is there a card surcharge?” “Yes, 1.5 per cent.”",
+"“刷卡有附加费吗？”“有，1.5%。”",
+"Is it extra for card?：刷卡加钱吗\nIs cash cheaper?：现金便宜吗\nsurcharge：附加费"
+],
+"Can I get a bag, please?": [
+"结账时要购物袋。澳洲超市袋子要收钱。",
+"“Can I get a bag, please?” “That's 15 cents.”",
+"“能给我一个袋子吗？”“1 毛 5。”",
+"I need a bag.：我要个袋子\nI've got my own.：我自己带了\nA paper bag?：纸袋吗"
+],
+"Could you price-match this?": [
+"别家更便宜时请店员按那个价格卖。",
+"“Could you price-match this? It's $20 cheaper at JB.”",
+"“这个能比价吗？JB 便宜 20 块。”",
+"Do you price match?：你们比价吗\nCan you beat this price?：能更便宜吗\nIs that your best price?：这是最低价吗"
+],
+"Who's next?": [
+"店员叫下一位顾客。",
+"“Who's next?” “I think I am.”",
+"“下一位是谁？”“我想是我。”",
+"Next, please.：下一位\nWho's waiting?：谁在等\nCan I help the next person?：下一位需要帮忙吗"
+],
+"I think I'm next.": [
+"排队时告诉店员轮到你了。",
+"“Who's next?” “I think I'm next.”",
+"“下一位是谁？”“我想是我。”",
+"It's my turn.：轮到我了\nI was here first.：我先来的\nAfter you.：你先请（让别人）"
+],
+"What time does it open?": [
+"问店、景点几点开门。",
+"“What time does it open?” “Nine on weekdays, ten on weekends.”",
+"“几点开门？”“工作日九点，周末十点。”",
+"When do you open?：几点开门\nOpening hours?：营业时间\nIs it open yet?：开门了吗"
+],
+"Are you open on public holidays?": [
+"问公众假期营业吗。",
+"“Are you open on public holidays?” “Yes, but shorter hours.”",
+"“公众假期营业吗？”“营业，但时间短。”",
+"Are you open on Christmas Day?：圣诞营业吗\npublic holiday hours：假期营业时间\nClosed on Good Friday.：耶稣受难日关门"
+],
+"Is there anything earlier?": [
+"预约时问有没有更早的时间。",
+"“The first appointment is Friday.” “Is there anything earlier?”",
+"“最早的预约是周五。”“有更早的吗？”",
+"Any earlier times?：有早点的时间吗\nCan I go on the waitlist?：能排候补吗\nWhat about today?：今天呢"
+],
+"I need to cancel my appointment.": [
+"取消预约。最好提前 24 小时，否则可能收费。",
+"“Hi, I need to cancel my appointment on Tuesday.”",
+"“你好，我要取消周二的预约。”",
+"I can't make my appointment.：我去不了\nCan I reschedule?：能改时间吗\nIs there a cancellation fee?：有取消费吗"
+],
+"I'm running about ten minutes late.": [
+"打电话告诉对方你会晚到。",
+"“Hi, it's Lin. I'm running about ten minutes late.”",
+"“你好，我是林，我大概晚到十分钟。”",
+"I'll be a bit late.：我会晚一点\nI'm stuck in traffic.：堵车了\nIs that OK?：可以吗"
+],
+"Is bulk billing available?": [
+"问诊所能不能全额用医保支付。",
+"“Is bulk billing available?” “For concession card holders.”",
+"“能医保直付吗？”“持优惠卡的可以。”",
+"Do you bulk bill?：你们直付吗\nHow much is the gap?：差额多少\nIs there an out-of-pocket cost?：要自付吗"
+],
+"How long will I have to wait?": [
+"在诊所、店里问要等多久。",
+"“How long will I have to wait?” “About 40 minutes.”",
+"“我要等多久？”“大概 40 分钟。”",
+"What's the wait time?：等多久\nHow many people are ahead of me?：前面几个人\nCan I come back later?：能晚点来吗"
+],
+"I've been feeling unwell for a few days.": [
+"看医生时说身体不舒服几天了。",
+"“What brings you in?” “I've been feeling unwell for a few days.”",
+"“今天来看什么？”“我这几天一直不舒服。”",
+"I've been sick since…：我从……开始病了\nI'm not feeling well.：我不舒服\nI feel run down.：我很疲惫"
+],
+"It hurts when I do this.": [
+"向医生演示哪个动作会疼。",
+"“It hurts when I do this, lifting my arm.”",
+"“我这样抬手时疼。”",
+"It's painful here.：这里疼\nIt's sore.：酸痛\nIt aches.：隐隐作痛"
+],
+"Could I get a medical certificate?": [
+"请医生开病假条给公司。",
+"“Could I get a medical certificate for two days?”",
+"“能开张两天的病假条吗？”",
+"a sick note：病假条\nmed cert：病假条（口语）\nfor work：给公司"
+],
+"Do I need to come back?": [
+"看完病问要不要复诊。",
+"“Do I need to come back?” “Only if it's not better in a week.”",
+"“我需要复诊吗？”“一周还不好再来。”",
+"Should I book a follow-up?：要约复诊吗\nWhen should I come back?：什么时候再来\nCall if it gets worse.：加重了打电话"
+],
+"Could you recommend a good GP?": [
+"请邻居、朋友推荐好的家庭医生。",
+"“Could you recommend a good GP around here?”",
+"“能推荐附近好的家庭医生吗？”",
+"Do you know a good doctor?：你认识好医生吗\nWho do you see?：你看哪个医生\nIs there a Chinese-speaking GP?：有说中文的医生吗"
+],
+"Which platform does the train leave from?": [
+"在火车站问站台。",
+"“Which platform does the train leave from?” “Platform 6.”",
+"“火车从几号站台出发？”“6 号。”",
+"What platform?：几号站台\nWhere do I catch the train?：在哪坐车\nIs it this side?：是这边吗"
+],
+"Does this bus go to the city?": [
+"上车前问司机车去不去市中心。",
+"“Does this bus go to the city?” “Yes, hop on.”",
+"“这趟车去市中心吗？”“去，上来吧。”",
+"Is this the right bus for…?：这是去……的车吗\nDo you stop at…?：停……吗\nWhere does this go?：这车去哪"
+],
+"How do I get to the hospital from here?": [
+"问从这里去医院的路。",
+"“How do I get to the hospital from here?” “Take the 130 bus.”",
+"“从这里怎么去医院？”“坐 130 路公交。”",
+"Which way to the hospital?：医院往哪走\nIs it far?：远吗\nCan I walk?：能走过去吗"
+],
+"Is it walking distance?": [
+"问能不能走过去。",
+"“Is it walking distance?” “About 15 minutes on foot.”",
+"“走路能到吗？”“走 15 分钟左右。”",
+"Can I walk there?：能走过去吗\nHow far is it?：多远\nShould I get a taxi?：要打车吗"
+],
+"Mind if I join you?": [
+"在咖啡馆、活动中问能不能和别人坐一起。",
+"“Mind if I join you?” “Not at all. Take a seat.”",
+"“介意我加入吗？”“不介意，请坐。”",
+"Is this seat taken?：有人坐吗\nCan I sit here?：能坐这吗\nDo you mind?：你介意吗"
+],
+"What do you do for work?": [
+"问别人的工作。",
+"“What do you do for work?” “I'm a bus driver.”",
+"“你做什么工作？”“我是公交司机。”",
+"What do you do?：你是做什么的\nWhere do you work?：你在哪工作\nWhat's your job?：你的工作是"
+],
+"How long have you been in Australia?": [
+"和移民朋友聊天时常问。",
+"“How long have you been in Australia?” “About six years.”",
+"“你来澳洲多久了？”“大概六年。”",
+"When did you arrive?：你什么时候来的\nWhen did you move here?：什么时候搬来的\nDo you like it here?：喜欢这里吗"
+],
+"Where abouts do you live?": [
+"澳洲口语问对方住在哪一带，不用说具体地址。",
+"“Where abouts do you live?” “Near the Sunnybank shops.”",
+"“你住在哪一带？”“Sunnybank 商场附近。”",
+"Which suburb?：哪个区\nWhere do you live?：你住哪\nAre you local?：你是本地人吗"
+],
+"Have you got any kids?": [
+"闲聊时问对方有没有孩子。",
+"“Have you got any kids?” “Two, a boy and a girl.”",
+"“你有孩子吗？”“两个，一男一女。”",
+"Do you have children?：你有孩子吗\nHow old are they?：他们几岁\nAny grandkids?：有孙子吗"
+],
+"What are you up to this weekend?": [
+"闲聊问周末安排。",
+"“What are you up to this weekend?” “Not much, maybe gardening.”",
+"“你这周末干嘛？”“没啥，可能弄弄花园。”",
+"Any plans for the weekend?：周末有安排吗\nDoing anything fun?：有好玩的吗\nBig weekend?：周末忙吗"
+],
+"Not much, just took it easy.": [
+"被问周末做了什么，说就休息了。",
+"“What did you do on the weekend?” “Not much, just took it easy.”",
+"“周末干嘛了？”“没干嘛，就休息了一下。”",
+"I relaxed.：休息了\nI had a quiet one.：过得很安静\nI didn't do much.：没做什么"
+],
+"We should catch up sometime.": [
+"道别时说改天聚聚，是客气话也可以真约。",
+"“We should catch up sometime.” “Yes! Let's do coffee.”",
+"“我们找时间聚聚吧。”“好啊！约个咖啡。”",
+"Let's get together.：聚聚吧\nLet's grab a coffee.：喝个咖啡\nGive me a call.：打给我"
+],
+"I'll let you know.": [
+"现在不能确定，之后告诉对方。",
+"“Can you come on Friday?” “I'll let you know tomorrow.”",
+"“周五能来吗？”“我明天告诉你。”",
+"I'll get back to you.：我回头答复你\nI'll confirm later.：晚点确认\nLet me check.：我查一下"
+],
+"Sounds like a plan!": [
+"同意计划，就这么定了。",
+"“Pick you up at six, then dinner?” “Sounds like a plan!”",
+"“六点接你，然后吃饭？”“就这么定了！”",
+"Deal!：成交\nPerfect!：完美\nSee you then!：到时见"
+],
+"I'd better get going.": [
+"礼貌地说该走了。",
+"“Look at the time! I'd better get going.”",
+"“看这时间！我该走了。”",
+"I should go.：我该走了\nI've got to run.：得赶紧走\nTime to head off.：该走了"
+],
+"It was great to meet you.": [
+"第一次见面后道别。",
+"“It was great to meet you. See you at the next class.”",
+"“很高兴认识你，下节课见。”",
+"Nice meeting you.：很高兴认识你\nLovely to meet you.：很高兴认识你\nHope to see you again.：希望再见"
+],
+"Congratulations on the new job!": [
+"祝贺别人找到新工作。",
+"“I start at the hospital next week!” “Congratulations on the new job!”",
+"“我下周去医院上班！”“恭喜找到新工作！”",
+"Well done!：做得好\nThat's fantastic!：太棒了\nGood on you!：好样的"
+],
+"Happy birthday! Hope you have a great day.": [
+"生日祝福，当面、卡片、短信都可以。",
+"“Happy birthday! Hope you have a great day.”",
+"“生日快乐！祝你今天开心。”",
+"Many happy returns!：年年有今日\nHave a good one!：好好过\nEnjoy your day!：享受今天"
+],
+"I'm feeling a bit under the weather.": [
+"委婉地说自己有点不舒服。",
+"“You look tired.” “I'm feeling a bit under the weather.”",
+"“你看起来累了。”“我有点不舒服。”",
+"I'm a bit crook.：我有点病（澳洲）\nI'm not feeling great.：感觉不太好\nI'm coming down with something.：我好像要生病了"
+],
+"Could you show me how to do it?": [
+"请别人示范怎么做。",
+"“Could you show me how to do it? I learn better by watching.”",
+"“能演示一下怎么做吗？我看着学更快。”",
+"Can you walk me through it?：能一步步教我吗\nHow do I do it?：怎么做\nShow me, please.：请给我看"
+],
+"Just to clarify, do you mean...?": [
+"确认自己没理解错。",
+"“Just to clarify, do you mean this Friday or next Friday?”",
+"“澄清一下，你是说这周五还是下周五？”",
+"So you mean…?：你的意思是……\nDid you say…?：你说的是……\nTo be clear…：说清楚……"
+],
+"I'll have it done by Friday.": [
+"答应在期限前完成工作。",
+"“When can you finish?” “I'll have it done by Friday.”",
+"“你什么时候能完成？”“周五前完成。”",
+"It'll be ready by…：……前好\nI'll finish it by…：……前做完\nNo later than…：最晚……"
+],
+"Could we go over this again?": [
+"请别人再讲一遍，尤其是复杂的内容。",
+"“Could we go over this again? I didn't follow the last part.”",
+"“能再过一遍吗？最后部分我没跟上。”",
+"Could you explain it again?：能再解释吗\nOne more time?：再来一次\nCan we review it?：能复习一下吗"
+],
+"Who should I talk to about this?": [
+"不知道某事找谁负责时问。",
+"“My payslip is wrong. Who should I talk to about this?”",
+"“我工资单错了，这事我该找谁？”",
+"Who's in charge of…?：谁负责……\nWho can help me with…?：谁能帮我……\nWhich department?：哪个部门"
+],
+"I'm happy to help.": [
+"表示乐意帮忙。",
+"“Thanks for staying late.” “I'm happy to help.”",
+"“谢谢你留下加班。”“我很乐意帮忙。”",
+"No problem.：没问题\nAnytime.：随时\nGlad to help.：乐意帮忙"
+],
+"Is there anything else I can do?": [
+"帮完忙后问还需要什么。",
+"“All done. Is there anything else I can do?”",
+"“弄好了，还有什么我能做的吗？”",
+"Anything else?：还有别的吗\nNeed anything else?：还需要什么\nJust let me know.：告诉我就行"
+],
+"The heater isn't working properly.": [
+"报修暖气不太好用。",
+"“The heater isn't working properly. It only blows cold air.”",
+"“暖气不太好用，只吹冷风。”",
+"It's not working.：坏了\nIt's making a noise.：有噪音\nIt keeps turning off.：老是关掉"
+],
+"There's water leaking under the sink.": [
+"报修水槽下漏水。",
+"“There's water leaking under the sink. The cupboard's wet.”",
+"“水槽下面漏水了，柜子都湿了。”",
+"The pipe's leaking.：水管漏水\nIt's dripping.：在滴水\nI need a plumber.：我需要水管工"
+],
+"Could you put that in writing?": [
+"请对方把承诺或信息写成书面。",
+"“We'll refund you next week.” “Could you put that in writing?”",
+"“我们下周退你钱。”“能书面写下来吗？”",
+"Can you email me?：能发邮件吗\nI'd like it in writing.：我要书面的\nPlease confirm by email.：请邮件确认"
+],
+"I've been waiting for over an hour.": [
+"等太久时礼貌地提出。",
+"“Excuse me, I've been waiting for over an hour.”",
+"“打扰一下，我已经等了一个多小时了。”",
+"How much longer?：还要多久\nIs there a delay?：有延误吗\nI had an appointment at…：我约的是……"
+],
+"Could we have the bill, please?": [
+"在餐厅要结账。",
+"“Could we have the bill, please?” “Sure, I'll bring it over.”",
+"“能结账吗？”“好的，我拿过来。”",
+"Bill, please.：买单\nCan we pay?：能付钱吗\nDo we pay at the counter?：在柜台付吗"
+],
+"Can we split it?": [
+"问能不能分开付。",
+"“Can we split it? Half each.”",
+"“能分开付吗？一人一半。”",
+"Separate bills?：分开结吗\nLet's go halves.：一人一半\nI'll pay for mine.：我付我的"
+],
+"Can I get this to take away?": [
+"点餐时说要带走，或把没吃完的打包。",
+"“Can I get this to take away, please?”",
+"“这个能打包带走吗？”",
+"Takeaway, please.：外带\nCould I get a box?：能给个盒子吗\nTo go.：带走（美式）"
+],
+"Can I get it without onion?": [
+"点餐时要求去掉某种配料。",
+"“Can I get it without onion? I don't like it.”",
+"“能不放洋葱吗？我不喜欢。”",
+"No onion, please.：不要洋葱\nHold the…：不要……\nExtra…：多加……"
+],
+"Is it spicy?": [
+"点菜前问辣不辣。",
+"“Is it spicy?” “A little. We can make it mild.”",
+"“辣吗？”“有点，可以做微辣。”",
+"How hot is it?：有多辣\nCan you make it mild?：能做不辣吗\nExtra spicy, please.：多加辣"
+],
+"Lest we forget.": [
+"澳新军团日（4 月 25 日）、阵亡将士纪念日仪式上说的话，意思是“勿忘”。",
+"“At the dawn service, everyone said 'Lest we forget.'”",
+"“在黎明纪念仪式上，大家都说‘勿忘’。”",
+"We will remember them.：我们会记住他们\nAnzac Day：澳新军团日\na minute's silence：默哀一分钟"
+],
+"Drive safe!": [
+"朋友开车离开时叮嘱。",
+"“See you next week. Drive safe!”",
+"“下周见，开车小心！”",
+"Drive safely!：小心开车\nSafe travels!：一路平安\nText me when you're home.：到家发短信"
 ],
 "We're out of sugar.": [
 "家里、店里某样东西用完或卖完了时说，是最常用的说法。out of 后面接名词。",
