@@ -7254,6 +7254,2382 @@
 "“你来布里斯班多久了？”“快三年了。”",
 "When did you move here?：什么时候搬来的\nHow long have you been in Australia?：来澳洲多久了\nDo you like it here?：喜欢这里吗"
 ],
+"Woolies / Coles": [
+"澳洲两大连锁超市。Woolies 是 Woolworths 的昵称，日常说“去超市”常直接说店名。",
+"“I'm just popping down to Woolies. Need anything?”",
+"“我去趟 Woolies，要带什么吗？”",
+"the shops：商店、超市（泛指）\nAldi / IGA：其他连锁超市\ndo the grocery shopping：买菜"
+],
+"No worries / Easy": [
+"澳洲人最常用的回应：别人道谢、道歉或请求时说“没问题”。Easy 更随意，表示“小事一桩”。",
+"“Thanks for the lift!” “No worries.”",
+"“谢谢你载我！”“没事。”",
+"No problem.：没问题（通用）\nAll good.：都好\nYou're welcome.：不客气（较正式）"
+],
+"Give me a bell / a buzz": [
+"让朋友给你打电话的口语说法，bell 和 buzz 都指电话铃声。",
+"“If you need anything, give me a bell.”",
+"“需要什么就给我打电话。”",
+"Give me a ring.：打给我\nCall me.：打电话给我（通用）\nFlick me a text.：给我发个短信"
+],
+"Double / triple": [
+"澳洲人报电话号码时，两个相同的数字说 double，三个说 triple。",
+"“My number's oh-four-double-two, triple five…”",
+"“我的号码是 04 22 555……”",
+"oh：数字 0 的读法\nnought：0（较少用）\nSay each digit.：逐个读数字"
+],
+"Canteen / Tuckshop": [
+"学校小卖部。昆州常叫 tuckshop，其他州多叫 canteen。",
+"“It's Friday, so the kids can buy lunch at the tuckshop.”",
+"“今天周五，孩子可以在小卖部买午饭。”",
+"lunch order：在小卖部预订午饭\nschool canteen：学校食堂\npacked lunch：自带午饭"
+],
+"Air con": [
+"空调的口语简称，夏天聊天和租房时常用。",
+"“It's stinking hot. Can you turn the air con on?”",
+"“热死了，能开空调吗？”",
+"air conditioning：空调（完整说法）\nsplit system：分体空调\nceiling fan：吊扇"
+],
+"No dramas": [
+"澳洲口语“没问题、不要紧”，和 no worries 一样常用。",
+"“Sorry I'm late.” “No dramas, we just started.”",
+"“抱歉迟到了。”“没事，刚开始。”",
+"No worries.：没事\nAll good.：没关系\nNot a problem.：没问题"
+],
+"Cash out": [
+"澳洲超市刷借记卡时可以顺便取现金，收银员会问 Any cash out?",
+"“Any cash out?” “Yes, fifty, thanks.”",
+"“要取现金吗？”“要，取五十，谢谢。”",
+"withdraw cash：取现金\nATM：取款机\nEFTPOS：刷卡机"
+],
+"Hay fever": [
+"花粉症。春天澳洲花粉多，打喷嚏流眼泪时说。",
+"“My eyes are itchy. It's my hay fever again.”",
+"“我眼睛痒，又是花粉症。”",
+"allergies：过敏\nantihistamine：抗过敏药\npollen count：花粉指数"
+],
+"The NBN": [
+"澳洲国家宽带网，装网、投诉网速时常提到。",
+"“When's the NBN being connected at your new place?”",
+"“你新家什么时候接宽带？”",
+"broadband：宽带\ninternet provider：网络公司\nWi-Fi：无线网"
+],
+"Arvo appointment": [
+"下午的预约。arvo 是 afternoon 的澳洲口语。",
+"“Have you got any arvo appointments on Thursday?”",
+"“周四下午有预约时间吗？”",
+"this arvo：今天下午\nmorning appointment：上午预约\nafter lunch：午饭后"
+],
+"Triple zero": [
+"澳洲紧急电话 000 的读法，不说 zero zero zero。",
+"“If someone collapses, call triple zero straight away.”",
+"“有人倒下，马上打 000。”",
+"000：报警、消防、救护\n112：手机备用紧急号码\n131 444：警方非紧急电话"
+],
+"The SES": [
+"州应急服务署，风暴、洪水时帮忙，电话 132 500。",
+"“A tree fell on our roof, so we called the SES.”",
+"“树倒在我们屋顶上，我们叫了 SES。”",
+"132 500：SES 电话\nemergency services：紧急服务\nvolunteers：志愿者"
+],
+"Have a crack": [
+"澳洲口语，试一试，常用来鼓励别人。",
+"“I've never surfed.” “Just have a crack!”",
+"“我从没冲过浪。”“试试嘛！”",
+"Give it a go.：试一试\nHave a go.：试试\nGive it a shot.：试一下"
+],
+"On hold": [
+"打电话时被要求等待，常伴有音乐。",
+"“I've been on hold for forty minutes!”",
+"“我被晾在线上等了四十分钟！”",
+"Please hold.：请稍候\ncall back：回电\nin the queue：排队中"
+],
+"Rego / Licence": [
+"rego 是车辆注册（每年交费），licence 是驾照，和车有关的两件大事。",
+"“Is the rego paid? And bring your licence.”",
+"“车辆注册交了吗？还有带驾照。”",
+"registration：车辆注册\ndriver's licence：驾照\nCTP insurance：强制第三方保险"
+],
+"P plates": [
+"新手司机车上挂的 P 牌（先红后绿），有更多限制。",
+"“My son's just got his P plates, so he can't drive after 11.”",
+"“我儿子刚拿 P 牌，晚上 11 点后不能开车。”",
+"L plates：学习驾照牌\nprovisional licence：临时驾照\nopen licence：正式驾照"
+],
+"Granny flat": [
+"后院的独立小屋，常给老人住或出租。",
+"“My parents live in the granny flat out the back.”",
+"“我父母住在后院小屋。”",
+"studio：单间\nback house：后屋\nseparate unit：独立单元"
+],
+"Split system": [
+"分体空调，租房广告常见。",
+"“The unit has a split system in the lounge.”",
+"“房子客厅有分体空调。”",
+"ducted air con：中央空调\nreverse cycle：冷暖两用\nair con：空调"
+],
+"Servo stop": [
+"公路旅行时在加油站停一下。servo 是加油站的口语。",
+"“Let's do a servo stop. I need a coffee.”",
+"“在加油站停一下吧，我要杯咖啡。”",
+"petrol station：加油站\nfill up：加满油\nrest stop：休息站"
+],
+"Road trip": [
+"开车长途旅行，澳洲人很爱。",
+"“We're doing a road trip up the coast these holidays.”",
+"“这个假期我们沿海岸公路旅行。”",
+"drive up north：往北开\nlong weekend away：长周末出游\ncaravan trip：房车游"
+],
+"Grab a feed": [
+"澳洲口语，吃顿饭，feed 就是饭。",
+"“Let's grab a feed after work.”",
+"“下班后一起吃个饭吧。”",
+"grab a bite：随便吃点\nget something to eat：吃点东西\nhave dinner：吃晚饭"
+],
+"Fair go": [
+"公平的机会，澳洲核心价值观之一。",
+"“Everyone deserves a fair go.”",
+"“每个人都应该有公平的机会。”",
+"equal chance：平等机会\nGive him a fair go.：给他个机会\nfairness：公平"
+],
+"Tall poppy": [
+"出头鸟。“高罂粟综合征”指澳洲人不喜欢炫耀、爱打压出风头的人。",
+"“Don't brag too much. Nobody likes a tall poppy.”",
+"“别太炫耀，没人喜欢出头鸟。”",
+"show-off：爱炫耀的人\ntall poppy syndrome：高罂粟综合征\nstay humble：保持谦虚"
+],
+"Fair call": [
+"澳洲口语，“说得对、有道理”，接受别人的意见时用。",
+"“You should've told me earlier.” “Fair call.”",
+"“你应该早点告诉我。”“说得对。”",
+"Fair enough.：有道理\nGood point.：说得好\nYou're right.：你说得对"
+],
+"Touch base": [
+"职场用语：简短联系一下、碰个头。",
+"“Let's touch base on Friday about the project.”",
+"“周五我们就项目碰个头。”",
+"catch up：碰个面\ncheck in：问下进展\nfollow up：跟进"
+],
+"Across it": [
+"澳洲职场口语：我了解情况、在跟进。",
+"“Is someone handling the complaint?” “Yeah, I'm across it.”",
+"“有人在处理投诉吗？”“有，我在跟进。”",
+"I'm on it.：我在办\nI'm handling it.：我在处理\nup to speed：了解最新情况"
+],
+"Nine-day fortnight": [
+"两周工作九天，多出一天休息，是常见的灵活工作安排。",
+"“I'm on a nine-day fortnight, so every second Friday's off.”",
+"“我两周工作九天，每隔一周周五休息。”",
+"flexible hours：弹性工作\nRDO：轮休日\npart-time：兼职"
+],
+"Above award": [
+"工资高于行业法定最低标准（award），谈薪和招聘时常说。",
+"“The job pays above award, plus super.”",
+"“这份工资高于法定标准，另有养老金。”",
+"award rate：法定最低工资\npenalty rates：加班费率\nsuper：养老金"
+],
+"Fair Trading": [
+"州政府的公平交易局，处理购物、租房纠纷。",
+"“If the shop won't refund you, contact Fair Trading.”",
+"“商店不退款就找公平交易局。”",
+"consumer rights：消费者权益\nACCC：全国竞争与消费者委员会\nlodge a complaint：投诉"
+],
+"A good bloke": [
+"澳洲人夸一个男人是好人、靠得住。",
+"“Ask Steve to help. He's a good bloke.”",
+"“找 Steve 帮忙吧，他人很好。”",
+"a top bloke：大好人\na good sort：好人\na nice guy：好人（通用）"
+],
+"Have your say": [
+"政府、议会邀请公众发表意见时的常用语。",
+"“The council wants residents to have your say on the new park.”",
+"“市政请居民对新公园发表意见。”",
+"give feedback：提意见\npublic consultation：公众咨询\nmake a submission：提交意见"
+],
+"Local member": [
+"本选区议员，社区问题可以写信给他。",
+"“Write to your local member about the bus route.”",
+"“就公交线路的事写信给你的选区议员。”",
+"MP：议员\ncouncillor：市议员\nelectorate：选区"
+],
+"The great Australian dream": [
+"澳洲梦：拥有一栋带后院的房子。聊房价时常提。",
+"“With prices like this, the great Australian dream is getting harder.”",
+"“房价这么高，澳洲梦越来越难实现了。”",
+"own a home：拥有房子\nget on the property ladder：买第一套房\nbackyard：后院"
+],
+"Tree change / Sea change": [
+"离开大城市搬去乡下（tree）或海边（sea）过慢生活。",
+"“They sold up and did a sea change to Hervey Bay.”",
+"“他们卖了房，搬去 Hervey Bay 海边生活了。”",
+"move to the country：搬去乡下\nslow down：放慢生活\nretire to the coast：去海边养老"
+],
+"flat out": [
+"澳洲口语，忙得要死，也可以指全速。",
+"“Sorry I didn't call. I've been flat out at work.”",
+"“抱歉没打电话，我工作忙疯了。”",
+"flat chat：超忙\nrun off my feet：忙得团团转\nsnowed under：忙不过来"
+],
+"how good is this": [
+"澳洲人感叹“这也太棒了吧”，不是提问。",
+"“Sunshine, beach, fish and chips. How good is this!”",
+"“阳光、海滩、炸鱼薯条，太爽了！”",
+"This is great!：太棒了\nIsn't this lovely?：多好啊\nBest day ever!：最棒的一天"
+],
+"arvo tea": [
+"下午茶，办公室或聚会时吃点心喝茶。",
+"“There's cake for arvo tea in the staffroom.”",
+"“员工室有蛋糕当下午茶。”",
+"morning tea：上午茶点\nsmoko：休息吃点东西\nafternoon tea：下午茶"
+],
+"chuck a sickie": [
+"请病假（常暗指装病）。同事间开玩笑用，别对老板说。",
+"“It's such a nice day. I'm tempted to chuck a sickie.”",
+"“天气这么好，我真想请个病假。”",
+"take a sick day：请病假\ncall in sick：打电话请病假\npull a sickie：装病请假"
+],
+"chuck a U-ey": [
+"开车掉头的口语。",
+"“We missed the turn. Chuck a U-ey.”",
+"“错过路口了，掉个头。”",
+"do a U-turn：掉头\nturn around：调转方向\ngo back：往回开"
+],
+"catch up": [
+"和朋友见面聚聚，也指补上落下的进度。",
+"“Let's catch up for coffee next week.”",
+"“下周一起喝咖啡聚聚吧。”",
+"get together：聚会\nmeet up：见面\ncatch up on work：补工作"
+],
+"macca's run": [
+"开车去买麦当劳，深夜或路上常说。",
+"“Anyone want anything? I'm doing a Macca's run.”",
+"“要带什么吗？我去买麦当劳。”",
+"Maccas：麦当劳\ndrive-thru：得来速\ngrab a snack：买点吃的"
+],
+"relo / rellie": [
+"亲戚的口语。",
+"“The rellies are coming for Christmas.”",
+"“亲戚们要来过圣诞。”",
+"relatives：亲戚\nfamily：家人\nin-laws：姻亲"
+],
+"true blue": [
+"地道的、真诚的，形容典型的澳洲人或真心的东西。",
+"“He's a true blue Aussie. Loves his footy and his barbie.”",
+"“他是地道澳洲人，爱橄榄球和烧烤。”",
+"fair dinkum：真正的\ngenuine：真诚的\ndinky-di：地道的"
+],
+"big smoke": [
+"大城市，乡下人这么称呼悉尼、墨尔本、布里斯班。",
+"“We're heading to the big smoke for the weekend.”",
+"“我们周末进城。”",
+"the city：城市\nCBD：市中心\nthe bush：乡下（反义）"
+],
+"bush telly": [
+"露营时的篝火，大家盯着看像看电视。",
+"“No TV out here, just bush telly.”",
+"“这里没电视，只有篝火看。”",
+"campfire：篝火\ncamping：露营\nunder the stars：星空下"
+],
+"fully sick": [
+"年轻人口语，“太酷了”。年长学习者听懂即可。",
+"“Your new car's fully sick, mate!”",
+"“你的新车太酷了！”",
+"awesome：太棒了\nso cool：很酷\nsick：酷（年轻人）"
+],
+"spit the dummy": [
+"发脾气，像小孩吐掉奶嘴。",
+"“He spat the dummy when they cancelled his flight.”",
+"“航班取消时他大发脾气。”",
+"throw a tantrum：发脾气\nlose it：失控\nchuck a wobbly：发火"
+],
+"go troppo": [
+"热得发疯、行为古怪，源自热带（tropics）。",
+"“Another 40-degree day? I'll go troppo.”",
+"“又 40 度？我要热疯了。”",
+"go crazy：发疯\nlose your mind：疯了\ngo mad：发狂"
+],
+"she's apples": [
+"澳洲老派口语：没问题、一切顺利。she 不指人。",
+"“Don't worry about the car. She's apples.”",
+"“别担心车，一切都好。”",
+"She'll be right.：会没事的\nAll good.：没事\nNo worries.：没问题"
+],
+"not my cup of tea": [
+"委婉地说不是我喜欢的类型，比 I don't like it 礼貌。",
+"“Opera's not my cup of tea, but I'll come along.”",
+"“歌剧不是我的菜，但我会一起去。”",
+"not my thing：不是我喜欢的\nnot really into it：不太感兴趣\nI'm not a fan.：我不喜欢"
+],
+"spag bol": [
+"肉酱意面的简称，澳洲家庭最常见的晚饭。",
+"“What's for dinner?” “Spag bol.”",
+"“晚饭吃什么？”“肉酱意面。”",
+"spaghetti bolognese：肉酱意面（全称）\npasta：意面\nlasagne：千层面"
+],
+"trackie dacks": [
+"运动裤，在家穿的舒服裤子。",
+"“I'm just staying in my trackie dacks today.”",
+"“我今天就穿运动裤待家里。”",
+"trackies：运动裤\ntracksuit pants：运动裤\njumper：毛衣"
+],
+"budgie smugglers": [
+"男士紧身三角泳裤的俚语，幽默说法。",
+"“He turned up at the beach in budgie smugglers.”",
+"“他穿着紧身泳裤来海滩。”",
+"Speedos：紧身泳裤\nboardshorts：沙滩裤\ncossies / togs：泳衣（新州／昆州）"
+],
+"sausage sizzle": [
+"烤香肠夹面包，学校、选举日、五金店常办筹款。",
+"“There's a sausage sizzle at Bunnings this Saturday.”",
+"“这周六 Bunnings 有烤肠义卖。”",
+"democracy sausage：选举日烤肠\nfundraiser：筹款\nsnag：香肠"
+],
+"all good": [
+"没事、都好，回应道歉或确认一切正常。",
+"“Sorry, I bumped you.” “All good.”",
+"“抱歉撞到你了。”“没事。”",
+"No worries.：没事\nIt's fine.：没关系\nEverything's OK.：一切正常"
+],
+"you right?": [
+"店员或路人问“需要帮忙吗？”，是 Are you alright 的简化，不是问你身体。",
+"“You right there?” “Yep, just looking, thanks.”",
+"“需要帮忙吗？”“不用，随便看看，谢谢。”",
+"Can I help you?：能帮你吗\nNeed a hand?：要帮忙吗\nAre you being served?：有人接待你吗"
+],
+"I'm right": [
+"澳洲口语：我不用帮忙，谢谢。回答 You right? 时用。",
+"“Need a bag?” “No, I'm right, thanks.”",
+"“要袋子吗？”“不用，谢谢。”",
+"I'm good, thanks.：不用了\nNo thanks.：不用\nI'm fine.：我没事"
+],
+"too right": [
+"完全同意、绝对正确。",
+"“It's a great place to live.” “Too right!”",
+"“这是个住着很好的地方。”“绝对是！”",
+"Absolutely!：绝对\nYou bet!：当然\nExactly!：完全正确"
+],
+"bloody oath": [
+"强烈同意“绝对是”，很口语，熟人间用。",
+"“Want a cold one?” “Bloody oath!”",
+"“来瓶冰啤？”“那必须的！”",
+"Too right!：绝对\nDefinitely!：肯定\nFor sure!：当然"
+],
+"flat chat": [
+"超级忙，也指全速。",
+"“I've been flat chat all week with the move.”",
+"“搬家让我这周忙翻了。”",
+"flat out：忙得要死\nrun off my feet：忙得团团转\nswamped：忙不过来"
+],
+"a bit iffy": [
+"有点可疑、不太确定、不太好。",
+"“That website looks a bit iffy. I wouldn't buy from it.”",
+"“那个网站看起来有点可疑，我不会在上面买。”",
+"dodgy：可疑\nnot sure：不确定\nsketchy：靠不住"
+],
+"ripped off": [
+"被坑了、买贵了。",
+"“$20 for a sandwich? You got ripped off.”",
+"“一个三明治 20 块？你被坑了。”",
+"overcharged：多收钱\na rip-off：坑钱货\nscammed：被骗"
+],
+"ankle biter": [
+"小孩子，幽默说法。",
+"“How are the ankle biters?” “Growing fast!”",
+"“小家伙们怎么样？”“长得很快！”",
+"kids：孩子\nlittle ones：小朋友\nlittlies：小家伙"
+],
+"old mate": [
+"指某个不知道名字的人，“那个家伙”。",
+"“Old mate in the red car just cut me off.”",
+"“红车里那家伙刚刚别我车。”",
+"that guy：那个人\nsome bloke：某个男的\nthat fella：那家伙"
+],
+"hard yakka": [
+"辛苦的体力活。",
+"“Building fences all day is hard yakka.”",
+"“整天建围栏是辛苦活。”",
+"hard work：辛苦工作\nheavy lifting：重活\na slog：苦差事"
+],
+"knock off": [
+"下班。knock-off time 是下班时间。",
+"“What time do you knock off today?”",
+"“你今天几点下班？”",
+"finish work：下班\nclock off：打卡下班\nknock-off drinks：下班小酌"
+],
+"after-work drinks": [
+"下班后和同事喝一杯，是社交的好机会，可以喝无酒精饮料。",
+"“Are you coming to after-work drinks on Friday?”",
+"“周五下班喝一杯你来吗？”",
+"Friday drinks：周五小酌\nknock-off drinks：下班小酌\na lemon squash：柠檬汽水（不喝酒的选择）"
+],
+"a schooner": [
+"新州的大杯啤酒（约 425 毫升）。各州杯名不同。",
+"“A schooner of pale ale, thanks.”",
+"“一大杯淡啤，谢谢。”",
+"a pint：品脱\na middy：新州中杯\na jug：一壶"
+],
+"a pot": [
+"昆州、维州的中杯啤酒（约 285 毫升）。",
+"“Just a pot for me. I'm driving.”",
+"“我只要一中杯，要开车。”",
+"a middy：新州中杯\na schooner：大杯\nlight beer：低度啤酒"
+],
+"Aussie salute": [
+"在脸前挥手赶苍蝇的动作，幽默说法。",
+"“The flies are bad today. Everyone's doing the Aussie salute.”",
+"“今天苍蝇多，大家都在挥手赶。”",
+"shoo the flies：赶苍蝇\nfly net：防蝇网\nbush flies：灌木苍蝇"
+],
+"woop woop": [
+"很偏远、不知名的地方，带夸张。",
+"“They live out woop woop, four hours from anywhere.”",
+"“他们住在鸟不拉屎的地方，离哪都四小时。”",
+"the middle of nowhere：荒郊野外\nback of Bourke：极远处\nthe outback：内陆"
+],
+"back of Bourke": [
+"极其偏远的地方，Bourke 是新州内陆小镇。",
+"“The job's out the back of Bourke. No phone signal.”",
+"“那份工作在偏远地区，没信号。”",
+"woop woop：偏远地方\nthe bush：乡下\nremote area：偏远地区"
+],
+"sunburnt country": [
+"“晒伤的国度”，来自著名诗歌，指澳洲。",
+"“I love a sunburnt country, as the poem says.”",
+"“就像诗里说的，我爱这片晒伤的国度。”",
+"the land Down Under：南半球之地\nOz：澳洲\nthe Great Southern Land：南方大陆"
+],
+"having a whinge": [
+"在发牢骚、抱怨。",
+"“Stop having a whinge and help me.”",
+"“别发牢骚了，帮我一下。”",
+"complaining：抱怨\nwhingeing：发牢骚\nhaving a moan：抱怨"
+],
+"dead set": [
+"千真万确、真的，也可以用作问句“真的吗？”",
+"“Dead set, it was the biggest fish I've ever seen.”",
+"“千真万确，那是我见过最大的鱼。”",
+"Seriously!：真的\nFor real.：真的\nHonestly.：说真的"
+],
+"maccas run": [
+"去麦当劳买吃的，和 Macca's run 同义。",
+"“Late night Maccas run, anyone?”",
+"“有人要深夜去买麦当劳吗？”",
+"Maccas：麦当劳\ngrab a feed：吃点东西\ndrive-thru：得来速"
+],
+"over the moon": [
+"高兴得不得了，比 very happy 更生动。",
+"“She got the job and she's over the moon.”",
+"“她得到那份工作，高兴坏了。”",
+"thrilled：非常激动\non cloud nine：欣喜若狂\nstoked：太开心（澳洲）"
+],
+"on edge": [
+"紧张不安，坐立不安。",
+"“I've been on edge all day waiting for the results.”",
+"“我一整天都紧张地等结果。”",
+"nervous：紧张\nanxious：焦虑\njumpy：神经紧绷"
+],
+"fed up": [
+"受够了、烦透了，常接 with。",
+"“I'm fed up with the noise from next door.”",
+"“我受够了隔壁的噪音。”",
+"sick of：厌倦\nhad enough：受够了\nover it：烦了"
+],
+"deeply grateful": [
+"由衷感激，用于正式致谢、感谢信。",
+"“We're deeply grateful for your support this year.”",
+"“我们由衷感谢你这一年的支持。”",
+"very thankful：非常感谢\ntruly appreciate：真心感激\nforever grateful：永远感激"
+],
+"dirt cheap": [
+"便宜得要命，比 very cheap 更生动。",
+"“I got this jacket dirt cheap at the op shop.”",
+"“我在二手店买的这件夹克便宜得要命。”",
+"a bargain：便宜货\na steal：超值\ncheap as chips：超便宜（澳洲）"
+],
+"bone idle": [
+"懒到骨子里，批评人很懒。",
+"“He's bone idle. Never lifts a finger.”",
+"“他懒到骨子里，什么都不干。”",
+"lazy：懒\na couch potato：沙发土豆\na bludger：偷懒的人（澳洲）"
+],
+"a natural": [
+"天生就会的人，夸人有天分。",
+"“First time on a surfboard? You're a natural!”",
+"“第一次冲浪？你真是天生的！”",
+"gifted：有天赋\ntalented：有才华\nborn to do it：天生干这个的"
+],
+"crystal clear": [
+"非常清楚，确认理解或强调说明清楚。",
+"“Is that clear?” “Crystal clear.”",
+"“清楚了吗？”“非常清楚。”",
+"perfectly clear：完全清楚\nloud and clear：听得很清楚\nI understand.：我明白"
+],
+"completely different": [
+"截然不同，比 very different 更强。",
+"“The new job is completely different from my old one.”",
+"“新工作和旧的截然不同。”",
+"totally different：完全不同\na world apart：天差地别\nnothing like：完全不像"
+],
+"sweet as": [
+"澳洲口语：好得很、没问题。as 后面省略了内容。",
+"“I'll pick you up at six.” “Sweet as.”",
+"“我六点接你。”“好嘞。”",
+"No worries.：没问题\nSounds good.：好\nToo easy.：小事"
+],
+"a scorcher": [
+"大热天。",
+"“Tomorrow's going to be a scorcher. 41 degrees.”",
+"“明天会非常热，41 度。”",
+"stinking hot：热死了\na hot one：热天\nheatwave：热浪"
+],
+"easy as": [
+"小菜一碟，非常容易。",
+"“How do I set it up?” “Just plug it in. Easy as.”",
+"“怎么装？”“插上就行，简单得很。”",
+"too easy：太简单\na piece of cake：小菜一碟\na breeze：轻而易举"
+],
+"kiss and make up": [
+"吵架后和好如初。",
+"“They had a fight, but they've kissed and made up.”",
+"“他们吵了一架，但已经和好了。”",
+"make up：和好\npatch things up：修补关系\nbury the hatchet：握手言和"
+],
+"a piece of cake": [
+"小菜一碟，非常容易。",
+"“The test was a piece of cake.”",
+"“考试小菜一碟。”",
+"easy as：很容易\na breeze：轻而易举\nno sweat：不费劲"
+],
+"under the weather": [
+"身体有点不舒服，委婉说法。",
+"“I'm feeling a bit under the weather today.”",
+"“我今天有点不舒服。”",
+"a bit crook：有点病（澳洲）\nnot well：不舒服\noff colour：脸色不好"
+],
+"hit the sack": [
+"上床睡觉，口语。",
+"“I'm exhausted. I'm going to hit the sack.”",
+"“我累坏了，要去睡了。”",
+"go to bed：睡觉\nhit the hay：睡觉\nturn in：就寝"
+],
+"cost an arm and a leg": [
+"贵得要命。",
+"“Fixing the roof cost an arm and a leg.”",
+"“修屋顶花了一大笔钱。”",
+"cost a fortune：花大钱\npricey：贵\nexpensive：昂贵"
+],
+"once in a blue moon": [
+"极少发生，千载难逢。",
+"“I only eat fast food once in a blue moon.”",
+"“我难得吃一次快餐。”",
+"rarely：很少\nhardly ever：几乎不\nevery now and then：偶尔（稍多）"
+],
+"spill the beans": [
+"泄密、把秘密说出来。",
+"“Come on, spill the beans. Who's the new boyfriend?”",
+"“快说吧，新男朋友是谁？”",
+"let the cat out of the bag：说漏嘴\ntell the secret：说出秘密\ngive it away：透露"
+],
+"break the ice": [
+"打破僵局、让气氛轻松。",
+"“He told a joke to break the ice.”",
+"“他讲了个笑话来打破尴尬。”",
+"ice-breaker：破冰活动\nget the conversation going：开启话题\nwarm up：热场"
+],
+"get the hang of it": [
+"掌握窍门、上手了。",
+"“The app was confusing, but I'm getting the hang of it.”",
+"“这个 App 一开始很乱，但我慢慢上手了。”",
+"pick it up：学会\nlearn the ropes：熟悉门道\nget used to it：习惯了"
+],
+"keep an eye on": [
+"帮忙看着、留意。",
+"“Could you keep an eye on my bag?”",
+"“能帮我看一下包吗？”",
+"watch：看着\nlook after：照看\nkeep tabs on：留意"
+],
+"give someone a hand": [
+"帮某人一把。",
+"“Can you give me a hand with the shopping?”",
+"“能帮我拿一下买的东西吗？”",
+"help out：帮忙\nlend a hand：帮一把\npitch in：出力"
+],
+"pull someone's leg": [
+"开某人玩笑、逗人。",
+"“Relax, I'm just pulling your leg.”",
+"“放轻松，我只是逗你。”",
+"joke：开玩笑\ntease：逗\nhave someone on：耍人（澳洲）"
+],
+"the last straw": [
+"压垮骆驼的最后一根稻草，忍无可忍的最后一件事。",
+"“He was late again. That was the last straw.”",
+"“他又迟到了，这下我忍无可忍。”",
+"the final straw：最后一根稻草\nenough is enough：够了\nthe breaking point：极限"
+],
+"when pigs fly": [
+"绝不可能，讽刺语气。",
+"“He'll clean his room when pigs fly.”",
+"“他会打扫房间？太阳从西边出来。”",
+"never：绝不\nnot a chance：不可能\nno way：没门"
+],
+"let the cat out of the bag": [
+"无意中说漏了嘴。",
+"“Don't let the cat out of the bag about the party.”",
+"“别把派对的事说漏了。”",
+"spill the beans：泄密\ngive it away：透露\nblab：多嘴"
+],
+"on the same page": [
+"想法一致，职场常用。",
+"“Before we start, let's make sure we're on the same page.”",
+"“开始之前，确认一下我们想法一致。”",
+"agree：同意\nsee eye to eye：看法一致\nin sync：同步"
+],
+"the ball is in your court": [
+"该你做决定、采取行动了。",
+"“I've made my offer. The ball is in your court.”",
+"“我已经出价了，现在看你了。”",
+"It's up to you.：由你决定\nyour move：该你了\nyour call：你定"
+],
+"go the extra mile": [
+"格外努力，多做一步。",
+"“She always goes the extra mile for her customers.”",
+"“她总为顾客多做一些。”",
+"above and beyond：超出要求\nmake an extra effort：额外努力\ndo more than expected：做得更多"
+],
+"learn the ropes": [
+"熟悉门道、学会基本做法。",
+"“It takes a few weeks to learn the ropes here.”",
+"“在这里要几周才能熟悉门道。”",
+"get the hang of it：上手\nfind your feet：站稳脚跟\ntraining：培训"
+],
+"cut corners": [
+"偷工减料、走捷径。",
+"“Don't cut corners on safety.”",
+"“安全方面不能偷工减料。”",
+"skimp：节省过头\ndo a rush job：草草了事\ntake shortcuts：走捷径"
+],
+"a long shot": [
+"希望渺茫的尝试。",
+"“It's a long shot, but I'll apply anyway.”",
+"“希望不大，但我还是会申请。”",
+"unlikely：不太可能\nworth a try：值得一试\nslim chance：机会渺茫"
+],
+"think outside the box": [
+"跳出框框思考，想新办法。",
+"“We need to think outside the box to save money.”",
+"“我们得跳出常规想办法省钱。”",
+"be creative：有创意\na fresh approach：新方法\nthink differently：换个思路"
+],
+"get the ball rolling": [
+"开个头、启动某事。",
+"“Let's get the ball rolling with introductions.”",
+"“我们先从自我介绍开始。”",
+"kick things off：开始\nget started：开始\nmake a start：动手"
+],
+"up in the air": [
+"悬而未决、还没定。",
+"“Our holiday plans are still up in the air.”",
+"“我们的假期计划还没定。”",
+"undecided：未定\nnot sure yet：还不确定\nTBC：待确认"
+],
+"cross that bridge when we come to it": [
+"到时候再说，现在不用担心。",
+"“What if it rains?” “We'll cross that bridge when we come to it.”",
+"“下雨怎么办？”“到时候再说。”",
+"Let's not worry yet.：先别担心\ndeal with it later：以后再处理\none step at a time：一步一步来"
+],
+"in hot water": [
+"惹上麻烦。",
+"“He's in hot water for missing the deadline.”",
+"“他因错过截止日期惹了麻烦。”",
+"in trouble：有麻烦\nin strife：有麻烦（澳洲）\nin the doghouse：失宠"
+],
+"on thin ice": [
+"处境危险，再犯就糟。",
+"“You're on thin ice. One more late and you're out.”",
+"“你处境危险，再迟到一次就走人。”",
+"at risk：有风险\non your last warning：最后警告\ntreading carefully：小心行事"
+],
+"hit the nail on the head": [
+"一针见血，说到点子上。",
+"“You hit the nail on the head. That's exactly the problem.”",
+"“你一针见血，问题就在这里。”",
+"exactly right：完全正确\nspot on：说中了\nBingo!：对了"
+],
+"see eye to eye": [
+"看法一致，常用否定形式。",
+"“We don't always see eye to eye, but we respect each other.”",
+"“我们看法不总一致，但互相尊重。”",
+"agree：同意\non the same page：想法一致\nget along：相处得好"
+],
+"through thick and thin": [
+"同甘共苦、不离不弃。",
+"“They've stuck together through thick and thin.”",
+"“他们同甘共苦一路走来。”",
+"no matter what：无论如何\nin good times and bad：好坏都在\nloyal：忠诚"
+],
+"get on like a house on fire": [
+"一见如故，很合得来。",
+"“We met at TAFE and got on like a house on fire.”",
+"“我们在 TAFE 认识，一见如故。”",
+"hit it off：一拍即合\nclick：投缘\nget along well：相处很好"
+],
+"give someone the cold shoulder": [
+"冷落某人、故意不理。",
+"“Since the argument, she's been giving me the cold shoulder.”",
+"“吵架以后她一直不理我。”",
+"ignore：不理\nsnub：冷落\nfreeze out：排斥"
+],
+"beat around the bush": [
+"拐弯抹角、不直说。",
+"“Stop beating around the bush. What do you want?”",
+"“别拐弯抹角了，你想要什么？”",
+"get to the point：说重点（反义）\nbe vague：含糊\nhint：暗示"
+],
+"bite your tongue": [
+"忍住不说。",
+"“I wanted to argue, but I bit my tongue.”",
+"“我想争辩，但忍住了。”",
+"hold your tongue：忍住不说\nkeep quiet：保持沉默\nsay nothing：什么都不说"
+],
+"a blessing in disguise": [
+"因祸得福。",
+"“Losing that job was a blessing in disguise.”",
+"“丢了那份工作反而因祸得福。”",
+"every cloud has a silver lining：塞翁失马\na lucky break：好运\nturned out well：结果不错"
+],
+"bury the hatchet": [
+"握手言和、不计前嫌。",
+"“It's time to bury the hatchet and move on.”",
+"“是时候不计前嫌向前看了。”",
+"make peace：和解\nkiss and make up：和好\nlet it go：放下"
+],
+"clear the air": [
+"把话说开、消除误会。",
+"“Let's have a coffee and clear the air.”",
+"“我们喝杯咖啡把话说开吧。”",
+"talk it through：谈清楚\nsort things out：解决问题\nmake things right：摆平"
+],
+"have a lot on your plate": [
+"手头事情很多、很忙。",
+"“I'd help, but I have a lot on my plate right now.”",
+"“我想帮忙，但现在手头事太多。”",
+"busy：忙\nsnowed under：忙不过来\nflat out：超忙（澳洲）"
+],
+"flat out like a lizard drinking": [
+"澳洲幽默说法：忙得不可开交（像蜥蜴趴着喝水）。",
+"“How's work?” “Flat out like a lizard drinking!”",
+"“工作怎么样？”“忙得要命！”",
+"flat out：超忙\nflat chat：超忙\nrun off my feet：忙得团团转"
+],
+"carry on like a pork chop": [
+"大惊小怪、胡闹。",
+"“Stop carrying on like a pork chop. It's only a scratch.”",
+"“别大惊小怪，只是擦伤。”",
+"make a fuss：小题大做\noverreact：反应过度\nmake a scene：闹场"
+],
+"not the sharpest tool in the shed": [
+"脑子不太灵光，委婉的调侃，别当面说别人。",
+"“He's nice, but not the sharpest tool in the shed.”",
+"“他人不错，就是脑子不太灵。”",
+"not very bright：不太聪明\na bit slow：有点迟钝\na few sandwiches short of a picnic：缺根筋"
+],
+"a few sandwiches short of a picnic": [
+"脑子缺根弦，幽默调侃。",
+"“Leaving the door open overnight? He's a few sandwiches short of a picnic.”",
+"“门开一整夜？他真缺根筋。”",
+"not all there：不太正常\na bit silly：有点傻\nnot the sharpest tool：不太聪明"
+],
+"mad as a cut snake": [
+"非常生气或疯疯癫癫。",
+"“When he saw the dent, he was mad as a cut snake.”",
+"“他看到凹痕时气疯了。”",
+"furious：暴怒\nfuming：气坏了\ncrazy：疯了"
+],
+"happy as Larry": [
+"开心极了。",
+"“Give him a beer and a footy game and he's happy as Larry.”",
+"“给他一杯啤酒和一场球赛，他就乐坏了。”",
+"over the moon：高兴极了\nstoked：超开心\nhappy as a clam：非常开心"
+],
+"up a gum tree": [
+"陷入困境、不知所措。",
+"“If the car breaks down out there, we'll be up a gum tree.”",
+"“车要是在那边坏了，我们就惨了。”",
+"in trouble：有麻烦\nstuck：困住了\nin a fix：陷入困境"
+],
+"pull your head in": [
+"少管闲事、收敛点，语气较冲。",
+"“Pull your head in, mate. It's none of your business.”",
+"“收敛点，这不关你的事。”",
+"mind your own business：少管闲事\nback off：退后\ncalm down：冷静点"
+],
+"pull a swifty": [
+"耍花招、骗人。",
+"“The seller tried to pull a swifty with the price.”",
+"“卖家想在价格上耍花招。”",
+"con：骗\ntrick：耍诈\nrip off：坑人"
+],
+"away with the pixies": [
+"走神、心不在焉。",
+"“Sorry, I was away with the pixies. What did you say?”",
+"“抱歉我走神了，你说什么？”",
+"daydreaming：做白日梦\nmiles away：心不在焉\nzoned out：发呆"
+],
+"rough as guts": [
+"粗糙、很差。",
+"“The road out there is rough as guts.”",
+"“那边的路烂得要命。”",
+"rough：粗糙\npoor quality：质量差\ndodgy：差劲"
+],
+"bob's your uncle": [
+"就这么简单、搞定了，说完步骤后用。",
+"“Press this, then that, and bob's your uncle!”",
+"“按这个，再按那个，就搞定了！”",
+"there you go：这样就好\neasy as：很简单\njob done：完成"
+],
+"stone the crows": [
+"老派感叹“天哪！”，表示惊讶。",
+"“Stone the crows! Look at the size of that fish!”",
+"“天哪！看那条鱼多大！”",
+"Wow!：哇\nStrewth!：天哪（澳洲）\nCrikey!：天哪（澳洲）"
+],
+"go walkabout": [
+"东西不见了或人乱跑了。",
+"“My keys have gone walkabout again.”",
+"“我的钥匙又不见了。”",
+"go missing：不见了\ndisappear：消失\nwander off：走开"
+],
+"come a gutser": [
+"摔一大跤、栽跟头。",
+"“He came a gutser on his bike.”",
+"“他骑车摔了一大跤。”",
+"fall over：摔倒\ntake a tumble：摔一跤\nfail badly：惨败"
+],
+"fair crack of the whip": [
+"给个机会吧、讲点道理。",
+"“Fair crack of the whip! I've only been here a week.”",
+"“讲点道理！我才来一周。”",
+"Give me a break.：饶了我吧\nBe fair.：公平点\nGive me a chance.：给我机会"
+],
+"the full bottle": [
+"什么都懂的行家。",
+"“Ask Jan about tax. She's the full bottle.”",
+"“税的事问 Jan，她是行家。”",
+"an expert：专家\nknows it all：全懂\na guru：高手"
+],
+"double eight": [
+"报数字 88 的说法，电话、地址常用。",
+"“The unit number's double eight.”",
+"“单元号是 88。”",
+"eighty-eight：八十八\ndouble：两个相同数字\ntriple：三个相同数字"
+],
+"eight eights": [
+"8 个 8，练习数字读法。",
+"“Eight eights are sixty-four.”",
+"“8 乘 8 等于 64。”",
+"eight times eight：8 乘 8\neight lots of eight：8 个 8\nmultiplied by：乘以"
+],
+"talk to": [
+"对某人说、找某人谈，单向或正式，如找经理。",
+"“I need to talk to the manager about my bill.”",
+"“我要找经理谈账单的事。”",
+"speak to：和……说（更正式）\ntalk with：和……交流\nhave a word with：找……谈谈"
+],
+"talk with": [
+"和某人交流、商量，强调双向。",
+"“I'll talk with my wife and get back to you.”",
+"“我和妻子商量一下再回复你。”",
+"discuss with：和……讨论\nchat with：和……聊天\ntalk to：找……谈"
+],
+"put on": [
+"穿上、戴上的动作。",
+"“Put on your hat before you go outside.”",
+"“出门前戴上帽子。”",
+"wear：穿着（状态）\nget dressed：穿衣服\ntry on：试穿"
+],
+"take off": [
+"脱下、摘下的动作；也指飞机起飞。",
+"“Please take off your shoes at the door.”",
+"“请在门口脱鞋。”",
+"remove：脱下（正式）\nget changed：换衣服\nput on：穿上（反义）"
+],
+"the Goldie": [
+"黄金海岸的昵称。",
+"“We're heading down to the Goldie for the weekend.”",
+"“我们周末去黄金海岸。”",
+"Gold Coast：黄金海岸\nSurfers：冲浪者天堂\ntheme parks：主题公园"
+],
+"the Sunny Coast": [
+"阳光海岸的昵称，在布里斯班北边。",
+"“My parents retired to the Sunny Coast.”",
+"“我父母退休后搬到阳光海岸。”",
+"Sunshine Coast：阳光海岸\nNoosa：努萨\nMooloolaba：穆鲁拉巴"
+],
+"State of Origin": [
+"昆州对新州的年度橄榄球大战，每年六七月全州沸腾。",
+"“Are you watching State of Origin tonight? Go the Maroons!”",
+"“今晚看州际大赛吗？昆州加油！”",
+"Maroons：昆州队\nBlues：新州队\nfooty：橄榄球"
+],
+"Moreton Bay bug": [
+"摩顿湾扇虾，昆州海鲜特产。",
+"“We had Moreton Bay bugs for Christmas lunch.”",
+"“圣诞午餐我们吃了摩顿湾扇虾。”",
+"prawns：虾\nseafood platter：海鲜拼盘\nmud crab：泥蟹"
+],
+"short on cash": [
+"现金不够、手头紧。",
+"“Could you pay this time? I'm a bit short on cash.”",
+"“这次你付行吗？我手头有点紧。”",
+"strapped for cash：缺钱\nbroke：没钱\ntight on money：手头紧"
+],
+"a spare key": [
+"备用钥匙，常交给邻居以防锁在门外。",
+"“Can I leave a spare key with you in case I lock myself out?”",
+"“能在你这放把备用钥匙吗？以防我被锁在外面。”",
+"lock yourself out：把自己锁在外面\nkey safe：钥匙盒\nlocksmith：锁匠"
+],
+"a red flag": [
+"危险信号、值得警惕的迹象。",
+"“Asking for gift cards is a big red flag.”",
+"“要求用礼品卡付款是个大危险信号。”",
+"warning sign：警示\nalarm bells：警钟\ndodgy：可疑"
+],
+"go off": [
+"警报、闹钟响起；食物变质也叫 go off。",
+"“The smoke alarm went off when I made toast.”",
+"“我烤面包时烟雾警报响了。”",
+"ring：响\nbeep：哔哔响\nThe milk's gone off.：牛奶坏了"
+],
+"do the heavy lifting": [
+"干重活，也比喻承担主要工作。",
+"“The removalists will do the heavy lifting.”",
+"“搬家工人会搬重东西。”",
+"hard yakka：辛苦活\ncarry the load：扛大头\nthe bulk of the work：大部分工作"
+],
+"not out of the woods yet": [
+"还没脱离危险、还没度过难关。",
+"“He's improving, but he's not out of the woods yet.”",
+"“他在好转，但还没脱离危险。”",
+"still at risk：仍有风险\nnot safe yet：还不安全\nearly days：还早"
+],
+"a typical day": [
+"通常的一天，面试、聊天时描述日常。",
+"“What does a typical day look like in this job?”",
+"“这份工作一天通常怎么过？”",
+"an average day：平常的一天\nday-to-day：日常\nmy daily routine：我的日常"
+],
+"nail it": [
+"搞定、完美完成。",
+"“Good luck with the interview. You'll nail it!”",
+"“面试加油，你一定能搞定！”",
+"ace it：做得很好\nsmash it：大获成功\nget it right：做对"
+],
+"put the rent up": [
+"涨房租，房东通知时常用。",
+"“The landlord wants to put the rent up by $40 a week.”",
+"“房东想每周涨 40 块房租。”",
+"rent increase：涨租\nraise the rent：提高租金\nrent review：租金评估"
+],
+"a lease": [
+"租约，租房合同。",
+"“We signed a 12-month lease.”",
+"“我们签了 12 个月的租约。”",
+"tenancy agreement：租赁协议\nbreak the lease：提前解约\nrenew the lease：续约"
+],
+"give someone a ring": [
+"给某人打电话。",
+"“Give me a ring when you get home.”",
+"“到家给我打个电话。”",
+"give me a bell：给我打电话\ncall：打电话\nring：打电话"
+],
+"stubby holder": [
+"套在啤酒瓶或易拉罐外的保温套，烧烤、露营必备，也是常见纪念品。",
+"“Grab a stubby holder so your drink stays cold.”",
+"“拿个保温套，饮料能保持冰凉。”",
+"stubby：小瓶啤酒\nesky：保温箱\ncan cooler：罐装保温套"
+],
+"the loo": [
+"厕所的口语，比 toilet 委婉，英国、澳洲都用。",
+"“Excuse me, where's the loo?”",
+"“请问厕所在哪？”",
+"toilet：厕所（澳洲最常用）\nbathroom：洗手间\nrestroom：洗手间（美式）"
+],
+"the dunny": [
+"厕所的老式土话，原指户外茅房，熟人间开玩笑用。",
+"“The old farmhouse still has a dunny out the back.”",
+"“老农舍后面还有个户外茅房。”",
+"the loo：厕所\ntoilet：厕所\nouthouse：户外厕所"
+],
+"pissed off": [
+"非常生气，很粗俗，只在熟人间用，正式场合说 annoyed。注意澳洲 pissed 单用是“喝醉了”。",
+"“He was pissed off when they cancelled his shift.”",
+"“他们取消他的班时他很火大。”",
+"annoyed：恼火（礼貌）\nangry：生气\nfed up：受够了"
+],
+"break it off": [
+"结束一段关系或合作，也指把一块掰下来。",
+"“They were engaged, but she broke it off.”",
+"“他们订婚了，但她取消了婚约。”",
+"end it：结束\nsplit up：分手\ncall it off：取消"
+],
+"break it up": [
+"打碎成小块；也指劝架、拆散。",
+"“Break it up into small pieces for the baby.”",
+"“给宝宝掰成小块。”",
+"cut it up：切碎\nBreak it up!：别打了（劝架）\nsplit：分开"
+],
+"break it apart": [
+"把东西拆开、分成部分。",
+"“Break it apart carefully to see what's inside.”",
+"“小心拆开看看里面是什么。”",
+"take it apart：拆开\nseparate：分开\npull apart：扯开"
+],
+"wipe it up": [
+"用布擦干洒出来的液体。",
+"“You spilt the milk. Wipe it up, please.”",
+"“你把牛奶洒了，请擦干。”",
+"mop it up：拖干\nclean it up：清理\nsoak it up：吸干"
+],
+"wipe it off": [
+"把表面的东西擦掉。",
+"“There's sauce on your chin. Wipe it off.”",
+"“你下巴上有酱，擦掉。”",
+"rub it off：擦掉\nclean it off：清掉\nwash it off：洗掉"
+],
+"wipe it down": [
+"把整个表面擦一遍，打扫、清洁工作常用。",
+"“Wipe down the benches after you use them.”",
+"“用完台面后擦一遍。”",
+"clean the surface：清洁表面\nsanitise：消毒\ngive it a wipe：擦一下"
+],
+"get rid of": [
+"扔掉、摆脱不要的东西或问题。",
+"“We need to get rid of the old couch before we move.”",
+"“搬家前得把旧沙发处理掉。”",
+"throw out：扔掉\ndispose of：处理（正式）\ndonate：捐掉"
+],
+"throw away": [
+"扔进垃圾桶。",
+"“Don't throw away the receipt. You might need it.”",
+"“别扔收据，可能用得着。”",
+"throw out：扔掉\nchuck out：扔（口语）\nput in the bin：放进垃圾桶"
+],
+"help out with": [
+"帮忙做某事。",
+"“Can you help out with the sausage sizzle on Saturday?”",
+"“周六能帮忙烤肠义卖吗？”",
+"give a hand with：帮忙\npitch in：出力\nvolunteer：当志愿者"
+],
+"trim the ends": [
+"理发时只修一下发尾。",
+"“Just trim the ends, please. I'm growing it.”",
+"“只修发尾，我在留长。”",
+"a trim：修剪\na little off the bottom：下面剪一点\nsplit ends：分叉"
+],
+"eat your food": [
+"eat 用于需要咀嚼的食物。",
+"“Sit down and eat your food before it gets cold.”",
+"“坐下趁热吃饭。”",
+"have：吃（口语通用）\ntake medicine：吃药（不用 eat）\ndrink soup：喝汤（英语也可 eat soup）"
+],
+"take your medicine": [
+"吃药用 take，不用 eat（中文“吃药”容易说错）。",
+"“Don't forget to take your medicine after dinner.”",
+"“别忘了晚饭后吃药。”",
+"take a tablet：吃药片\nhave your pills：吃药\neat：吃（用于食物）"
+],
+"have lunch": [
+"口语说“吃饭”最常用 have。",
+"“Let's have lunch at the food court.”",
+"“我们在美食广场吃午饭。”",
+"grab lunch：随便吃午饭\neat lunch：吃午饭\nhave a bite：吃点东西"
+],
+"run fast": [
+"fast 形容速度快。",
+"“He can run fast for his age.”",
+"“以他的年纪跑得挺快。”",
+"quick：快\nquickly：快速地\nsoon：很快（时间，不用 fast）"
+],
+"see you soon": [
+"soon 指时间上很快，不能说 see you fast。",
+"“I'll be back next week. See you soon!”",
+"“我下周回来，回头见！”",
+"see you later：回头见\ncatch you later：回见\nsee you then：到时见"
+],
+"the result of the test": [
+"检查或考试的结果，result 后接 of。",
+"“We'll call you with the result of the test.”",
+"“我们会打电话通知你检查结果。”",
+"test results：检查结果\noutcome：结果\nscore：分数"
+],
+"In conclusion,": [
+"写作或演讲的结尾用语，“总而言之”。口语里更常说 So, overall。",
+"“In conclusion, public transport should be cheaper.”",
+"“总之，公共交通应该更便宜。”",
+"To sum up,：总结一下\nOverall,：总的来说\nFinally,：最后"
+],
+"machine maintenance": [
+"机器维护保养，工厂、工地的备忘录常见。",
+"“The line will stop for machine maintenance on Friday.”",
+"“周五生产线会停下来做机器保养。”",
+"servicing：保养\nrepairs：维修\ndowntime：停机时间"
+],
+"out of order": [
+"机器坏了、暂停使用。",
+"“The lift is out of order. Please use the stairs.”",
+"“电梯坏了，请走楼梯。”",
+"not working：不工作\nbroken：坏了\nout of service：停用"
+],
+"wear and tear": [
+"正常使用造成的磨损，租房退押金时常说。",
+"“Small marks on the walls are normal wear and tear.”",
+"“墙上的小痕迹属于正常磨损。”",
+"fair wear and tear：正常磨损\ndamage：损坏（需赔）\nworn：旧了"
+],
+"bits and pieces": [
+"零碎的东西、小细节。",
+"“I just need to pack a few bits and pieces.”",
+"“我只需要收拾些零碎东西。”",
+"odds and ends：零碎东西\nstuff：东西\nsmall things：小东西"
+],
+"charity shop": [
+"慈善二手店，澳洲常叫 op shop。",
+"“I donated my old clothes to the charity shop.”",
+"“我把旧衣服捐给了慈善二手店。”",
+"op shop：二手慈善店（澳洲）\nVinnies / Salvos：常见慈善店\nsecond-hand：二手"
+],
+"at least": [
+"至少；也用来安慰“好在”。",
+"“It's raining, but at least it's not cold.”",
+"“下雨了，不过好在不冷。”",
+"a minimum of：最少\nno less than：不少于\nat most：最多（反义）"
+],
+"spare tyre": [
+"备胎，车胎爆了时换上。",
+"“I've got a flat. Is there a spare tyre in the boot?”",
+"“我爆胎了，后备箱有备胎吗？”",
+"flat tyre：爆胎\njack：千斤顶\nroadside assistance：道路救援"
+],
+"free of charge": [
+"免费，书面、正式说法。",
+"“The service is provided free of charge.”",
+"“这项服务免费提供。”",
+"free：免费\nat no cost：不收费\ncomplimentary：赠送的"
+],
+"salad dressing": [
+"沙拉酱汁。",
+"“Could I have the salad dressing on the side?”",
+"“沙拉酱汁能分开放吗？”",
+"dressing：酱汁\nmayo：蛋黄酱\nvinaigrette：油醋汁"
+],
+"brand name": [
+"品牌名，对比超市自有品牌 home brand。",
+"“Is the brand name better than the home brand?”",
+"“品牌货比超市自有品牌好吗？”",
+"home brand：超市自有品牌\ngeneric：通用版\nlabel：牌子"
+],
+"Department of Home Affairs": [
+"澳洲内政部，负责签证、移民和入籍。",
+"“You can check your visa with the Department of Home Affairs.”",
+"“你可以在内政部查签证。”",
+"Home Affairs：内政部\nImmiAccount：签证账户\ncitizenship：入籍"
+],
+"the Ekka": [
+"布里斯班每年八月的昆州皇家博览会，有农展、游乐、展示袋。",
+"“Are you taking the kids to the Ekka this year?”",
+"“今年带孩子去皇家博览会吗？”",
+"Royal Queensland Show：昆州皇家展\nshowbags：展示袋\nstrawberry sundae：博览会草莓圣代"
+],
+"in her leisure time": [
+"在她的空闲时间，较书面。口语常说 in her spare time。",
+"“In her leisure time, she enjoys gardening.”",
+"“空闲时她喜欢园艺。”",
+"in her spare time：空闲时\non weekends：周末\nfor fun：消遣"
+],
+"go, went": [
+"go 的过去式是 went，过去完成形式 gone。讲昨天、上周做了什么时用 went。",
+"“Yesterday I went to the markets.”",
+"“我昨天去了市场。”",
+"have gone：已经去了\nwas going：当时正要去\ngo - went - gone：三种形式"
+],
+"see, saw": [
+"see 的过去式 saw，过去分词 seen。",
+"“I saw a koala on the walk.”",
+"“我散步时看到一只考拉。”",
+"have seen：看过\nwatched：看（节目）\nsee - saw - seen：三种形式"
+],
+"come, came": [
+"come 的过去式 came，过去分词 come。",
+"“My son came to visit on Sunday.”",
+"“我儿子周日来看我了。”",
+"have come：已经来了\narrived：到了\ncome - came - come：三种形式"
+],
+"read, read": [
+"read 过去式拼写不变，但读音变成 /red/。",
+"“I read the letter twice.”",
+"“我把信读了两遍。”",
+"read /riːd/：现在时读音\nread /red/：过去式读音\nhave read：读过"
+],
+"write, wrote": [
+"write 的过去式 wrote，过去分词 written。",
+"“I wrote a letter to the council.”",
+"“我给市政写了一封信。”",
+"have written：写过\nsent：寄了\nwrite - wrote - written：三种形式"
+],
+"meet, met": [
+"meet 的过去式 met，认识、见面都用。",
+"“We met at the English class.”",
+"“我们在英语课上认识的。”",
+"have met：见过\nNice to have met you.：很高兴认识你\nmeet - met - met：三种形式"
+],
+"eat, ate": [
+"eat 的过去式 ate（澳洲读 /eɪt/），过去分词 eaten。",
+"“We ate fish and chips at the beach.”",
+"“我们在海滩吃了炸鱼薯条。”",
+"had：吃了（口语）\nhave eaten：吃过\neat - ate - eaten：三种形式"
+],
+"buy, bought": [
+"buy 的过去式 bought，和 bring 的过去式 brought 容易混。",
+"“I bought a new phone on sale.”",
+"“我趁打折买了个新手机。”",
+"got：买了（口语）\npaid for：付钱买\nbrought：带来了（不要混淆）"
+],
+"bring, brought": [
+"bring 的过去式 brought，注意有 r，和 bought 区分。",
+"“She brought a cake to the party.”",
+"“她带了个蛋糕来派对。”",
+"took：带走了\ncarried：拿了\nbought：买了（不要混淆）"
+],
+"is, was": [
+"is 的过去式 was（复数用 were）。",
+"“The weather was beautiful yesterday.”",
+"“昨天天气很好。”",
+"were：是（复数过去）\nhas been：一直是\nam/is/are：现在时"
+],
+"make, made": [
+"make 的过去式 made，做饭、做决定都用。",
+"“I made dumplings for dinner.”",
+"“我晚饭包了饺子。”",
+"cooked：做了（饭）\ndid：做了（事）\nmake - made - made：三种形式"
+],
+"sleep, slept": [
+"sleep 的过去式 slept。",
+"“I slept badly because of the storm.”",
+"“因为暴风雨我没睡好。”",
+"had a good sleep：睡得好\nwent to bed：上床了\nfell asleep：睡着了"
+],
+"wear, wore": [
+"wear 的过去式 wore，过去分词 worn。",
+"“She wore a hat to the races.”",
+"“她戴着帽子去赛马。”",
+"put on：穿上（动作）\nwas wearing：当时穿着\nwear - wore - worn：三种形式"
+],
+"win, won": [
+"win 的过去式 won，读音同 one。",
+"“The Maroons won State of Origin!”",
+"“昆州队赢了州际大赛！”",
+"beat：打败\nlost：输了（反义）\nwin - won - won：三种形式"
+],
+"catch, caught": [
+"catch 的过去式 caught，抓住、赶上车、染上病都用。",
+"“I caught the 8 am train.”",
+"“我赶上了 8 点的火车。”",
+"caught a cold：感冒了\nmissed：错过（反义）\ncatch - caught - caught：三种形式"
+],
+"choose, chose": [
+"choose 的过去式 chose，过去分词 chosen。",
+"“We chose the cheaper plan.”",
+"“我们选了便宜的套餐。”",
+"picked：挑了\ndecided on：决定了\nchoose - chose - chosen：三种形式"
+],
+"cut, cut": [
+"cut 的过去式、过去分词都不变。",
+"“I cut my finger yesterday.”",
+"“我昨天切到手指了。”",
+"put - put：不变\nhit - hit：不变\nlet - let：不变"
+],
+"drink, drank": [
+"drink 的过去式 drank，过去分词 drunk。",
+"“I drank too much coffee today.”",
+"“我今天喝了太多咖啡。”",
+"had a drink：喝了一杯\nhave drunk：喝过\ndrink - drank - drunk：三种形式"
+],
+"drive, drove": [
+"drive 的过去式 drove，过去分词 driven。",
+"“We drove to the Sunny Coast on Saturday.”",
+"“我们周六开车去了阳光海岸。”",
+"went by car：开车去\ngave a lift：载人\ndrive - drove - driven：三种形式"
+],
+"fall, fell": [
+"fall 的过去式 fell，过去分词 fallen。",
+"“Mum fell in the bathroom last week.”",
+"“妈妈上周在浴室摔倒了。”",
+"had a fall：摔了一跤\ntripped：绊倒\nfall - fell - fallen：三种形式"
+],
+"find, found": [
+"find 的过去式 found。",
+"“I found my keys under the couch.”",
+"“我在沙发下找到了钥匙。”",
+"looked for：找（过程）\ndiscovered：发现\nfind - found - found：三种形式"
+],
+"get, got": [
+"get 的过去式 got，用法最多：得到、到达、变得。",
+"“I got a letter from Centrelink.”",
+"“我收到了 Centrelink 的信。”",
+"received：收到\narrived：到达\nget - got - got：三种形式（美式 gotten）"
+],
+"give, gave": [
+"give 的过去式 gave，过去分词 given。",
+"“My neighbour gave me some mangoes.”",
+"“邻居给了我一些芒果。”",
+"handed：递给\ndonated：捐了\ngive - gave - given：三种形式"
+],
+"hear, heard": [
+"hear 的过去式 heard，读 /hɜːd/。",
+"“Did you hear the storm last night?”",
+"“你昨晚听到暴风雨了吗？”",
+"listened：听（主动）\nfound out：得知\nhear - heard - heard：三种形式"
+],
+"hide, hid": [
+"hide 的过去式 hid，过去分词 hidden。",
+"“The kids hid behind the tree.”",
+"“孩子们躲在树后面。”",
+"kept secret：保密\nhidden：隐藏的\nhide - hid - hidden：三种形式"
+],
+"know, knew": [
+"know 的过去式 knew，读音同 new。",
+"“I knew she'd love the gift.”",
+"“我就知道她会喜欢这礼物。”",
+"found out：得知\nrealised：意识到\nknow - knew - known：三种形式"
+],
+"lose, lost": [
+"lose 的过去式 lost，丢东西、输比赛都用。",
+"“I lost my wallet on the bus.”",
+"“我在公交上丢了钱包。”",
+"missing：不见了\nleft behind：落下了\nlose - lost - lost：三种形式"
+],
+"pay, paid": [
+"pay 的过去式 paid，拼写不是 payed。",
+"“I paid the bill online.”",
+"“我在网上付了账单。”",
+"settled：结清\ntransferred：转账了\npay - paid - paid：三种形式"
+],
+"ride, rode": [
+"ride 的过去式 rode，骑车、骑马都用。",
+"“I rode my bike to work.”",
+"“我骑车上班了。”",
+"cycled：骑车\ntook the bus：坐公交\nride - rode - ridden：三种形式"
+],
+"run, ran": [
+"run 的过去式 ran，过去分词 run。",
+"“I ran for the bus but missed it.”",
+"“我跑去赶公交但没赶上。”",
+"jogged：慢跑\nrushed：赶\nrun - ran - run：三种形式"
+],
+"say, said": [
+"say 的过去式 said，读 /sed/。",
+"“She said she'd call later.”",
+"“她说晚点打电话。”",
+"told：告诉（后接人）\nmentioned：提到\nsay - said - said：三种形式"
+],
+"sing, sang": [
+"sing 的过去式 sang，过去分词 sung。",
+"“We sang Happy Birthday to Grandma.”",
+"“我们给奶奶唱了生日歌。”",
+"performed：表演\nsing - sang - sung：三种形式\nkaraoke：卡拉 OK"
+],
+"sit, sat": [
+"sit 的过去式 sat。",
+"“We sat in the shade and had a picnic.”",
+"“我们坐在阴凉处野餐。”",
+"took a seat：坐下\nwas sitting：当时坐着\nsit - sat - sat：三种形式"
+],
+"speak, spoke": [
+"speak 的过去式 spoke，过去分词 spoken。",
+"“I spoke to the manager about it.”",
+"“我和经理谈过这件事。”",
+"talked：谈了\nsaid：说了\nspeak - spoke - spoken：三种形式"
+],
+"take, took": [
+"take 的过去式 took，拿、坐车、花时间都用。",
+"“It took an hour to get there.”",
+"“去那里花了一小时。”",
+"caught：乘坐\ngrabbed：拿了\ntake - took - taken：三种形式"
+],
+"think, thought": [
+"think 的过去式 thought，也指“以为”。",
+"“I thought the shop was open today.”",
+"“我以为那家店今天开门。”",
+"believed：相信\nguessed：猜\nthink - thought - thought：三种形式"
+],
+"wake, woke": [
+"wake 的过去式 woke，过去分词 woken。",
+"“I woke up at five because of the birds.”",
+"“鸟叫让我五点就醒了。”",
+"got up：起床\nwoke up：醒来\nwake - woke - woken：三种形式"
+],
+"break, broke": [
+"break 的过去式 broke，过去分词 broken；broke 作形容词是“没钱”。",
+"“I broke a glass while washing up.”",
+"“我洗碗时打碎了一个杯子。”",
+"smashed：打碎\nI'm broke.：我没钱了\nbreak - broke - broken：三种形式"
+],
+"fly, flew": [
+"fly 的过去式 flew，过去分词 flown。",
+"“We flew to Sydney for the wedding.”",
+"“我们飞去悉尼参加婚礼。”",
+"took a flight：坐飞机\nflight：航班\nfly - flew - flown：三种形式"
+],
+"with the sauce on the side": [
+"点餐时要求酱汁分开放，自己决定放多少。",
+"“Could I have the chicken with the sauce on the side?”",
+"“鸡肉的酱汁能分开放吗？”",
+"dressing on the side：酱汁分开\nno sauce：不要酱\nextra sauce：多加酱"
+],
+"rail replacement bus": [
+"火车维修停运时的替代巴士。",
+"“Trains aren't running this weekend. Catch the rail replacement bus.”",
+"“这个周末火车停运，坐替代巴士。”",
+"trackwork：轨道施工\nshuttle bus：接驳车\nservice disruption：服务中断"
+],
+"lodge a review": [
+"对罚款或决定提交复核申请。",
+"“If you disagree with the fine, you can lodge a review online.”",
+"“如果你不同意罚款，可以网上申请复核。”",
+"appeal：申诉\nrequest a review：申请复核\ndispute：提出异议"
+],
+"the priority": [
+"优先事项，排工作先后时用。",
+"“Safety is the priority. Everything else can wait.”",
+"“安全第一，其他都可以等。”",
+"top priority：最优先\nmost urgent：最紧急\nfirst thing：头等事"
+],
+"transactions that I didn't make": [
+"向银行说明有不是你本人做的交易。",
+"“There are three transactions that I didn't make.”",
+"“有三笔交易不是我做的。”",
+"unauthorised transactions：未授权交易\nI don't recognise…：我不认识……\nfraud：诈骗"
+],
+"raise a dispute": [
+"向银行提出争议，申请追回被盗刷的钱。",
+"“I'd like to raise a dispute about this charge.”",
+"“我想对这笔扣款提出争议。”",
+"chargeback：退单\ndispute a transaction：申诉交易\nlodge a claim：提出索赔"
+],
+"a deposit": [
+"买房首付；租房时也指押金（澳洲租房押金多叫 bond）。",
+"“We've saved a 10 per cent deposit for a house.”",
+"“我们存了 10% 的房子首付。”",
+"down payment：首付\nbond：租房押金\nsavings：存款"
+],
+"fixed and variable interest rates": [
+"固定利率和浮动利率，贷款时要比较。",
+"“Should we choose fixed or variable interest rates?”",
+"“我们选固定利率还是浮动利率？”",
+"split loan：混合贷款\ncomparison rate：比较利率\nrepayments：还款"
+],
+"no more than eight in 24 hours": [
+"药品说明“24 小时内不超过八片”。",
+"“Take two every four hours, no more than eight in 24 hours.”",
+"“每四小时吃两片，24 小时内不超过八片。”",
+"maximum dose：最大剂量\ndon't exceed：不要超过\nevery four hours：每四小时"
+],
+"repeat prescriptions": [
+"续开处方：同一处方可多次取药。",
+"“This script has two repeat prescriptions.”",
+"“这张处方可以再取两次药。”",
+"repeats：续药\na new script：新处方\nrefill：续药（美式）"
+],
+"proof of purchase": [
+"购买凭证，收据、银行记录都可以。",
+"“You'll need proof of purchase for a refund.”",
+"“退款需要购买凭证。”",
+"receipt：收据\nbank statement：银行记录\ninvoice：发票"
+],
+"acceptable quality for a reasonable time": [
+"澳洲消费者法：商品在合理时间内应质量合格，否则可退换。",
+"“A fridge should be of acceptable quality for a reasonable time, not just one year.”",
+"“冰箱应在合理时间内质量合格，不只是一年。”",
+"consumer guarantee：消费者保障\nfaulty：有缺陷\nwarranty：保修"
+],
+"lodge a complaint": [
+"正式提交投诉。",
+"“If they don't fix it, I'll lodge a complaint with Fair Trading.”",
+"“如果他们不修，我就向公平交易局投诉。”",
+"make a complaint：投诉\nfile a complaint：投诉\nescalate：上报"
+],
+"early termination fee": [
+"提前解约费，手机、网络合约常有。",
+"“If I cancel now, is there an early termination fee?”",
+"“现在取消有提前解约费吗？”",
+"exit fee：退出费\ncancellation fee：取消费\nbreak the contract：违约"
+],
+"waive the fee": [
+"免除费用，谈判时请求对方免费。",
+"“Given the poor service, could you waive the fee?”",
+"“鉴于服务很差，能免了这个费用吗？”",
+"cancel the charge：取消收费\ndrop the fee：免费\nrefund：退款"
+],
+"give someone a heads-up": [
+"提前告诉某人一声。",
+"“I'll give you a heads-up if the plumber's running late.”",
+"“水管工要迟到的话我提前告诉你。”",
+"let someone know：告诉某人\nwarn：提醒\ntip off：透个信"
+],
+"split the cost fifty-fifty": [
+"费用一人一半。",
+"“Let's split the cost of the new fence fifty-fifty.”",
+"“新围栏费用我们一人一半。”",
+"go halves：对半分\nshare the cost：分摊\nsplit the bill：分账"
+],
+"somewhere a bit quiet": [
+"订餐或找位子时要安静一点的地方。",
+"“Could we have a table somewhere a bit quiet?”",
+"“能给我们安排个安静一点的位置吗？”",
+"away from the speakers：离音响远点\na quiet corner：安静角落\noutside：户外"
+],
+"a cakeage fee": [
+"自带蛋糕到餐厅要付的服务费，按人收。",
+"“You can bring a cake, but there's a cakeage fee of $3 a head.”",
+"“可以带蛋糕，但每人收 3 块蛋糕服务费。”",
+"corkage：开瓶费\nBYO：自带\nper head：每人"
+],
+"split it six ways": [
+"账单分成六份。",
+"“The bill's $300. Let's split it six ways.”",
+"“账单 300，我们分六份吧。”",
+"split it evenly：平分\neach pay our own：各付各的\ngo halves：对半"
+],
+"a Sunday surcharge": [
+"周日附加费，澳洲餐厅因员工工资高而加收。",
+"“There's a 10 per cent Sunday surcharge.”",
+"“周日加收 10% 附加费。”",
+"public holiday surcharge：公众假期附加费\ncard surcharge：刷卡费\nservice charge：服务费"
+],
+"press firmly on the wound": [
+"急救止血：用力按住伤口。",
+"“Press firmly on the wound with a clean towel.”",
+"“用干净毛巾用力按住伤口。”",
+"apply pressure：加压\nkeep it raised：抬高\ndon't remove the cloth：别拿开布"
+],
+"an emergency warning": [
+"最高级别紧急警报，听到要马上行动。",
+"“There's an emergency warning for our area. We need to leave now.”",
+"“我们地区发了紧急警报，要马上离开。”",
+"Watch and Act：注意并行动（次级）\nAdvice：提示（最低级）\nevacuate：撤离"
+],
+"the evacuation centre": [
+"灾害时的疏散中心。",
+"“The evacuation centre is at the high school.”",
+"“疏散中心在高中。”",
+"safe place：安全地点\nshelter：避难所\nrelocate：转移"
+],
+"important documents": [
+"重要证件，如护照、出生证，撤离时要带。",
+"“Keep your important documents in a waterproof bag.”",
+"“把重要证件放在防水袋里。”",
+"passport：护照\nbirth certificate：出生证\nemergency kit：应急包"
+],
+"mainly stacking shelves": [
+"描述超市工作：主要是理货上架。",
+"“The job is mainly stacking shelves and helping customers.”",
+"“工作主要是理货和帮顾客。”",
+"restocking：补货\nmerchandising：陈列\nnight fill：夜间补货"
+],
+"family commitments": [
+"家庭事务、家庭责任，说明时间限制时用。",
+"“I can't work Saturdays because of family commitments.”",
+"“因为家里有事，我周六不能上班。”",
+"caring responsibilities：照顾家人的责任\nschool pick-ups：接孩子\npersonal reasons：个人原因"
+],
+"proof of income": [
+"收入证明，如工资单。",
+"“Please upload proof of income, like your last two payslips.”",
+"“请上传收入证明，比如最近两张工资单。”",
+"payslips：工资单\ntax return：报税单\nbank statements：银行记录"
+],
+"a debt notice": [
+"欠款通知，政府或公司说你欠钱。",
+"“I got a debt notice from Centrelink, but I don't think I owe anything.”",
+"“我收到 Centrelink 的欠款通知，但我觉得不欠钱。”",
+"overpayment：多付\nbill：账单\nletter of demand：催款信"
+],
+"request a formal review": [
+"对政府决定申请正式复核。",
+"“If you disagree, you can request a formal review.”",
+"“如果不同意，可以申请正式复核。”",
+"appeal：申诉\nlodge a review：提交复核\nAAT：行政上诉审裁处"
+],
+"pay it off in instalments": [
+"分期还清欠款。",
+"“Can I pay it off in instalments of $50 a fortnight?”",
+"“我能每两周 50 块分期还吗？”",
+"payment plan：分期计划\nrepay：偿还\nin full：一次付清（反义）"
+],
+"at your next service": [
+"下次车辆保养时。",
+"“The tyres are OK for now. We'll check them at your next service.”",
+"“轮胎暂时没问题，下次保养再查。”",
+"next time：下次\nlogbook service：按手册保养\nin six months：六个月后"
+],
+"pay two weeks' rent in advance": [
+"租房签约时预付两周房租。",
+"“You'll need to pay two weeks' rent in advance, plus the bond.”",
+"“你需要预付两周房租，加押金。”",
+"rent in advance：预付房租\nbond：押金\nupfront：预先"
+],
+"a meal voucher": [
+"航班延误时航空公司给的餐券。",
+"“Your flight's delayed three hours. Here's a meal voucher.”",
+"“您的航班延误三小时，这是餐券。”",
+"food voucher：餐券\ngift card：礼品卡\ncoupon：优惠券"
+],
+"a dark blue hard-shell suitcase": [
+"描述行李时按“颜色 + 材质 + 物品”的顺序。",
+"“It's a dark blue hard-shell suitcase with a yellow tag.”",
+"“是个深蓝色硬壳行李箱，有黄色吊牌。”",
+"soft bag：软包\ncarry-on：登机箱\nluggage tag：行李牌"
+],
+"make a claim within 21 days": [
+"行李损坏或延误后要在规定期限内索赔。",
+"“You must make a claim within 21 days of getting your bag.”",
+"“拿到行李后 21 天内必须索赔。”",
+"lodge a claim：提出索赔\ndeadline：截止期限\nkeep receipts：留收据"
+],
+"the under-tens": [
+"十岁以下组，儿童体育按年龄分组。",
+"“My son plays in the under-tens on Saturday mornings.”",
+"“我儿子周六上午在十岁以下组踢球。”",
+"under-12s：十二岁以下组\nage group：年龄组\njuniors：少年组"
+],
+"just turn up": [
+"不用预约，直接来就行。",
+"“You don't need to register. Just turn up at 9.”",
+"“不用报名，九点直接来。”",
+"walk in：直接进\ndrop in：顺道来\nno booking needed：不用预约"
+],
+"past the red and yellow flags": [
+"游到救生旗区外，很危险。",
+"“He swam past the red and yellow flags into the rip.”",
+"“他游出了红黄旗区，进了离岸流。”",
+"between the flags：旗子之间（安全）\noutside the flags：旗外\nunpatrolled：无人巡逻"
+],
+"a rip current": [
+"离岸流，澳洲海滩最大的危险之一，水面看似平静。",
+"“Don't swim there. There's a rip current.”",
+"“别在那游，有离岸流。”",
+"a rip：离岸流\nundertow：回卷流\nraise your arm：举手求救"
+],
+"for good luck": [
+"图个吉利，解释习俗时用。",
+"“We eat dumplings at New Year for good luck.”",
+"“我们过年吃饺子图个吉利。”",
+"for luck：求好运\nit's lucky：吉利\nbad luck：不吉利"
+],
+"to cover the busy period": [
+"说明加班、请临时工是为了应付高峰期。",
+"“We need extra staff to cover the busy period.”",
+"“我们需要加人手应付高峰期。”",
+"peak time：高峰时间\nthe Christmas rush：圣诞高峰\nfill in：顶班"
+],
+"under our award": [
+"根据本行业的法定薪资标准（award）。",
+"“Under our award, Sundays are paid at double time.”",
+"“根据我们的行业标准，周日双倍工资。”",
+"award rate：法定工资\nenterprise agreement：企业协议\nFair Work：公平工作委员会"
+],
+"double time and a half": [
+"2.5 倍工资，通常是公众假期的费率。",
+"“Public holidays are paid at double time and a half.”",
+"“公众假期按 2.5 倍付工资。”",
+"time and a half：1.5 倍\ndouble time：2 倍\npenalty rates：加班费率"
+],
+"back pay": [
+"补发以前少付的工资。",
+"“They owe me $800 in back pay.”",
+"“他们欠我 800 块补发工资。”",
+"underpayment：少付\narrears：欠款\nowed wages：欠薪"
+],
+"lodge a dispute": [
+"向机构（如公平工作委员会）提交争议。",
+"“If they don't pay, you can lodge a dispute with Fair Work.”",
+"“如果他们不付，你可以向公平工作委员会提交争议。”",
+"make a complaint：投诉\nraise a dispute：提出争议\ntake action：采取行动"
+],
+"on behalf of the parents": [
+"代表家长发言，致辞开头常用。",
+"“On behalf of the parents, I'd like to thank all the teachers.”",
+"“我代表家长感谢所有老师。”",
+"representing：代表\nfor all of us：代表我们大家\non behalf of：代表"
+],
+"thank you for believing in our children": [
+"致辞中感谢老师对孩子的信任和付出。",
+"“Thank you for believing in our children, even when it was hard.”",
+"“谢谢你们对孩子的信任，即使在困难的时候。”",
+"thank you for your support：谢谢支持\nyou made a difference：你们带来改变\nwe're grateful：我们很感激"
+],
+"Distinguished guests": [
+"正式演讲的开场称呼“尊敬的各位嘉宾”。",
+"“Distinguished guests, ladies and gentlemen, good evening.”",
+"“尊敬的各位嘉宾，女士们先生们，晚上好。”",
+"Ladies and gentlemen：女士们先生们\nHonoured guests：尊贵的来宾\nEveryone：各位（随意）"
+],
+"with very little English and a lot of hope": [
+"演讲讲述移民经历的动人说法。",
+"“I arrived in 1998 with very little English and a lot of hope.”",
+"“1998 年我来的时候，英语很少，希望很多。”",
+"with nothing but…：除了……一无所有\nstarting from scratch：从零开始\nfull of hope：满怀希望"
+],
+"someone who never gave up on me": [
+"致辞中感谢一直支持你的人。",
+"“I want to thank my teacher, someone who never gave up on me.”",
+"“我要感谢我的老师，一个从没放弃我的人。”",
+"always believed in me：一直相信我\nstood by me：支持我\nmy biggest supporter：最大的支持者"
+],
+"two near misses": [
+"两次险些发生事故，向政府反映交通危险时用。",
+"“There have been two near misses at this crossing this month.”",
+"“这个月这个路口已经险些出事两次。”",
+"close call：险情\nnearly hit：差点撞上\naccident waiting to happen：迟早出事"
+],
+"a petition with 320 signatures": [
+"说明请愿书有多少签名，增加说服力。",
+"“We've brought a petition with 320 signatures.”",
+"“我们带来了 320 个签名的请愿书。”",
+"signatures：签名\nresidents：居民\nonline petition：网上请愿"
+],
+"the wrong size for the wrong location": [
+"反对开发项目：规模和位置都不合适。",
+"“We're not against housing. It's the wrong size for the wrong location.”",
+"“我们不反对建房，只是规模和位置都不对。”",
+"too big for the area：对这个区来说太大\nout of character：不协调\noverdevelopment：过度开发"
+],
+"double the limit": [
+"超出限制一倍。",
+"“The building is twelve storeys, double the limit.”",
+"“楼有十二层，超出限制一倍。”",
+"over the limit：超限\ntwice as much：两倍\nexceeds：超过"
+],
+"according to the developer's own…": [
+"引用对方自己的资料来反驳，很有说服力。",
+"“According to the developer's own report, traffic will double.”",
+"“根据开发商自己的报告，交通量会翻倍。”",
+"based on…：根据……\ntheir own figures show…：他们自己的数据显示……\nas stated in…：如……所述"
+],
+"refuse the application in its current form": [
+"正式请求驳回目前形式的申请，允许修改后再提交。",
+"“We ask the council to refuse the application in its current form.”",
+"“我们请求市政驳回目前形式的申请。”",
+"reject the proposal：否决方案\nsend it back：退回\napprove with changes：修改后批准"
+],
+"cautiously optimistic": [
+"谨慎乐观，讨论前景时用。",
+"“I'm cautiously optimistic about the new plan.”",
+"“我对新计划谨慎乐观。”",
+"hopeful：有希望\nfairly positive：比较乐观\nwait and see：观望"
+],
+"the serial number": [
+"序列号，报失自行车、电器时提供。",
+"“Do you have the serial number of the bike?”",
+"“你有自行车的序列号吗？”",
+"frame number：车架号\nmodel number：型号\nreceipt：收据"
+],
+"a report number": [
+"报案后警方给的编号，保险理赔要用。",
+"“Here's your report number. Give it to your insurer.”",
+"“这是你的报案号，交给保险公司。”",
+"reference number：参考号\ncase number：案件号\nevent number：事件编号"
+],
+"a random breath test": [
+"警察随机拦车测酒精，澳洲很常见。",
+"“Police are doing a random breath test up ahead.”",
+"“前面警察在做随机酒精检测。”",
+"RBT：随机呼气测试\nblood alcohol limit：酒精限量\ndrug test：药检"
+],
+"let you off with a warning": [
+"警察只警告不罚款。",
+"“Since it's your first time, I'll let you off with a warning.”",
+"“因为你是第一次，只给你个警告。”",
+"a caution：警告\na fine：罚款\nget off lightly：从轻处理"
+],
+"take me through it from the start": [
+"警察或调查员请你从头讲一遍经过。",
+"“Take me through it from the start. What did you see?”",
+"“从头给我讲一遍，你看到了什么？”",
+"walk me through it：详细讲讲\ntell me what happened：说说发生了什么\nstep by step：一步一步"
+],
+"from head to toe": [
+"从头到脚，描述穿着时用。",
+"“Describe him from head to toe.”",
+"“从头到脚描述一下他。”",
+"top to bottom：从上到下\nhis clothes：他的衣服\nhis height and build：身高体型"
+],
+"heading towards the city": [
+"往市区方向去，描述逃跑方向。",
+"“He ran off heading towards the city.”",
+"“他往市区方向跑了。”",
+"going north：往北去\ntowards the station：往车站方向\ntook off：跑掉了"
+],
+"ID with your current address": [
+"有现住址的证件，办图书卡、银行卡时需要。",
+"“To join the library, bring ID with your current address.”",
+"“办图书卡要带有现住址的证件。”",
+"proof of address：地址证明\ndriver's licence：驾照\nutility bill：水电账单"
+],
+"the community languages section": [
+"图书馆的外文书区，有中文书。",
+"“There are Chinese books in the community languages section.”",
+"“社区语言区有中文书。”",
+"foreign language books：外文书\nlarge print：大字版\naudiobooks：有声书"
+],
+"overdue books": [
+"逾期未还的书。",
+"“You have two overdue books. Please return them.”",
+"“你有两本逾期的书，请归还。”",
+"late：逾期\ndue date：到期日\nrenew：续借"
+],
+"a replacement fee": [
+"丢失或损坏物品的赔偿费。",
+"“If the book's lost, there's a replacement fee.”",
+"“书丢了要付赔偿费。”",
+"lost item charge：丢失费\ndamage fee：损坏费\nfine：罚款"
+],
+"in the meantime": [
+"在此期间。",
+"“The part will arrive Monday. In the meantime, use the spare.”",
+"“零件周一到，这期间先用备用的。”",
+"meanwhile：同时\nfor now：目前\nuntil then：在那之前"
+],
+"a Justice of the Peace (JP)": [
+"太平绅士，可免费认证文件、见证签名，图书馆、商场常有。",
+"“You can get it certified by a Justice of the Peace at the library.”",
+"“你可以在图书馆找太平绅士认证。”",
+"JP：太平绅士\ncertify：认证\nwitness：见证"
+],
+"a full service history": [
+"二手车完整保养记录，说明车况可靠。",
+"“Does it come with a full service history?”",
+"“有完整保养记录吗？”",
+"logbook：保养手册\nservice records：保养记录\none owner：一手车主"
+],
+"a roadworthy certificate": [
+"车况合格证，昆州卖车时必须有（昆州叫 safety certificate）。",
+"“Does the car have a roadworthy certificate?”",
+"“这车有车况合格证吗？”",
+"safety certificate：安全证（昆州）\nRWC：车况证\ninspection：检查"
+],
+"no money owing on it": [
+"车上没有欠款，买二手车前要查 PPSR。",
+"“Can you confirm there's no money owing on it?”",
+"“能确认车上没有欠款吗？”",
+"PPSR check：车辆财产登记查询\nfinance owing：有贷款\nclear title：产权清晰"
+],
+"a short assessment": [
+"报课前的简短测评，看英语水平。",
+"“Before you enrol, we'll do a short assessment.”",
+"“报名前我们做个简短测评。”",
+"placement test：分级测试\nlevel test：水平测试\ninterview：面谈"
+],
+"an extension of one week": [
+"延期一周，向老师申请。",
+"“Could I get an extension of one week? I was sick.”",
+"“能延期一周吗？我生病了。”",
+"more time：更多时间\na later due date：推迟截止\ndeadline：截止日期"
+],
+"fill in an extension form": [
+"填延期申请表。",
+"“You'll need to fill in an extension form and attach a med cert.”",
+"“你要填延期申请表，附上病假条。”",
+"application form：申请表\nmedical certificate：病假条\nsubmit：提交"
+],
+"it's meant to be a group task": [
+"小组成员不干活时指出这是小组任务。",
+"“I've done most of it, but it's meant to be a group task.”",
+"“大部分是我做的，但这本应是小组任务。”",
+"supposed to：本应\nteamwork：团队合作\nshared work：共同的工作"
+],
+"so it's fair for everyone": [
+"说明安排的理由：对每个人都公平。",
+"“Let's each do one part, so it's fair for everyone.”",
+"“每人做一部分，这样对大家都公平。”",
+"fair go：公平机会\nequal share：平等分担\nnobody misses out：没人吃亏"
+],
+"private health insurance": [
+"私人医保，看牙、眼科常用。",
+"“Do you have private health insurance?” “Yes, with extras.”",
+"“你有私人医保吗？”“有，包含附加险。”",
+"extras cover：附加险（牙科等）\nhospital cover：住院险\nMedicare：公共医保"
+],
+"pay the gap": [
+"付医保报销后剩下的差额。",
+"“The fund covers most of it. You just pay the gap.”",
+"“医保付大部分，你只付差额。”",
+"out-of-pocket：自付\ngap fee：差额费\nno gap：无差额"
+],
+"the lower right, at the back": [
+"向牙医描述疼痛位置：右下方靠后。",
+"“It's the lower right, at the back. It hurts when I chew.”",
+"“是右下方后面，嚼东西时疼。”",
+"upper left：左上\nfront teeth：门牙\nwisdom tooth：智齿"
+],
+"as directed on the packet": [
+"按包装说明服用。",
+"“Take painkillers as directed on the packet.”",
+"“按包装说明吃止痛药。”",
+"as instructed：按说明\nfollow the label：按标签\ndon't exceed the dose：别超剂量"
+],
+"a written treatment plan with item numbers": [
+"要求牙医给带项目编号的书面治疗计划，方便问医保能报多少。",
+"“Could I have a written treatment plan with item numbers?”",
+"“能给我带项目编号的书面治疗计划吗？”",
+"quote：报价\nitem numbers：项目编号\ncheck with my fund：问我的医保"
+],
+"a tetanus shot": [
+"破伤风针，被割伤或刺伤后可能要打。",
+"“When was your last tetanus shot?”",
+"“你上次打破伤风针是什么时候？”",
+"booster：加强针\nvaccination：疫苗\ninjection：注射"
+],
+"wet nappies": [
+"湿尿布数量，用来判断婴儿是否脱水。",
+"“How many wet nappies has he had today?”",
+"“他今天尿湿了几片尿布？”",
+"nappy：尿布（澳洲）\ndiaper：尿布（美式）\ndehydration：脱水"
+],
+"some small red spots on his tummy": [
+"描述孩子的皮疹。",
+"“He's got some small red spots on his tummy.”",
+"“他肚子上有些小红点。”",
+"a rash：皮疹\nblotchy：斑驳\nDo they fade when pressed?：按压会褪吗"
+],
+"once a day with food": [
+"药的服法：每天一次，随餐吃。",
+"“Take one tablet once a day with food.”",
+"“每天一次，随餐吃一片。”",
+"twice a day：每天两次\non an empty stomach：空腹\nbefore bed：睡前"
+],
+"spray once under the tongue": [
+"心绞痛喷雾的用法。",
+"“If the chest pain comes back, spray once under the tongue.”",
+"“胸痛再发作时，在舌下喷一下。”",
+"under the tongue：舌下\nwait five minutes：等五分钟\ncall 000 if no better：不见好打 000"
+],
+"a follow-up appointment": [
+"复诊。",
+"“Book a follow-up appointment in two weeks.”",
+"“两周后约复诊。”",
+"check-up：检查\nreview：复查\ncome back：再来"
+],
+"standard or express": [
+"寄件时问普通还是快递。",
+"“Would you like it standard or express?”",
+"“您要普通还是快递？”",
+"regular post：普通邮寄\novernight：隔夜送达\ntracking：追踪"
+],
+"fill in a customs form": [
+"寄国际包裹要填报关单。",
+"“For China, you'll need to fill in a customs form.”",
+"“寄中国需要填报关单。”",
+"declare the contents：申报内容\nvalue：价值\ngift：礼物"
+],
+"some photo ID": [
+"带照片的证件。",
+"“To collect the parcel, bring some photo ID.”",
+"“取包裹带带照片的证件。”",
+"driver's licence：驾照\npassport：护照\nproof of age card：年龄证明卡"
+],
+"a parcel locker": [
+"包裹柜，可以随时自取。",
+"“Have it sent to a parcel locker so it's not stolen.”",
+"“寄到包裹柜，这样不会被偷。”",
+"Parcel Collect：包裹自取点\npost office box：信箱\ndelivery point：投递点"
+],
+"open an investigation": [
+"立案调查丢失的包裹等。",
+"“We'll open an investigation and get back to you in five days.”",
+"“我们会立案调查，五天内回复你。”",
+"look into it：调查\ncase number：案件号\nlodge an enquiry：提交查询"
+],
+"check for fingerprints": [
+"警察采指纹。",
+"“Don't touch anything. We'll check for fingerprints.”",
+"“什么都别碰，我们要采指纹。”",
+"forensics：鉴识\nevidence：证据\ncrime scene：现场"
+],
+"leave it as it is": [
+"保持原样不动。",
+"“Leave it as it is until the police arrive.”",
+"“警察来之前保持原样。”",
+"don't touch：别碰\ndon't move anything：别挪动\nas it was：原样"
+],
+"contents insurance": [
+"家财险，保家里物品。",
+"“Do you have contents insurance?” “Yes, through my bank.”",
+"“你有家财险吗？”“有，通过银行买的。”",
+"home insurance：房屋险\nrenter's insurance：租客保险\ncover：保障"
+],
+"the police report number": [
+"警方报案号，理赔必需。",
+"“The insurer needs the police report number.”",
+"“保险公司需要警方报案号。”",
+"report number：报案号\nreference：参考号\nevent number：事件号"
+],
+"proof of ownership": [
+"拥有证明，如收据、照片、说明书。",
+"“Do you have proof of ownership for the laptop?”",
+"“你有笔记本电脑的拥有证明吗？”",
+"receipt：收据\nphotos：照片\nserial number：序列号"
+],
+"an excess": [
+"保险自付额，每次理赔先自己出的部分。",
+"“Your claim is approved, minus a $500 excess.”",
+"“你的理赔批了，扣除 500 自付额。”",
+"deductible：自付额（美式）\npremium：保费\npayout：赔付"
+],
+"a valuation from a jeweller": [
+"珠宝店出的估价单，用来证明首饰价值。",
+"“Without receipts, a valuation from a jeweller can help.”",
+"“没有收据的话，珠宝店估价单也有帮助。”",
+"appraisal：估价\ncertificate：证书\nphotos of you wearing it：佩戴照片"
+],
+"a written decision with the reasons": [
+"要求对方给出附理由的书面决定，便于申诉。",
+"“Could I have a written decision with the reasons?”",
+"“能给我附理由的书面决定吗？”",
+"in writing：书面\nexplanation：解释\nfor my records：留底"
+],
+"lodge an internal complaint": [
+"先向公司内部投诉，再找外部机构。",
+"“First, lodge an internal complaint. If that fails, go to AFCA.”",
+"“先提交内部投诉，不行再找金融投诉局。”",
+"internal dispute resolution：内部争议解决\nAFCA：澳洲金融投诉局\nescalate：上报"
+],
+"a slow drip": [
+"慢慢滴水，描述漏水程度。",
+"“It's not a flood, just a slow drip.”",
+"“不是大漏，只是慢慢滴。”",
+"leaking：漏水\ndripping tap：滴水的龙头\ngushing：喷涌（严重）"
+],
+"the call-out fee": [
+"维修工上门费，不管修没修都收。",
+"“What's the call-out fee?” “$90, plus labour.”",
+"“上门费多少？”“90，另加人工。”",
+"service fee：服务费\nlabour：人工费\nafter-hours rate：非工作时间费率"
+],
+"plus parts": [
+"报价另加零件费。",
+"“It's $120 an hour, plus parts.”",
+"“每小时 120，另加零件费。”",
+"materials：材料费\nGST：消费税\nall-inclusive：全包"
+],
+"a seven-year warranty": [
+"七年保修。",
+"“The work comes with a seven-year warranty.”",
+"“这项工程有七年保修。”",
+"guarantee：保证\nwarranty period：保修期\ncovered：在保修内"
+],
+"ten per cent up front": [
+"先付 10% 定金，澳洲规定装修定金一般不超过 10%。",
+"“We need ten per cent up front to order materials.”",
+"“我们要先收 10% 订材料。”",
+"deposit：定金\nin advance：预先\nbalance on completion：完工付尾款"
+],
+"a building inspector's report": [
+"建筑检查员报告，证明施工有问题。",
+"“I've got a building inspector's report showing the defects.”",
+"“我有建筑检查员的报告，列出了缺陷。”",
+"independent inspection：独立检查\ndefects：缺陷\nQBCC：昆州建筑委员会"
+],
+"fix it at no cost": [
+"免费修好，要求商家承担。",
+"“It's your mistake, so please fix it at no cost.”",
+"“是你们的错，请免费修好。”",
+"free of charge：免费\nunder warranty：保修内\nat your expense：你们出钱"
+],
+"the daily fee": [
+"托儿所每天的费用。",
+"“What's the daily fee for under-threes?”",
+"“三岁以下每天费用多少？”",
+"per day：每天\ngap fee：差额\nafter subsidy：补贴后"
+],
+"the Child Care Subsidy": [
+"政府托儿补贴，按家庭收入计算。",
+"“You can apply for the Child Care Subsidy through myGov.”",
+"“你可以通过 myGov 申请托儿补贴。”",
+"CCS：托儿补贴\nCentrelink：福利署\neligible：有资格"
+],
+"with your written permission": [
+"需要家长书面同意，比如给孩子用药。",
+"“We can only give her medicine with your written permission.”",
+"“只有你书面同意我们才能给她吃药。”",
+"signed consent：签字同意\nauthorisation：授权\npermission form：同意书"
+],
+"fever-free for 24 hours": [
+"孩子退烧满 24 小时才能回托儿所或学校。",
+"“She can come back once she's fever-free for 24 hours.”",
+"“她退烧满 24 小时就能回来。”",
+"no temperature：不发烧\nsymptom-free：无症状\nexclusion period：隔离期"
+],
+"act out": [
+"孩子闹情绪、出现行为问题。",
+"“Since the baby arrived, he's been acting out.”",
+"“宝宝出生后他一直在闹。”",
+"misbehave：不听话\nplay up：调皮（澳洲）\ntantrums：发脾气"
+],
+"one-on-one time": [
+"单独相处的时间，育儿建议常提。",
+"“Try to give him some one-on-one time every day.”",
+"“每天尽量单独陪他一会。”",
+"quality time：高质量陪伴\nspecial time：专属时间\nundivided attention：全部注意力"
+],
+"get to appointments": [
+"去看病、赴约，说明老人交通困难时用。",
+"“Mum can't get to appointments on her own.”",
+"“妈妈自己去不了看病。”",
+"transport：交通\na lift：搭车\ncommunity transport：社区交通"
+],
+"an assessment at her home": [
+"老人护理的上门评估。",
+"“Someone will do an assessment at her home.”",
+"“会有人上门给她做评估。”",
+"My Aged Care：老人护理服务\nhome visit：家访\nneeds assessment：需求评估"
+],
+"a home care package": [
+"政府资助的居家护理配套服务。",
+"“She's been approved for a home care package.”",
+"“她的居家护理配套已获批。”",
+"Support at Home：居家支持\nin-home help：上门帮助\ncare plan：护理计划"
+],
+"arrived late and left early": [
+"投诉护工迟到早退。",
+"“The carer arrived late and left early three times this week.”",
+"“护工这周三次迟到早退。”",
+"didn't stay the full time：没待够时间\ncut the visit short：缩短了探访\nno-show：没来"
+],
+"a carer who speaks Mandarin": [
+"要求会说普通话的护理员。",
+"“Is it possible to have a carer who speaks Mandarin?”",
+"“能安排会说普通话的护理员吗？”",
+"bilingual staff：双语员工\nCantonese-speaking：会说粤语\ninterpreter：翻译"
+],
+"about half a block": [
+"描述数量：大约半块（巧克力）。",
+"“She ate about half a block of dark chocolate.”",
+"“她吃了大约半块黑巧克力。”",
+"a whole bar：一整条\na few squares：几小块\nabout 100 grams：大约 100 克"
+],
+"a dangerous amount": [
+"危险的量。",
+"“For a small dog, that's a dangerous amount.”",
+"“对小狗来说，那是危险的量。”",
+"toxic：有毒\ntoo much：太多\na safe amount：安全量（反义）"
+],
+"given her age": [
+"考虑到她的年纪。",
+"“Given her age, surgery is risky.”",
+"“考虑到她的年纪，手术有风险。”",
+"considering：考虑到\nat her age：在她这个年纪\nbecause she's old：因为她年纪大"
+],
+"talk it over with my family": [
+"做决定前和家人商量。",
+"“I need to talk it over with my family before I decide.”",
+"“我得和家人商量再决定。”",
+"discuss it：讨论\nsleep on it：考虑一晚\nget back to you：再回复你"
+],
+"connect the electricity": [
+"搬家时开通用电。",
+"“I'd like to connect the electricity at my new address.”",
+"“我想在新地址开通用电。”",
+"connect the gas：开通燃气\nset up the internet：装网\ntransfer：转移"
+],
+"my move-in date": [
+"搬入日期，开通水电、网络时要提供。",
+"“My move-in date is the 15th.”",
+"“我的搬入日期是 15 号。”",
+"moving date：搬家日期\nlease start date：租约开始日\nkey handover：交钥匙"
+],
+"a connection fee": [
+"开通费。",
+"“Is there a connection fee?” “Yes, $45.”",
+"“有开通费吗？”“有，45 块。”",
+"setup fee：安装费\nestablishment fee：开户费\nfree connection：免费开通"
+],
+"bundle it with…": [
+"把服务捆绑在一起，常有折扣。",
+"“Can I bundle it with the gas for a discount?”",
+"“能和燃气捆绑打折吗？”",
+"package deal：套餐\ncombined bill：合并账单\ndiscount：折扣"
+],
+"more than double what it usually is": [
+"账单比平时多一倍以上。",
+"“My water bill is more than double what it usually is.”",
+"“我的水费比平时多了一倍还多。”",
+"twice as much：两倍\nway higher：高很多\nunusually high：异常高"
+],
+"a toilet that keeps running": [
+"马桶一直在流水，是水费暴涨的常见原因。",
+"“The high bill might be from a toilet that keeps running.”",
+"“账单高可能是因为马桶一直流水。”",
+"leaking cistern：水箱漏水\ndripping tap：滴水龙头\nhidden leak：暗漏"
+],
+"read your meter": [
+"读水表或电表。",
+"“Can you read your meter and send us a photo?”",
+"“能读一下你的表并发张照片吗？”",
+"meter reading：表读数\nestimated reading：估算读数\nsmart meter：智能电表"
+],
+"a leak allowance": [
+"因漏水造成高额水费时的减免。",
+"“You may be eligible for a leak allowance if a plumber fixes it.”",
+"“如果水管工修好了，你可能有资格获得漏水减免。”",
+"rebate：返还\nconcession：优惠\ncredit：抵扣"
+],
+"a hardship program": [
+"公司为经济困难客户提供的援助计划。",
+"“Can I go on your hardship program?”",
+"“我能参加你们的困难援助计划吗？”",
+"payment plan：分期付款\nfinancial hardship：经济困难\nconcession card：优惠卡"
+],
+"my learner licence": [
+"学习驾照，开车时旁边要有正式驾照的人。",
+"“I've just got my learner licence.”",
+"“我刚拿到学习驾照。”",
+"L plates：学习牌\nlogbook hours：记录驾驶时数\nsupervisor：陪驾人"
+],
+"a package of ten": [
+"十节课的套餐，通常更便宜。",
+"“Is it cheaper if I buy a package of ten?”",
+"“买十节课套餐会便宜点吗？”",
+"bundle：套餐\nsingle lesson：单节课\ndiscount：折扣"
+],
+"an instructor who speaks Mandarin": [
+"要求会说普通话的教练。",
+"“Do you have an instructor who speaks Mandarin?”",
+"“有会说普通话的教练吗？”",
+"bilingual：双语\nin Chinese：用中文\nfemale instructor：女教练"
+],
+"pull over": [
+"靠边停车，驾驶考试常用指令。",
+"“Pull over behind the white car.”",
+"“在那辆白车后面靠边停。”",
+"stop：停\npark：停车\nindicate：打灯"
+],
+"do a reverse park": [
+"倒车入位，驾驶考试项目。",
+"“Now do a reverse park between these two cars.”",
+"“现在在这两辆车之间倒车入位。”",
+"parallel park：侧方停车\nthree-point turn：三点掉头\nhill start：坡道起步"
+],
+"take the third exit": [
+"环岛里从第三个出口出去。",
+"“At the roundabout, take the third exit.”",
+"“到环岛从第三个出口出去。”",
+"roundabout：环岛\nfirst exit：第一个出口\ngo straight：直行"
+],
+"convert my licence": [
+"把海外驾照换成澳洲驾照。",
+"“I'd like to convert my licence from China.”",
+"“我想把中国驾照换成澳洲驾照。”",
+"overseas licence：海外驾照\ntransfer：转换\nrecognised country：认可国家"
+],
+"the official translation": [
+"官方认可的翻译件。",
+"“Bring your licence and the official translation.”",
+"“带驾照和官方翻译件。”",
+"NAATI translation：认证翻译\nfree translation service：免费翻译服务\ncertified copy：认证副本"
+],
+"a written road rules test": [
+"交规笔试，有中文版。",
+"“You'll need to pass a written road rules test.”",
+"“你需要通过交规笔试。”",
+"knowledge test：理论考试\npractical test：路考\npractice test：模拟题"
+],
+"lifting a box": [
+"说明受伤时在做什么。",
+"“I hurt my back lifting a box.”",
+"“我搬箱子时伤了腰。”",
+"bending down：弯腰\ncarrying：搬运\ntwisting：扭身"
+],
+"a sharp pain when I bend": [
+"描述疼痛：弯腰时一阵刺痛。",
+"“I get a sharp pain when I bend forward.”",
+"“我向前弯腰时一阵刺痛。”",
+"dull ache：隐痛\nstabbing pain：刺痛\nstiffness：僵硬"
+],
+"an incident report": [
+"事故报告，工伤后要尽快填写。",
+"“Did you fill in an incident report?”",
+"“你填事故报告了吗？”",
+"accident report：事故报告\ninjury register：伤害登记\nhazard report：隐患报告"
+],
+"a muscle strain": [
+"肌肉拉伤。",
+"“It's a muscle strain. Rest for a few days.”",
+"“是肌肉拉伤，休息几天。”",
+"pulled muscle：拉伤\nsprain：扭伤\ntorn：撕裂"
+],
+"a WorkCover certificate": [
+"昆州工伤证明，医生开给雇主和工伤保险。",
+"“I need a WorkCover certificate for my employer.”",
+"“我需要给雇主的工伤证明。”",
+"certificate of capacity：工作能力证明\nworkers' comp：工伤赔偿\nclaim number：理赔号"
+],
+"light duties": [
+"轻工作，受伤恢复期做的工作。",
+"“The doctor says I can do light duties for two weeks.”",
+"“医生说我两周内可以做轻工作。”",
+"suitable duties：适合的工作\nreduced hours：减少工时\nno heavy lifting：不搬重物"
+],
+"free someone else up": [
+"让别人腾出手去做其他事。",
+"“If I do the paperwork, it'll free someone else up for lifting.”",
+"“我做文书的话，能让别人腾出手搬东西。”",
+"release：腾出\ncover for：替代\ntake over：接手"
+],
+"a return-to-work plan": [
+"工伤后的返岗计划。",
+"“Let's make a return-to-work plan with your doctor.”",
+"“我们和你的医生一起制定返岗计划。”",
+"graduated return：逐步返岗\nrehab coordinator：康复协调员\nmodified duties：调整的职责"
+],
+"the number from their official website": [
+"自己去官网找电话核实，不用来电方给的号码。",
+"“Call the bank using the number from their official website.”",
+"“用银行官网上的电话打过去核实。”",
+"official number：官方电话\nback of your card：卡背面的电话\ndon't call back the caller：别回拨来电"
+],
+"pretending to be her grandson": [
+"诈骗者冒充孙子，常见的“我是你孙子”骗局。",
+"“Someone called her pretending to be her grandson.”",
+"“有人冒充她孙子给她打电话。”",
+"impersonating：冒充\nposing as：假扮\nHi Mum scam：“妈，是我”骗局"
+],
+"recall the payment": [
+"请银行追回已转出的钱，要越快越好。",
+"“Please try to recall the payment. I sent it an hour ago.”",
+"“请尽量追回这笔款，我一小时前转的。”",
+"reverse the transfer：撤回转账\nstop the payment：停止付款\nfreeze：冻结"
+],
+"report it to Scamwatch": [
+"向防诈骗网站 Scamwatch 举报。",
+"“After calling the bank, report it to Scamwatch.”",
+"“打完银行电话后，向 Scamwatch 举报。”",
+"ReportCyber：网络犯罪举报\nIDCARE：身份被盗援助\npolice：警方"
+],
+"in case the power goes out": [
+"以防停电，准备手电、充电宝时说。",
+"“Charge your phone in case the power goes out.”",
+"“把手机充满，以防停电。”",
+"blackout：停电\ntorch：手电筒\npower bank：充电宝"
+],
+"as long as you stay between the flags": [
+"只要你待在旗子之间就安全。",
+"“It's safe to swim, as long as you stay between the flags.”",
+"“只要待在旗子之间游泳就安全。”",
+"provided that：前提是\nonly if：只有\nbetween the flags：旗子之间"
+],
 "What do you do?": [
 "认识新朋友时问对方的职业，不是问“你在干嘛”。",
 "“Nice to meet you. What do you do?” “I'm a nurse at the local hospital.”",
