@@ -313,6 +313,9 @@ T.mc = {
       var o = ex.opts[i], gl = ex.optLang === "en" ? Items.gloss(o, false) : (ex.audio || ex.promptLang === "en" ? Items.gloss(o, true) : "");
       if (gl && gl !== o) { var sp = document.createElement("span"); sp.className = "opt-gl" + (ex.optLang === "en" ? "" : " en"); sp.textContent = gl; b.appendChild(sp); } });
     var html = ok ? "" : '<div class="' + (ex.optLang === "en" ? "en" : "") + '">' + esc(ex.opts[ex.ans]) + '</div>';
+    // 听英文选中文：答完一定显示英文原句，对错都显示
+    if (ex.audio && ex.optLang !== "en" && !ex.showText) html += '<div class="fb-src"><div class="en" style="font-weight:700">' + esc(ex.audio) + '</div>' + (ok ? '<div class="small">' + esc(ex.opts[ex.ans]) + '</div>' : '') + '</div>';
+    if (ex.audio && ex.optLang !== "en") TTS.speak(ex.audio);
     if (ex.why) html += '<div class="small" style="margin-top:4px">' + esc(ex.why) + '</div>';
     if (ex.optLang === "en") TTS.speak(ex.opts[ex.ans]);
     feedback(ok, html);

@@ -298,7 +298,11 @@ Items.key = function (s) { return String(s || "").toLowerCase().replace(/[’‘
 Items.get = function (id) { return REG[id]; };
 // 选项互译：答完题后每个选项下面标出对应的中文或英文
 var GL = null;
-Items.gloss = function (s, toEn) { if (!GL) { GL = { e: {}, z: {} }; Object.keys(REG).forEach(function (id) { var o = REG[id]; if (!o.en || !o.zh) return; var ek = Items.key(o.en); if (!GL.e[ek]) GL.e[ek] = o.zh; if (!GL.z[o.zh]) GL.z[o.zh] = o.en; }); }
+Items.gloss = function (s, toEn) { if (!GL) { GL = { e: {}, z: {} }; var addGl = function (en, zh) { if (typeof en !== "string" || typeof zh !== "string" || !en || !zh) return; var ek = Items.key(en); if (!GL.e[ek]) GL.e[ek] = zh; if (!GL.z[zh]) GL.z[zh] = en; };
+    Object.keys(REG).forEach(function (id) { var o = REG[id]; addGl(o.en, o.zh); });
+    // 对话、情景关卡、情景剧、故事里的句子不是条目，也要能互译
+    var seen = [], walk = function (o, d) { if (!o || typeof o !== "object" || d > 8 || seen.indexOf(o) >= 0) return; seen.push(o); if (Array.isArray(o)) { o.forEach(function (x) { walk(x, d + 1); }); return; } addGl(o.en, o.zh); Object.keys(o).forEach(function (k) { if (o[k] && typeof o[k] === "object") walk(o[k], d + 1); }); };
+    try { walk(typeof UNITS !== "undefined" ? UNITS : null, 0); walk(G.LIB, 0); } catch (e) {} }
   return toEn ? (GL.z[s] || "") : (GL.e[Items.key(s)] || ""); };
 Items.all = function () { return Object.keys(REG).map(function (k) { return REG[k]; }); };
 Items.learn = function (ids, grade) {

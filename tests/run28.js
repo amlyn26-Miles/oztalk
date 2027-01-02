@@ -45,6 +45,14 @@ const P66 = fs.readFileSync('/home/user/core/p66.txt', 'utf8').trim().split('\n'
   // 学 My shout 所在的必背组，看卡片
   const gi = await page.evaluate(() => LIB.must.findIndex(g => g.items.some(x => x.en === 'My shout.')));
   await page.evaluate(gi => { App.mode = 'main'; App.stack = []; App.go('wordGroup', 'n:' + gi); }, gi); await T.sleep(150);
+  // 听对话选中文：答完要显示英文原句，每个中文选项下面有英文
+  await page.evaluate(() => { const ex = Lesson.build.day1(UNITS[12]).find(e => e.type === 'mc' && e.audio); window.__ex = ex; Lesson.start({ title: 't', exercises: [ex], kind: 'review', noMust: true }); }); await T.sleep(300);
+  await T.click(page, '[data-a="mcSel"][data-i="' + ((await page.evaluate(() => window.__ex.ans)) === 0 ? 1 : 0) + '"]'); await T.click(page, '#checkBtn'); await T.sleep(400);
+  const dl = await page.evaluate(() => ({ src: (document.querySelector('.fb-src .en') || {}).textContent, au: window.__ex.audio, gl: [...document.querySelectorAll('.opt-gl.en')].map(x => x.textContent) }));
+  ok('dialogue listening shows English sentence after answer ' + tag, dl.src === dl.au, JSON.stringify(dl));
+  ok('dialogue listening options all show English ' + tag, dl.gl.length === 4 && dl.gl.every(x => /[A-Za-z]/.test(x)), JSON.stringify(dl.gl));
+  if (tag === 412) await page.screenshot({ path: '/tmp/dl-fb.png' });
+  await page.evaluate(() => App.render()); await T.sleep(100);
   await page.evaluate(() => { const it = Items.all().find(x => x.en === 'My shout.'); Lesson.start({ title: 't', exercises: [{ type: 'intro', item: it }], kind: 'review', noMust: true }); }); await T.sleep(300);
   const card = await page.evaluate(() => { const c = document.querySelector('.intro-card'); return c && { scene: !!c.querySelector('.box.scene'), alt: !!c.querySelector('.box.alt'), txt: c.textContent }; });
   ok('intro card shows scene + alternatives ' + tag, card && card.scene && card.alt && /什么时候说/.test(card.txt) && /同类说法/.test(card.txt), JSON.stringify(card));
